@@ -1,0 +1,1398 @@
+{
+  "meta": {
+    "title": "West-MEC campuses, programs and member high schools",
+    "compiled": "2026-11-28",
+    "notes": [
+      "lat/lng are null: geocode addresses once at build time (Mapbox/Google) and store results.",
+      "address_status: verified = matched a second public source; compiled = from public directories, spot-check before launch; conflict = sources disagree; online/unknown = no physical address.",
+      "Elementary member districts (Cartwright, Littleton, Pendergast) have no high schools and are listed for completeness.",
+      "Students are typically placed at the campus closest to their home high school (west-mec.edu campuses page)."
+    ],
+    "sources": [
+      "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "https://www.west-mec.edu/about-us/contact-us",
+      "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs/welding-technology",
+      "https://www.west-mec.edu/about-us/what-is-west-mec",
+      "https://www.west-mec.edu/high-school-students/west-mec-campuses-in-arizona",
+      "https://www.west-mec.edu/campuses/northwest-campus"
+    ]
+  },
+  "districts": [
+    {
+      "id": "agua-fria",
+      "name": "Agua Fria Union HSD",
+      "type": "public"
+    },
+    {
+      "id": "buckeye",
+      "name": "Buckeye Union HSD",
+      "type": "public"
+    },
+    {
+      "id": "deer-valley",
+      "name": "Deer Valley Unified",
+      "type": "public"
+    },
+    {
+      "id": "dysart",
+      "name": "Dysart Unified",
+      "type": "public"
+    },
+    {
+      "id": "gila-bend",
+      "name": "Gila Bend Unified",
+      "type": "public"
+    },
+    {
+      "id": "glendale-union",
+      "name": "Glendale Union HSD",
+      "type": "public"
+    },
+    {
+      "id": "nadaburg",
+      "name": "Nadaburg Unified",
+      "type": "public"
+    },
+    {
+      "id": "paradise-valley",
+      "name": "Paradise Valley Unified",
+      "type": "public"
+    },
+    {
+      "id": "peoria",
+      "name": "Peoria Unified",
+      "type": "public"
+    },
+    {
+      "id": "saddle-mountain",
+      "name": "Saddle Mountain Unified",
+      "type": "public"
+    },
+    {
+      "id": "tolleson",
+      "name": "Tolleson Union HSD",
+      "type": "public"
+    },
+    {
+      "id": "wickenburg",
+      "name": "Wickenburg Unified",
+      "type": "public"
+    },
+    {
+      "id": "paradise-honors",
+      "name": "Paradise Honors (charter)",
+      "type": "charter"
+    },
+    {
+      "id": "ridgeline",
+      "name": "Ridgeline Academy (charter)",
+      "type": "charter"
+    },
+    {
+      "id": "cartwright",
+      "name": "Cartwright Elementary",
+      "type": "elementary"
+    },
+    {
+      "id": "littleton",
+      "name": "Littleton Elementary",
+      "type": "elementary"
+    },
+    {
+      "id": "pendergast",
+      "name": "Pendergast Elementary",
+      "type": "elementary"
+    }
+  ],
+  "campuses": [
+    {
+      "id": "central",
+      "name": "Central Campus",
+      "type": "campus",
+      "address": "6997 N. Glen Harbor Blvd",
+      "city": "Glendale",
+      "zip": "85307",
+      "phone": "623-209-8070",
+      "sample_schedule": {
+        "year_1": "7:00 AM-9:30 AM",
+        "year_2": "11:30 AM-2:00 PM",
+        "note": "Mon-Fri times published for Welding Technology; other programs may differ",
+        "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs/welding-technology"
+      },
+      "programs": [
+        "Aviation Maintenance Technology",
+        "Coding",
+        "Electrical Trade Specialty",
+        "Law & Public Safety",
+        "Precision Machining",
+        "Welding Technology"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "note": ""
+    },
+    {
+      "id": "northeast",
+      "name": "Northeast Campus",
+      "type": "campus",
+      "address": "1617 W. Williams Dr",
+      "city": "Phoenix",
+      "zip": "85027",
+      "phone": "623-435-4920",
+      "sample_schedule": {
+        "year_1": "1:00 PM-3:30 PM",
+        "year_2": "7:00 AM-9:30 AM",
+        "note": "Mon-Fri times published for Welding Technology; other programs may differ",
+        "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs/welding-technology"
+      },
+      "programs": [
+        "Advanced Manufacturing",
+        "Air Conditioning Technology",
+        "Artificial Intelligence",
+        "Automotive Technology",
+        "Collision Repair & Refinishing",
+        "Electrical Trade Specialty",
+        "General Construction Technology",
+        "Low-Voltage Electrical",
+        "Medical Assisting",
+        "Medical Laboratory Science",
+        "Pharmacy Science",
+        "Veterinary Science",
+        "Welding Technology"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "note": ""
+    },
+    {
+      "id": "northwest",
+      "name": "Northwest Campus",
+      "type": "campus",
+      "address": "13201 W. Grand Ave",
+      "city": "Surprise",
+      "zip": "85374",
+      "phone": "623-877-6914",
+      "sample_schedule": null,
+      "programs": [
+        "Aesthetics",
+        "Automotive Technology",
+        "Cosmetology",
+        "Dental Assisting",
+        "Emergency Room Technology",
+        "IT Security",
+        "Medical Assisting",
+        "Nursing Services",
+        "Physical Therapy",
+        "Powersports Technology",
+        "Veterinary Science"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "note": ""
+    },
+    {
+      "id": "southeast",
+      "name": "Southeast Campus",
+      "type": "campus",
+      "address": "3300 N. 93rd Ave",
+      "city": "Phoenix",
+      "zip": "85037",
+      "phone": "623-278-9100",
+      "sample_schedule": {
+        "year_1": "7:00 AM-9:30 AM",
+        "year_2": "1:00 PM-3:30 PM",
+        "note": "Mon-Fri times published for Welding Technology; other programs may differ",
+        "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs/welding-technology"
+      },
+      "programs": [
+        "Advanced Manufacturing",
+        "Artificial Intelligence",
+        "Culinary Arts",
+        "Emergency Room Technology",
+        "Energy Operations",
+        "General Construction Technology",
+        "Hospitality Management",
+        "IT Security",
+        "Logistics, Distribution & Robotics",
+        "Medical Assisting",
+        "Medical Laboratory Science",
+        "Patient Care Technology",
+        "Sterile Processing Technology",
+        "Physical Therapy",
+        "Water Systems",
+        "Welding Technology"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "note": ""
+    },
+    {
+      "id": "southwest",
+      "name": "Southwest Campus",
+      "type": "campus",
+      "address": "500 N. Verrado Way",
+      "city": "Buckeye",
+      "zip": "85326",
+      "phone": "623-872-6260",
+      "sample_schedule": {
+        "year_1": "7:00 AM-9:30 AM",
+        "year_2": "1:00 PM-3:30 PM",
+        "note": "Mon-Fri times published for Welding Technology; other programs may differ",
+        "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs/welding-technology"
+      },
+      "programs": [
+        "Automation & Robotic Systems",
+        "Automotive Technology",
+        "Dental Assisting",
+        "Electrical Trade Specialty",
+        "Emergency Medical Technology",
+        "Energy & Manufacturing Systems",
+        "General Construction Technology",
+        "Hairstyling",
+        "IT Security",
+        "Medical Assisting",
+        "Medical Laboratory Science",
+        "Pharmacy Science",
+        "Physical Therapy",
+        "Veterinary Science",
+        "Water Systems",
+        "Welding Technology"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "note": ""
+    },
+    {
+      "id": "agua-fria",
+      "name": "West-MEC Career Academy @ Agua Fria",
+      "type": "campus",
+      "address": "920 N. Dysart Rd",
+      "city": "Avondale",
+      "zip": "85323",
+      "phone": "623-278-9090",
+      "sample_schedule": {
+        "year_1": "1:00 PM-3:30 PM",
+        "year_2": "7:00 AM-9:30 AM",
+        "note": "Mon-Fri times published for Welding Technology; other programs may differ",
+        "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs/welding-technology"
+      },
+      "programs": [
+        "Air Conditioning Technology",
+        "Architectural Design",
+        "Drone Technology",
+        "Electrical Trade Specialty",
+        "Low-Voltage Electrical",
+        "Medium/Heavy Diesel Technology",
+        "Plumbing Technology",
+        "Welding Technology"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/high-school-students/west-mec-high-school-programs",
+      "note": ""
+    },
+    {
+      "id": "gwcc-deer-valley",
+      "name": "Gateway Community College - Deer Valley",
+      "type": "partner_site",
+      "address": "2931 W. Bell Rd",
+      "city": "Phoenix",
+      "zip": "85053",
+      "phone": "623-772-1877",
+      "sample_schedule": null,
+      "programs": [
+        "Aesthetics",
+        "Cosmetology"
+      ],
+      "note": "Contact page lists 15451 N 28th Ave instead; confirm",
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/about-us/contact-us"
+    },
+    {
+      "id": "emcc",
+      "name": "Estrella Mountain Community College",
+      "type": "partner_site",
+      "address": "3000 N. Dysart Rd",
+      "city": "Avondale",
+      "zip": "85392",
+      "phone": "623-772-1877",
+      "sample_schedule": null,
+      "programs": [
+        "Culinary Arts"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/about-us/contact-us",
+      "note": ""
+    },
+    {
+      "id": "gcc-main",
+      "name": "Glendale Community College - Main",
+      "type": "partner_site",
+      "address": "6000 W. Olive Ave",
+      "city": "Glendale",
+      "zip": "85302",
+      "phone": "623-772-1877",
+      "sample_schedule": null,
+      "programs": [
+        "Automotive Technology",
+        "Early Childhood Education"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/about-us/contact-us",
+      "note": ""
+    },
+    {
+      "id": "gcc-gpstc",
+      "name": "Glendale Regional Public Safety Training Center",
+      "type": "partner_site",
+      "address": "11550 W. Glendale Ave",
+      "city": "Glendale",
+      "zip": "85307",
+      "phone": "623-772-1877",
+      "sample_schedule": null,
+      "programs": [
+        "Fire Science"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/about-us/contact-us",
+      "note": ""
+    },
+    {
+      "id": "pvcc",
+      "name": "Paradise Valley Community College",
+      "type": "partner_site",
+      "address": "18401 N. 32nd St",
+      "city": "Phoenix",
+      "zip": "85032",
+      "phone": "623-772-1877",
+      "sample_schedule": null,
+      "programs": [
+        "Emergency Medical Technology",
+        "Paralegal"
+      ],
+      "state": "AZ",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.west-mec.edu/about-us/contact-us",
+      "note": ""
+    }
+  ],
+  "high_schools": [
+    {
+      "id": "agua-fria-high-school",
+      "name": "Agua Fria High School",
+      "district_id": "agua-fria",
+      "district": "Agua Fria Union HSD",
+      "address": "530 E. Riley Dr",
+      "city": "Avondale",
+      "state": "AZ",
+      "zip": "85323",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "canyon-view-high-school",
+      "name": "Canyon View High School",
+      "district_id": "agua-fria",
+      "district": "Agua Fria Union HSD",
+      "address": "1135 N. Jackrabbit Trail",
+      "city": "Waddell",
+      "state": "AZ",
+      "zip": "85355",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "desert-edge-high-school",
+      "name": "Desert Edge High School",
+      "district_id": "agua-fria",
+      "district": "Agua Fria Union HSD",
+      "address": "15778 W. Yuma Rd",
+      "city": "Goodyear",
+      "state": "AZ",
+      "zip": "85338",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "millennium-high-school",
+      "name": "Millennium High School",
+      "district_id": "agua-fria",
+      "district": "Agua Fria Union HSD",
+      "address": "14802 W. Wigwam Blvd",
+      "city": "Goodyear",
+      "state": "AZ",
+      "zip": "85395",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "verrado-high-school",
+      "name": "Verrado High School",
+      "district_id": "agua-fria",
+      "district": "Agua Fria Union HSD",
+      "address": "20050 W. Indian School Rd",
+      "city": "Buckeye",
+      "state": "AZ",
+      "zip": "85396",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "buckeye-union-high-school",
+      "name": "Buckeye Union High School",
+      "district_id": "buckeye",
+      "district": "Buckeye Union HSD",
+      "address": "1000 E. Narramore Ave",
+      "city": "Buckeye",
+      "state": "AZ",
+      "zip": "85326",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "estrella-foothills-high-school",
+      "name": "Estrella Foothills High School",
+      "district_id": "buckeye",
+      "district": "Buckeye Union HSD",
+      "address": "13033 S. Estrella Pkwy",
+      "city": "Goodyear",
+      "state": "AZ",
+      "zip": "85338",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "youngker-high-school",
+      "name": "Youngker High School",
+      "district_id": "buckeye",
+      "district": "Buckeye Union HSD",
+      "address": "3000 S. Apache Rd",
+      "city": "Buckeye",
+      "state": "AZ",
+      "zip": "85326",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "barry-goldwater-high-school",
+      "name": "Barry Goldwater High School",
+      "district_id": "deer-valley",
+      "district": "Deer Valley Unified",
+      "address": "2820 W. Rose Garden Ln",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85027",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "boulder-creek-high-school",
+      "name": "Boulder Creek High School",
+      "district_id": "deer-valley",
+      "district": "Deer Valley Unified",
+      "address": "40404 N. Gavilan Peak Pkwy",
+      "city": "Anthem",
+      "state": "AZ",
+      "zip": "85086",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "deer-valley-high-school",
+      "name": "Deer Valley High School",
+      "district_id": "deer-valley",
+      "district": "Deer Valley Unified",
+      "address": "18424 N. 51st Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85308",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "mountain-ridge-high-school",
+      "name": "Mountain Ridge High School",
+      "district_id": "deer-valley",
+      "district": "Deer Valley Unified",
+      "address": "22800 N. 67th Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85310",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "sandra-day-oconnor-high-school",
+      "name": "Sandra Day O'Connor High School",
+      "district_id": "deer-valley",
+      "district": "Deer Valley Unified",
+      "address": "25250 N. 35th Ave",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85083",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "dysart-high-school",
+      "name": "Dysart High School",
+      "district_id": "dysart",
+      "district": "Dysart Unified",
+      "address": "11405 N. Dysart Rd",
+      "city": "El Mirage",
+      "state": "AZ",
+      "zip": "85335",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "shadow-ridge-high-school",
+      "name": "Shadow Ridge High School",
+      "district_id": "dysart",
+      "district": "Dysart Unified",
+      "address": "10909 N. Reems Rd",
+      "city": "Surprise",
+      "state": "AZ",
+      "zip": "85379",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "valley-vista-high-school",
+      "name": "Valley Vista High School",
+      "district_id": "dysart",
+      "district": "Dysart Unified",
+      "address": "15550 N. Parkview Pl",
+      "city": "Surprise",
+      "state": "AZ",
+      "zip": "85374",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "willow-canyon-high-school",
+      "name": "Willow Canyon High School",
+      "district_id": "dysart",
+      "district": "Dysart Unified",
+      "address": "17901 W. Lundberg St",
+      "city": "Surprise",
+      "state": "AZ",
+      "zip": "85388",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "gila-bend-high-school",
+      "name": "Gila Bend High School",
+      "district_id": "gila-bend",
+      "district": "Gila Bend Unified",
+      "address": "308 N. Martin Ave",
+      "city": "Gila Bend",
+      "state": "AZ",
+      "zip": "85337",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "apollo-high-school",
+      "name": "Apollo High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "8045 N. 47th Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85302",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "cortez-high-school",
+      "name": "Cortez High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "8828 N. 31st Ave",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85051",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "glendale-high-school",
+      "name": "Glendale High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "6216 W. Glendale Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85301",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "greenway-high-school",
+      "name": "Greenway High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "3930 W. Greenway Rd",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85053",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "independence-high-school",
+      "name": "Independence High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "6602 N. 75th Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85303",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "moon-valley-high-school",
+      "name": "Moon Valley High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "3625 W. Cactus Rd",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85029",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "sunnyslope-high-school",
+      "name": "Sunnyslope High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "35 W. Dunlap Ave",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85021",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "thunderbird-high-school",
+      "name": "Thunderbird High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "1750 W. Thunderbird Rd",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85023",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "washington-high-school",
+      "name": "Washington High School",
+      "district_id": "glendale-union",
+      "district": "Glendale Union HSD",
+      "address": "2217 W. Glendale Ave",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85021",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "mountainside-high-school",
+      "name": "Mountainside High School",
+      "district_id": "nadaburg",
+      "district": "Nadaburg Unified",
+      "address": "32919 N. Center St",
+      "city": "Wittmann",
+      "state": "AZ",
+      "zip": "85361",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "horizon-high-school",
+      "name": "Horizon High School",
+      "district_id": "paradise-valley",
+      "district": "Paradise Valley Unified",
+      "address": "5601 E. Greenway Rd",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "zip": "85254",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "north-canyon-high-school",
+      "name": "North Canyon High School",
+      "district_id": "paradise-valley",
+      "district": "Paradise Valley Unified",
+      "address": "1700 E. Union Hills Dr",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85024",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "pinnacle-high-school",
+      "name": "Pinnacle High School",
+      "district_id": "paradise-valley",
+      "district": "Paradise Valley Unified",
+      "address": "3535 E. Mayo Blvd",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85050",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "paradise-valley-high-school",
+      "name": "Paradise Valley High School",
+      "district_id": "paradise-valley",
+      "district": "Paradise Valley Unified",
+      "address": "3950 E. Bell Rd",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85032",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "shadow-mountain-high-school",
+      "name": "Shadow Mountain High School",
+      "district_id": "paradise-valley",
+      "district": "Paradise Valley Unified",
+      "address": "2902 E. Shea Blvd",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85028",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "cactus-high-school",
+      "name": "Cactus High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "6330 W. Greenway Rd",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85306",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "centennial-high-school",
+      "name": "Centennial High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "14388 N. 79th Ave",
+      "city": "Peoria",
+      "state": "AZ",
+      "zip": "85381",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "ironwood-high-school",
+      "name": "Ironwood High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "6051 W. Sweetwater Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85304",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "liberty-high-school",
+      "name": "Liberty High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "9621 W. Speckled Gecko Dr",
+      "city": "Peoria",
+      "state": "AZ",
+      "zip": "85383",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "raymond-s-kellis-high-school",
+      "name": "Raymond S. Kellis High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "8990 W. Orangewood Ave",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85305",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "peoria-ecampus",
+      "name": "Peoria eCampus",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": null,
+      "city": null,
+      "state": null,
+      "zip": null,
+      "lat": null,
+      "lng": null,
+      "address_status": "online"
+    },
+    {
+      "id": "peoria-flex-academy",
+      "name": "Peoria Flex Academy",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": null,
+      "city": null,
+      "state": null,
+      "zip": null,
+      "lat": null,
+      "lng": null,
+      "address_status": "unknown"
+    },
+    {
+      "id": "peoria-high-school",
+      "name": "Peoria High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "11200 N. 83rd Ave",
+      "city": "Peoria",
+      "state": "AZ",
+      "zip": "85345",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "sunrise-mountain-high-school",
+      "name": "Sunrise Mountain High School",
+      "district_id": "peoria",
+      "district": "Peoria Unified",
+      "address": "21200 N. 83rd Ave",
+      "city": "Peoria",
+      "state": "AZ",
+      "zip": "85382",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "tonopah-valley-high-school",
+      "name": "Tonopah Valley High School",
+      "district_id": "saddle-mountain",
+      "district": "Saddle Mountain Unified",
+      "address": "38201 W. Indian School Rd",
+      "city": "Tonopah",
+      "state": "AZ",
+      "zip": "85354",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "copper-canyon-high-school",
+      "name": "Copper Canyon High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "9126 W. Camelback Rd",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85305",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "la-joya-community-high-school",
+      "name": "La Joya Community High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "11650 W. Whyman Ave",
+      "city": "Avondale",
+      "state": "AZ",
+      "zip": "85323",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "sierra-linda-high-school",
+      "name": "Sierra Linda High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "3434 S. 67th Ave",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85043",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "tolleson-union-high-school",
+      "name": "Tolleson Union High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "9419 W. Van Buren St",
+      "city": "Tolleson",
+      "state": "AZ",
+      "zip": "85353",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "tolleson-virtual-high-school",
+      "name": "Tolleson Virtual High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": null,
+      "city": null,
+      "state": null,
+      "zip": null,
+      "lat": null,
+      "lng": null,
+      "address_status": "online"
+    },
+    {
+      "id": "university-high-school",
+      "name": "University High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "9419 W. Van Buren St",
+      "city": "Tolleson",
+      "state": "AZ",
+      "zip": "85353",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "west-point-high-school",
+      "name": "West Point High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "11620 W. Encanto Blvd",
+      "city": "Avondale",
+      "state": "AZ",
+      "zip": "85392",
+      "lat": null,
+      "lng": null,
+      "address_status": "conflict"
+    },
+    {
+      "id": "westview-high-school",
+      "name": "Westview High School",
+      "district_id": "tolleson",
+      "district": "Tolleson Union HSD",
+      "address": "10850 W. Garden Lakes Pkwy",
+      "city": "Avondale",
+      "state": "AZ",
+      "zip": "85392",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "wickenburg-high-school",
+      "name": "Wickenburg High School",
+      "district_id": "wickenburg",
+      "district": "Wickenburg Unified",
+      "address": "1090 S. Vulture Mine Rd",
+      "city": "Wickenburg",
+      "state": "AZ",
+      "zip": "85390",
+      "lat": null,
+      "lng": null,
+      "address_status": "compiled"
+    },
+    {
+      "id": "paradise-honors-high-school",
+      "name": "Paradise Honors High School",
+      "district_id": "paradise-honors",
+      "district": "Paradise Honors (charter)",
+      "address": "12775 N. 175th Ave",
+      "city": "Surprise",
+      "state": "AZ",
+      "zip": "85388",
+      "lat": null,
+      "lng": null,
+      "address_status": "verified"
+    },
+    {
+      "id": "ridgeline-academy",
+      "name": "Ridgeline Academy",
+      "district_id": "ridgeline",
+      "district": "Ridgeline Academy (charter)",
+      "address": null,
+      "city": null,
+      "state": null,
+      "zip": null,
+      "lat": null,
+      "lng": null,
+      "address_status": "unknown"
+    }
+  ],
+  "programs": [
+    {
+      "name": "Advanced Manufacturing",
+      "locations": [
+        "northeast",
+        "southeast"
+      ]
+    },
+    {
+      "name": "Aesthetics",
+      "locations": [
+        "northwest",
+        "gwcc-deer-valley"
+      ]
+    },
+    {
+      "name": "Air Conditioning Technology",
+      "locations": [
+        "northeast",
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Architectural Design",
+      "locations": [
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Artificial Intelligence",
+      "locations": [
+        "northeast",
+        "southeast"
+      ]
+    },
+    {
+      "name": "Automation & Robotic Systems",
+      "locations": [
+        "southwest"
+      ]
+    },
+    {
+      "name": "Automotive Technology",
+      "locations": [
+        "northeast",
+        "northwest",
+        "southwest",
+        "gcc-main"
+      ]
+    },
+    {
+      "name": "Aviation Maintenance Technology",
+      "locations": [
+        "central"
+      ]
+    },
+    {
+      "name": "Coding",
+      "locations": [
+        "central"
+      ]
+    },
+    {
+      "name": "Collision Repair & Refinishing",
+      "locations": [
+        "northeast"
+      ]
+    },
+    {
+      "name": "Cosmetology",
+      "locations": [
+        "northwest",
+        "gwcc-deer-valley"
+      ]
+    },
+    {
+      "name": "Culinary Arts",
+      "locations": [
+        "southeast",
+        "emcc"
+      ]
+    },
+    {
+      "name": "Dental Assisting",
+      "locations": [
+        "northwest",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Drone Technology",
+      "locations": [
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Early Childhood Education",
+      "locations": [
+        "gcc-main"
+      ]
+    },
+    {
+      "name": "Electrical Trade Specialty",
+      "locations": [
+        "central",
+        "northeast",
+        "southwest",
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Emergency Medical Technology",
+      "locations": [
+        "southwest",
+        "pvcc"
+      ]
+    },
+    {
+      "name": "Emergency Room Technology",
+      "locations": [
+        "northwest",
+        "southeast"
+      ]
+    },
+    {
+      "name": "Energy & Manufacturing Systems",
+      "locations": [
+        "southwest"
+      ]
+    },
+    {
+      "name": "Energy Operations",
+      "locations": [
+        "southeast"
+      ]
+    },
+    {
+      "name": "Fire Science",
+      "locations": [
+        "gcc-gpstc"
+      ]
+    },
+    {
+      "name": "General Construction Technology",
+      "locations": [
+        "northeast",
+        "southeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Hairstyling",
+      "locations": [
+        "southwest"
+      ]
+    },
+    {
+      "name": "Hospitality Management",
+      "locations": [
+        "southeast"
+      ]
+    },
+    {
+      "name": "IT Security",
+      "locations": [
+        "northwest",
+        "southeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Law & Public Safety",
+      "locations": [
+        "central"
+      ]
+    },
+    {
+      "name": "Logistics, Distribution & Robotics",
+      "locations": [
+        "southeast"
+      ]
+    },
+    {
+      "name": "Low-Voltage Electrical",
+      "locations": [
+        "northeast",
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Medical Assisting",
+      "locations": [
+        "northeast",
+        "northwest",
+        "southeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Medical Laboratory Science",
+      "locations": [
+        "northeast",
+        "southeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Medium/Heavy Diesel Technology",
+      "locations": [
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Nursing Services",
+      "locations": [
+        "northwest"
+      ]
+    },
+    {
+      "name": "Paralegal",
+      "locations": [
+        "pvcc"
+      ]
+    },
+    {
+      "name": "Patient Care Technology",
+      "locations": [
+        "southeast"
+      ]
+    },
+    {
+      "name": "Pharmacy Science",
+      "locations": [
+        "northeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Physical Therapy",
+      "locations": [
+        "northwest",
+        "southeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Plumbing Technology",
+      "locations": [
+        "agua-fria"
+      ]
+    },
+    {
+      "name": "Powersports Technology",
+      "locations": [
+        "northwest"
+      ]
+    },
+    {
+      "name": "Precision Machining",
+      "locations": [
+        "central"
+      ]
+    },
+    {
+      "name": "Sterile Processing Technology",
+      "locations": [
+        "southeast"
+      ]
+    },
+    {
+      "name": "Veterinary Science",
+      "locations": [
+        "northeast",
+        "northwest",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Water Systems",
+      "locations": [
+        "southeast",
+        "southwest"
+      ]
+    },
+    {
+      "name": "Welding Technology",
+      "locations": [
+        "central",
+        "northeast",
+        "southeast",
+        "southwest",
+        "agua-fria"
+      ]
+    }
+  ]
+}
