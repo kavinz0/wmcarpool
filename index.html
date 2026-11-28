@@ -1,4 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>West-MEC Carpool</title>
+<meta name="description" content="Find another family going to the same West-MEC campus at the same time, and take turns driving.">
+<meta name="theme-color" content="#13294B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294B'/%3E%3Cpath fill='%23E8762C' d='M17 31l5-8c.7-1 1.7-1.6 3-1.6h12c1.2 0 2.2.5 2.9 1.4l6 8.1 5.9 1.2c2 .4 3.5 2.2 3.5 4.3v3.4c0 1.5-1.3 2.8-2.8 2.8H13.8c-1.5 0-2.8-1.3-2.8-2.8v-4.4c0-1.8 1.3-3.4 3.1-3.8z'/%3E%3Ccircle cx='20' cy='43' r='5' fill='%23fff'/%3E%3Ccircle cx='45' cy='43' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="West-MEC Carpool">
+<meta property="og:description" content="Find another family going to the same West-MEC campus at the same time, and take turns driving.">
+<meta property="og:url" content="https://wmcarpool.vercel.app/">
+<meta property="og:image" content="https://wmcarpool.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="West-MEC Carpool: share the drive to West-MEC.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="West-MEC Carpool">
+<meta name="twitter:description" content="Find another family going to the same West-MEC campus at the same time, and take turns driving.">
+<meta name="twitter:image" content="https://wmcarpool.vercel.app/assets/og.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -725,17 +746,17 @@ button{cursor:pointer}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:56px;transition:border-color .15s,background .15s,transform .12s var(--ease)}
 .row:hover{border-color:var(--fg)}
 .row:active{transform:scale(.985)}
-.row[aria-pressed="true"]{border-color:var(--fg);background:var(--sel)}
+.row[aria-checked="true"]{border-color:var(--fg);background:var(--sel)}
 .row b{font-weight:500;display:block}
 .row small{color:var(--muted);font-size:13px;display:block}
 .tagline{font-size:12px;color:var(--orange);font-weight:600;white-space:nowrap}
 .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;transition:background .2s,border-color .2s}
 .ck svg{width:12px;height:12px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s var(--ease)}
-.row[aria-pressed="true"] .ck{background:var(--fg);border-color:var(--fg)}
-.row[aria-pressed="true"] .ck svg{opacity:1;transform:none}
+.row[aria-checked="true"] .ck{background:var(--fg);border-color:var(--fg)}
+.row[aria-checked="true"] .ck svg{opacity:1;transform:none}
 .search,.inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:var(--bg);font-size:16px;transition:border-color .15s}
 .search{margin-top:24px}
-.search:focus,.inp:focus{border-color:var(--fg);outline:none}
+.search:focus,.inp:focus{border-color:var(--fg)}
 .search+.list{margin-top:10px}
 .form{margin-top:24px;display:grid;gap:16px}
 .form label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
@@ -1107,7 +1128,6 @@ path.rt-them{cursor:pointer}
 .i-hero h1 em{font-style:italic;color:var(--orange);font-weight:400}
 .i-lede{font-size:clamp(17px,2vw,19px);line-height:1.6;color:var(--muted);max-width:560px;margin:28px 0 0;animation:up .8s var(--ease) .12s both}
 .i-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px;animation:up .8s var(--ease) .22s both}
-.i-cta span{color:var(--muted);font-size:14px}
 .i-go{padding:15px 26px;font-size:16px}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .i-how{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:56px 0;border-bottom:1px solid var(--line)}
@@ -1217,9 +1237,9 @@ path.rt-them{cursor:pointer}
 .ck::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--navy);transform:scale(0);transition:transform .28s var(--ease)}
 .ck svg{position:relative;z-index:1;opacity:1!important;transform:none!important}
 .ck svg path{stroke-dasharray:12;stroke-dashoffset:12;transition:stroke-dashoffset .22s ease-in}
-.row[aria-pressed="true"] .ck{background:transparent!important;border-color:var(--navy)!important;animation:ckpop .38s var(--ease)}
-.row[aria-pressed="true"] .ck::before{transform:scale(1)}
-.row[aria-pressed="true"] .ck svg path{stroke-dashoffset:0;transition:stroke-dashoffset .26s ease-out .12s}
+.row[aria-checked="true"] .ck{background:transparent!important;border-color:var(--navy)!important;animation:ckpop .38s var(--ease)}
+.row[aria-checked="true"] .ck::before{transform:scale(1)}
+.row[aria-checked="true"] .ck svg path{stroke-dashoffset:0;transition:stroke-dashoffset .26s ease-out .12s}
 @keyframes ckpop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
 .row-ghost{position:absolute!important;left:0;right:0;margin:0;pointer-events:none;animation:none!important;z-index:0}
 .nores{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 0 12px;color:var(--muted);font-size:15px;text-align:center}
@@ -1280,16 +1300,229 @@ path.pin.hot{animation:pinpulse 1s ease-in-out infinite}
 .fam .av{transition:transform .2s var(--ease)}
 .fam.hot{background:var(--sel)}.fam.hot .av{transform:scale(1.06)}
 
+/* ===== audit fixes ===== */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:3000;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}.skip:focus{top:12px}
+#qh:focus,#ph:focus{outline:none}
+/* steady layout: questions anchored to the top */
+.q{justify-content:flex-start!important;padding-top:36px}
+.q h1{min-height:0}
+/* search box sticks to the top while the list scrolls with the page */
+.sbox{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0 8px;margin-top:12px}
+.sbox .search{margin-top:0;padding-right:48px}
+.sbox .search::-webkit-search-cancel-button{display:none}
+.sx{position:absolute;right:4px;top:50%;margin-top:-2px;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:15px;border-radius:8px}
+.sx:hover{color:var(--fg)}
+.sbox+.list{margin-top:6px}
+.search:focus,.inp:focus{border-color:var(--fg)}
+.search:focus-visible,.inp:focus-visible,select.inp:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.cbox:focus-within{box-shadow:0 0 0 2px var(--orange)}
+/* option cards: hover tints, selected is navy */
+.row{border:1px solid var(--line)}
+@media (hover:hover){.row:hover{border-color:var(--line);background:var(--soft);transform:translateY(-1.5px)}}
+.row[aria-checked="true"],.row[aria-checked="true"]:hover{border-color:var(--navy);background:rgba(19,41,75,.06);box-shadow:inset 0 0 0 1px var(--navy)}
+.row:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ck{border:1.5px solid var(--muted)!important}
+.row[aria-checked="true"] .ck{border-color:var(--navy)!important}
+.pgroup{display:flex;flex-direction:column;gap:8px}
+.pgroup[hidden]{display:none}
+.ghd{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:18px 0 2px}
+.pgroup:first-child .ghd{margin-top:4px}
+.tagline{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--orange-soft);color:#9A3412;font-size:11.5px;font-weight:600;vertical-align:2px;line-height:1.6}
+.dayset{border:0;padding:0;margin:24px 0 0;min-width:0}
+.dayset legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
+.dayset .days button{min-width:52px;min-height:44px}
+.trips{display:flex;width:100%}.trips button{flex:1;min-height:44px}
+.seg2 button[aria-checked="true"]{background:var(--bg);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hint.err,.ferr{color:#B42318}
+.ferr{font-size:13px;min-height:18px;margin-top:4px}
+.inp[aria-invalid="true"]{border-color:#B42318}
+.req,.opt{color:var(--muted);font-weight:400}
+/* review */
+.rv-sum{margin:18px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:14.5px;line-height:1.5}
+.review{margin:10px 0 0}
+.rvrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.rvrow:first-child{border-top:0}
+.rvrow dt{color:var(--muted);font-size:14px}.rvrow dd{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-width:0}
+.rvrow dd>span{min-width:0;overflow-wrap:anywhere}
+.rvrow .link{flex:none;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+@media (max-width:560px){.rvrow{grid-template-columns:minmax(0,1fr)}}
+.road-p{overflow-x:clip}
+/* matches list */
+.demo-note{font-size:13.5px;line-height:1.45;color:var(--fg);background:var(--soft);border-left:3px solid var(--orange);padding:9px 12px;border-radius:6px;margin:0 0 16px}
+.lead{margin:0}
+.seg .n{color:var(--muted);font-weight:400}
+.why{grid-column:2/-1;list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:#2C6A4D}
+.why li::before{content:"✓ ";font-weight:700}
+.rdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.nmb{background:none;border:0;padding:10px 0;margin:-10px 0;font:inherit;font-weight:500;color:inherit;text-align:left;cursor:pointer}
+.nmb:hover{text-decoration:underline;text-underline-offset:3px}
+.sect{font-size:12px}
+.nomatch{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 10px;color:var(--muted)}
+.nomatch b{color:var(--fg);display:block}
+.route-line{display:none}
+/* map */
+.leaflet-container.has-tiles{background:#EEEBE5}
+.tiles{filter:saturate(.8) sepia(.05)}
+.leaflet-control-attribution{font-size:10.5px;background:rgba(252,251,248,.88)!important;color:#4A5160}
+.leaflet-control-attribution a{color:#2F4E7A}
+.legend{position:absolute;left:14px;bottom:30px;z-index:500;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;box-shadow:0 4px 14px rgba(20,33,58,.1)}
+.legend[hidden]{display:none}
+.legend b{font-weight:600;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px var(--bg)}
+.legend i.lg-camp{border-radius:3px;background:var(--orange)}
+.you.area{width:8px;height:8px;background:var(--orange);box-shadow:0 0 0 2px var(--bg)}
+.lbl.flipL span{transform:translate(calc(-100% - 12px),-50%)!important}
+.lbl.flipR span{transform:translate(12px,-50%)!important}
+path.pin{cursor:pointer}
+/* profile popup */
+.g-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--fg);font-size:16px;z-index:2}
+.g-x:hover{background:var(--glass-chip,rgba(0,0,0,.06))}
+.g-top{padding-right:40px}
+h2.g-name{margin:0}
+.g-full{display:block;width:100%;margin-top:10px;background:none;border:0;padding:10px;font-weight:600;color:var(--fg);text-decoration:underline;text-underline-offset:3px;position:relative}
+.g-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;position:relative}
+.g-demo{color:var(--muted)}
+.g-link{background:none;border:0;color:var(--fg);padding:10px 8px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.g-hint{display:none}
+/* dialogs */
+#modal .md-bg{position:fixed;inset:0;z-index:1199;background:rgba(20,33,58,.38)}
+#modal .md{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1200;width:min(460px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;background:var(--bg);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(20,33,58,.25)}
+.md h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 6px}
+.md p{margin:0 0 12px;color:var(--muted)}
+.md .fine{font-size:13px;margin:12px 0 0}
+.rep{border:0;padding:0;margin:4px 0 10px}
+.rep label,.rep-blk{display:flex;align-items:center;gap:10px;padding:9px 0;min-height:44px;cursor:pointer}
+.rep input,.rep-blk input{width:18px;height:18px;accent-color:#13294B}
+.rep-more{display:block;font-size:14px;margin:6px 0}
+.md-act{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn.danger{background:#B42318;color:#fff}
+.cmenu{position:absolute;right:10px;top:calc(100% - 4px);z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,33,58,.16);padding:6px;min-width:200px;display:flex;flex-direction:column}
+.cmenu button{background:none;border:0;text-align:left;padding:12px 14px;min-height:44px;border-radius:8px;font-size:15px}
+.cmenu button:hover,.cmenu button:focus-visible{background:var(--soft)}
+.cmenu .danger{color:#B42318}
+.c-more{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:20px;line-height:1;color:var(--fg);flex:none}
+.c-more:hover{background:var(--soft)}
+.sysmsg{align-self:center;max-width:86%;text-align:center;font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:10px;padding:7px 12px;margin:6px 0}
+.sched{margin-top:6px}
+.sc-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.sc-row:first-child{border-top:0}
+.sc-day{width:38px;font-weight:600;flex:none}
+.sc-row .seg2{flex:1;display:flex}.sc-row .seg2 button{flex:1;min-height:44px;font-size:13px;padding:6px 4px}
+/* settings */
+.set-head{display:flex;align-items:center;justify-content:space-between}
+.set-x{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:16px;color:var(--fg)}
+.set-x:hover{background:var(--soft)}
+.set-menu{display:none}
+.set-sub{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+@media (max-width:820px){
+  .set-nav{display:none!important}
+  .set-menu{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 18px}
+  .set-menu button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:12px 14px;min-height:48px;font-size:15px;text-align:left}
+  .set-menu button:first-child{border-top:0}
+  .set-menu button::after{content:"›";color:var(--muted);font-size:18px}
+}
+/* homepage */
+.i-cta>span{color:var(--muted);font-size:14px}
+.i-back{display:flex;align-items:center;gap:16px}
+.i-back .link{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.i-art{display:none}
+@media (min-width:1000px){
+  .i-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center}
+  .i-art{display:block;position:relative;margin:0;padding:22px 0 40px}
+}
+.ex-map svg{display:block;width:100%;height:auto}
+.ex-card{position:absolute;left:-28px;bottom:0;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 14px 34px rgba(20,33,58,.14);animation:exfloat 6s ease-in-out infinite;max-width:300px}
+.ex-card .av{width:40px;height:40px;flex:none;color:#fff;display:inline-grid;place-items:center;border-radius:50%;font-weight:600}
+.ex-card b{display:block}.ex-card small{color:var(--muted);font-size:13px}
+.ex-card .why{margin-top:6px}
+.i-art figcaption{position:absolute;left:12px;top:30px;font-size:12px;font-weight:600;color:var(--muted);background:var(--bg);padding:3px 8px;border-radius:6px}
+.ex-car{position:absolute;right:18px;top:0;width:44px}
+.ex-car svg{display:block;width:100%}
+@keyframes exfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.i-faq,.i-about{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:52px 0;border-top:1px solid var(--line)}
+.i-faq h2,.i-about h2{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.015em;margin:0}
+.i-faq details{border-bottom:1px solid var(--line)}
+.i-faq details:first-child{border-top:1px solid var(--line)}
+.i-faq summary{cursor:pointer;padding:14px 0;min-height:44px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.i-faq summary::-webkit-details-marker{display:none}
+.i-faq summary::after{content:"+";font-size:20px;color:var(--orange);font-weight:400}
+.i-faq details[open] summary::after{content:"−"}
+.i-faq details p{margin:0 0 16px;color:var(--muted);max-width:620px}
+.i-about p{margin:0 0 12px;color:var(--muted);max-width:620px}
+.i-main a:not(.btn){color:var(--fg);text-underline-offset:3px}
+.i-notes{padding:44px 0 52px}
+@media (max-width:760px){.i-faq,.i-about{grid-template-columns:1fr;gap:12px;padding:40px 0}}
+/* how it works: dividers stay clear of the road */
+.i-steps li{border-top:0!important;padding:0!important}
+.i-steps li>.i-n{padding-top:18px}
+.i-steps li>div{padding:18px 0;border-top:1px solid var(--line)}
+.i-steps li:first-child>div{border-top:0;padding-top:4px}
+.i-steps li:first-child>.i-n{padding-top:4px}
+.rcar{width:20px!important}
+.road{opacity:.55!important}
+/* footer */
+.site-foot{padding:36px 0 calc(30px + env(safe-area-inset-bottom,0px))!important}
+.foot-wrap{display:block!important;max-width:1040px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px))}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot-links a{color:#fff;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.foot-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-note{max-width:none!important;margin:16px 0 0!important;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:14px!important;line-height:1.55;color:rgba(255,255,255,.86)!important}
+/* info pages */
+.doc{max-width:680px;padding:44px 0 64px}
+.doc h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,44px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.doc h2{font-size:19px;margin:30px 0 8px}
+.doc ul{padding-left:20px;margin:0}.doc li{margin:8px 0}.doc p{margin:0 0 12px}
+.lede2{font-size:18px;color:var(--muted)}
+.page .i-top .link{color:var(--fg)}
+/* phones */
+@media (max-width:820px){
+  .top .wm{display:inline!important}
+  .top .route{display:none}
+  .route-line{display:block;margin:0 20px 4px;font-size:13.5px;color:var(--fg);font-weight:500;line-height:1.35}
+  .legend{top:10px;bottom:auto;left:10px;right:10px;flex-direction:row;flex-wrap:wrap;gap:2px 12px;padding:6px 10px;font-size:11.5px}
+  .legend b{width:100%}
+  .link,.seg button,.cta,.wb,.p-back,.cfs-back,.days button,.seg2 button,.gear,.me-btn,.tabs button,.g-link,.sb-act .link{min-height:44px}
+  .seg button{display:inline-flex;align-items:center}
+  .cta{padding:10px 14px}
+  .q{padding-top:24px}
+  .ex-card{left:0}
+}
+@media (max-width:340px){.top .wm{display:none!important}}
+.seg button{margin-right:14px;font-size:13.5px}
+.lbl span{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
+/* contrast: orange text a touch deeper so it passes on the light background */
+.wm em,.i-hero h1 .hlw>em{color:#E4631A}
+.logo{min-height:44px}
+.zoom button{width:44px;height:44px}
+#gcard:focus,#modal .md:focus,#set:focus{outline:none}
+@media (max-width:820px){
+  .top .gear{margin-left:auto}
+  .legend{right:66px}
+  .handle{min-height:28px;padding:12px 0 8px}
+  .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;gap:4px;white-space:nowrap}
+}
+.p-pub{margin:6px 0 0;color:var(--muted);font-size:14.5px}.p-pub b{color:var(--fg);font-weight:600}
+.srow .inp{width:100%;margin-top:6px}
+#cIn .sysmsg{display:block}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="chroma-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div id="root" style="height:100%"></div>
 <div id="layer"></div>
 <div id="chatfs"></div>
 <div id="setfs"></div>
 <div id="mini"></div>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="modal"></div>
+<p id="stepLive" class="sr-only" aria-live="polite"></p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -1310,7 +1543,7 @@ const CK='<span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="var(--bg
 
 // ---------- car brands (monogram badges, not official logos) ----------
 const BRANDS={"Toyota":["TY","#C8102E"],"Honda":["H","#2B2B2B"],"Ford":["F","#003478"],"Chevrolet":["CH","#B8860B"],"Nissan":["N","#4A4A4A"],"Hyundai":["HY","#002C5F"],"Kia":["KIA","#05141F"],"Jeep":["J","#3F5A35"],"Subaru":["SU","#1B3F8B"],"Tesla":["T","#CC0000"],"GMC":["GMC","#B11226"],"Ram":["RAM","#2D2D2D"],"Dodge":["D","#B30000"],"Mazda":["MZ","#6B6B6B"],"Volkswagen":["VW","#1E3D7B"],"BMW":["BMW","#1C69D4"],"Mercedes-Benz":["MB","#333333"],"Lexus":["LX","#1A1A1A"],"Audi":["AU","#7A7A7A"],"Chrysler":["CR","#1F3A5F"],"Buick":["BU","#7B1E2B"],"Acura":["AC","#3A3A3A"],"Cadillac":["CA","#7A5C2E"],"Volvo":["VO","#1F4E79"],"Other":["?","#667085"]};
-const brandBadge=(make,cls="")=>{if(!make||!BRANDS[make])return"";const [m,c]=BRANDS[make];return `<span class="brand ${cls}" style="background:${c}" title="${esc(make)}">${m}</span>`};
+const brandBadge=()=>""; // car-brand badges removed
 const carTxt=p=>p.carMake?`${p.carMake}${p.carModel?" "+p.carModel:""}`:"";
 
 // ---------- sessions ----------
@@ -1372,7 +1605,7 @@ function addFam(hs,camp,slot,program,role,from){
   families.push({id:"f"+families.length,from,name:pick(first)+" "+LETTERS[Math.floor(rnd()*LETTERS.length)]+".",color:pick(colors),hs:hs.id,campus:camp.id,slot,
     program:program||pick(camp.programs),kid:pick(kids),grade:pick(["Junior","Senior"]),
     x:Math.round((hs.x+Math.cos(a)*r)*2)/2,y:Math.round((hs.y+Math.sin(a)*r)*2)/2,role,seats:role==="need"?0:1+Math.floor(rnd()*3),
-    carMake:make,carModel:make?pick(models[make]):"",bio:pick(bios),days:pick(["Mon to Fri","Mon to Fri","Mon, Wed, Fri","Tue and Thu"]),since:pick(["August 2026","September 2026","October 2026"])});
+    carMake:make,carModel:make?pick(models[make]):"",trips:["both","both","there","back"][families.length%4],bio:pick(bios),days:pick(["Mon to Fri","Mon to Fri","Mon, Wed, Fri","Tue and Thu"]),since:pick(["August 2026","September 2026","October 2026"])});
 }
 for(let i=0;i<90;i++){const camp=real[i%real.length];let feeders=mappable.filter(s=>nearestCampus(s).id===camp.id);if(!feeders.length)feeders=mappable;
   const ss=sessionsFor(camp);addFam(pick(feeders),camp,ss[Math.floor(i/real.length)%ss.length].key)}
@@ -1381,28 +1614,48 @@ function ensureCompany(){const hs=S[me.hs];if(hs.x==null)return;
   for(let j=have;j<4;j++)addFam(hs,C[me.campus],me.slot,me.program,null,me.from)}
 
 // ---------- state ----------
-const BLANK={hs:null,program:null,campus:null,slot:null,from:null,address:"",home:null,role:null,name:"",kid:"",carMake:"",carModel:"",seats:2,bio:"",photo:null,days:"Mon to Fri"};
+const BLANK={hs:null,program:null,campus:null,slot:null,from:null,address:"",home:null,role:null,name:"",kid:"",carMake:"",carModel:"",seats:2,bio:"",photo:null,days:"Mon to Fri",trips:"both"};
 let me={...BLANK};
 let sync=null, screen="welcome", tab="matches", filter="all", hl=null, openT=null, threads={}, q="", quiet=false, profileOf=null, editing=false;
-try{const s=JSON.parse(localStorage.getItem("wmc3"));if(s&&s.hs&&S[s.hs]&&s.campus&&C[s.campus]&&s.from&&s.name)me={...BLANK,...s}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("wmc3"));if(s&&typeof s==="object"){me={...BLANK,...s};if(me.hs&&!S[me.hs])me.hs=null;if(me.campus&&!C[me.campus])me.campus=null}}catch(e){}
 function save(){try{localStorage.setItem("wmc3",JSON.stringify(me))}catch(e){try{const c={...me,photo:null};localStorage.setItem("wmc3",JSON.stringify(c))}catch(_){}}}
 const origin=()=>(me.from==="home"&&me.home)||(S[me.hs].x!=null?S[me.hs]:C[me.campus]);
 const myColor="#13294B";
 function avatar(p,size){const bg=p.photo?`background-image:url(${p.photo});`:`background-color:${p.color||myColor};`;
-  return `<span class="av" style="${bg}${size?`width:${size}px;height:${size}px;`:""}">${p.photo?"":esc((p.name||"?")[0])}${brandBadge(p.carMake)}</span>`}
+  return `<span class="av" style="${bg}${size?`width:${size}px;height:${size}px;`:""}">${p.photo?"":esc((p.name||"?")[0].toUpperCase())}${brandBadge(p.carMake)}</span>`}
 
 // ---------- welcome page ----------
+const CONTACT_EMAIL="hello@example.com"; // placeholder: replace with the project's real contact address
+function footHTML(){return `<footer class="site-foot"><div class="foot-wrap">
+    <nav class="foot-links" aria-label="Site"><a href="#/about">About</a><a href="#/safety">Safety</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="mailto:${CONTACT_EMAIL}">Contact</a><a href="https://www.west-mec.edu" target="_blank" rel="noopener noreferrer">West-MEC website ↗</a></nav>
+    <p class="foot-note">West-MEC Carpool is an independent, student-built community project. It is not run by or affiliated with West-MEC. West-MEC and campus names belong to the Western Maricopa Education Center.</p>
+  </div></footer>`}
+function heroArt(){const car=carSVG("var(--orange)","var(--navy)","",false);
+  return `<figure class="i-art" aria-label="Example of a match">
+    <div class="ex-map" aria-hidden="true"><svg viewBox="0 0 320 190"><rect width="320" height="190" rx="14" fill="var(--soft)"/>
+      <g stroke="var(--line)" stroke-width="2"><path d="M0 52h320M0 118h320M70 0v190M176 0v190M262 0v190"/></g>
+      <path class="ex-route" d="M48 150 C 96 140, 130 96, 176 84 S 250 52, 272 40" fill="none" stroke="var(--orange)" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="butt"/>
+      <circle cx="48" cy="150" r="16" fill="var(--orange)" opacity=".16"/><circle cx="48" cy="150" r="6" fill="var(--fg)"/>
+      <rect x="264" y="32" width="16" height="16" rx="4" fill="var(--orange)"/>
+      <circle class="ex-pin" cx="96" cy="128" r="7" fill="#13294B" stroke="var(--bg)" stroke-width="2"/><circle class="ex-pin" cx="150" cy="104" r="7" fill="#2F7D5B" stroke="var(--bg)" stroke-width="2"/><circle class="ex-pin" cx="208" cy="134" r="7" fill="#C2410C" stroke="var(--bg)" stroke-width="2" opacity=".5"/></svg></div>
+    <div class="ex-card"><span class="av" style="background-color:#2F5D8A">K</span><div><b>Keisha A.</b><small>Can drive, 1 seat · 0.4 mi</small><ul class="why"><li>Same session</li><li>Same start point</li><li>Mon, Wed, Fri</li></ul></div></div>
+    <figcaption>Example match</figcaption><span class="ex-car" aria-hidden="true">${car}</span></figure>`}
 function introHTML(){
   const nC=campuses.filter(c=>c.type==="campus").length,nS=schools.length,nP=programs.length;
-  const first=!introSeen(),car=carSVG("var(--orange)","var(--navy)","",false);
+  const first=!introSeen(),car=carSVG("var(--orange)","var(--navy)","",false),back=complete();
+  const faq=[["Is it free?","Yes. There's no cost to use West-MEC Carpool."],
+    ["Who can see my address?","No one. You only enter a ZIP code or nearby cross streets, and other parents see a rough area about a mile wide, never a street address."],
+    ["How do I know other families are real?","Right now the site is a demo and every family you see is a sample. When it launches, parents will confirm they're a West-MEC family before they can message anyone. Always meet the other family before your student rides with them."],
+    ["Is this run by West-MEC?","No. It's an independent, student-built community project and isn't affiliated with West-MEC. For enrollment and schedules, go to west-mec.edu."],
+    ["How do I delete my account?","Open Settings, go to Account, and choose Delete my account and data. Everything is removed straight away."]];
   return `<div class="intro${first?" first":""}" id="intro">
-  <header class="i-top">${LOGO()}${me.name?`<button class="link" id="resume">Continue as ${esc(me.name.split(" ")[0])}</button>`:""}</header>
-  <main class="i-main">
-    <section class="i-hero">
+  <header class="i-top">${LOGO()}${back?`<div class="i-back"><button class="link" id="edit">Edit my answers</button><button class="btn sm" id="resume">Continue as ${esc(firstName(me.name))}</button></div>`:""}</header>
+  <main class="i-main" id="main">
+    <section class="i-hero"><div class="i-copy">
       <h1><span class="w" style="--k:0">Share</span> <span class="w" style="--k:1">the</span> <span class="w" style="--k:2">drive</span><br><span class="w" style="--k:3">to</span> <span class="hl"><span class="hlw"><em>West-MEC</em>.</span><i class="ul" aria-hidden="true"></i><span class="hcar" aria-hidden="true">${car}</span></span></h1>
       <p class="i-lede">West-MEC classes run on their own schedule, at campuses spread across the valley. Find another family going to the same campus at the same time, and take turns driving.</p>
       <div class="i-cta"><button class="btn i-go bcar-btn" id="go"><span class="bclip" aria-hidden="true"><span class="bcar">${car}</span></span><span class="btx">Find a carpool</span></button><span>Takes about a minute.</span></div>
-    </section>
+    </div>${heroArt()}</section>
     <section class="i-how" aria-labelledby="how">
       <h2 id="how">How it works</h2>
       <div class="i-stepw"><ol class="i-steps">
@@ -1412,24 +1665,51 @@ function introHTML(){
       </ol><i class="road" aria-hidden="true"></i><span class="rcar" aria-hidden="true">${car}</span></div>
     </section>
     <section class="i-notes">
-      <p class="rv">${LOCK}<b>Your address stays private.</b> Other parents only see a rough area, and messages are checked for bad language, links and scams.</p>
+      <p class="rv">${LOCK}<b>Your address stays private.</b> Other parents only see a rough area, and messages are checked for bad language, links and scams. <a href="#/safety">Safety tips</a></p>
       <p class="rv"><b>Every campus is included:</b> <span class="cnt" data-to="${nC}">${nC}</span> West-MEC campuses, <span class="cnt" data-to="${nS}">${nS}</span> high schools and <span class="cnt" data-to="${nP}">${nP}</span> programs.</p>
-      <button class="link go2" id="go2"><span class="bcar2" aria-hidden="true">${car}</span>Get started <span class="arr">→</span></button>
     </section>
+    <section class="i-faq" aria-labelledby="faqh"><h2 id="faqh">Questions</h2><div>${faq.map(([qq,a])=>`<details><summary>${qq}</summary><p>${a}</p></details>`).join("")}</div></section>
+    <section class="i-about" aria-labelledby="abouth"><h2 id="abouth">About</h2><div><p>West-MEC Carpool is an independent community project built by Kavin, a student, to make it easier for families to share the drive to West-MEC's campuses. Classes start at different times from the high school day and campuses are spread across the valley, so getting there can be hard. Sharing rides saves time and gas.</p><p><a href="#/about">More about the project</a> · <a href="mailto:${CONTACT_EMAIL}">Contact</a></p></div></section>
   </main>
-  <footer class="site-foot"><div class="foot-wrap">
-    <p>For programs, campuses and enrollment, go to the source.</p>
-    <a class="wm-btn" href="https://www.west-mec.edu" target="_blank" rel="noopener noreferrer">Visit the West-MEC website ↗</a>
-  </div><p class="foot-note">West-MEC Carpool is an independent community project, not an official West-MEC service. West-MEC and campus names belong to the Western Maricopa Education Center.</p></footer>
+  ${footHTML()}
   </div>`;
 }
 function playIntro(){
-  const start=()=>{screen="hs";q="";render()};
-  $("#go").onclick=start;$("#go2").onclick=start;
+  $("#go").onclick=()=>{screen=complete()?"review":"hs";editReturn=false;q="";render()};
   const rs=$("#resume");if(rs)rs.onclick=()=>{screen="app";ensureCompany();render()};
+  const ed=$("#edit");if(ed)ed.onclick=()=>{screen="review";q="";render()};
   introMotion();
 }
-
+// ---------- info pages ----------
+const PAGES={
+  safety:["Safety tips",`<p class="lede2">You're trusting another family with your student. Take it slowly and use your judgement.</p>
+    <h2>Before the first ride</h2><ul><li><b>Meet the other family first,</b> in person, somewhere public like the campus parking lot or a coffee shop.</li><li><b>Share car details.</b> Swap the make, model, color and license plate, and who will be driving.</li><li><b>Talk to your student.</b> Make sure they know who is picking them up, what car to look for, and what to do if plans change.</li><li><b>Agree on the basics:</b> pickup times, how long to wait, seat belts, phones while driving, and who to call if something goes wrong.</li></ul>
+    <h2>While you're chatting</h2><ul><li><b>Keep your exact address to yourself</b> until you've met and you trust the family. A nearby corner or the school works fine for pickups.</li><li>Messages are checked for bad language, links and scams, but no filter is perfect. If something feels off, stop.</li><li>Use <b>Report</b> or <b>Block</b> on any profile or chat.</li></ul>
+    <h2>Every day</h2><ul><li>Have your student text you when they're picked up and when they arrive.</li><li>Keep a backup plan for sick days and late pickups.</li><li>In an emergency, call 911.</li></ul>`],
+  privacy:["Privacy policy",`<p class="lede2">Last updated November 2026. This is a plain-language summary for a community project still in development.</p>
+    <h2>What we collect</h2><ul><li>Your student's high school, West-MEC program, campus, session and days.</li><li>A ZIP code or nearby cross streets, which we round to an area about a mile wide.</li><li>Your name, your student's first name, an optional photo and bio, and your car if you drive.</li><li>Messages you send to other families.</li></ul>
+    <h2>What other parents see</h2><ul><li>Your first name and last initial, your student's first name, your rough area, session and carpool details.</li><li>Never your street address, phone number or email. You choose if and when to share those.</li></ul>
+    <h2>Where it's kept</h2><p>In this demo, everything stays in your own browser on this device. Nothing is sent to a server. When the site launches with accounts, data will be stored securely, only rough areas will ever be visible to other parents, and this page will be updated first.</p>
+    <h2>What we don't do</h2><ul><li>We don't sell or share your information with anyone.</li><li>We don't use ads or tracking.</li></ul>
+    <h2>Deleting your data</h2><p>Open Settings, go to Account, and choose Delete my account and data. Questions? <a href="mailto:${CONTACT_EMAIL}">Contact us</a>.</p>`],
+  terms:["Terms of use",`<p class="lede2">Last updated November 2026. Please read these before you use the site.</p>
+    <ul><li><b>Independent project.</b> West-MEC Carpool is a student-built community project. It isn't run by, endorsed by or affiliated with West-MEC or any school district.</li>
+    <li><b>Parents and guardians only.</b> You must be 18 or older and the parent or guardian of a West-MEC student to create a profile.</li>
+    <li><b>You make the decisions.</b> We help families find each other. We don't screen drivers, check licenses, insurance or vehicles, or supervise rides. Each family is responsible for deciding whether a carpool is safe.</li>
+    <li><b>Be honest and respectful.</b> No fake profiles, harassment, spam, or sharing other people's information. We may remove anyone who breaks these rules.</li>
+    <li><b>No guarantees.</b> The site is provided as is. Schedules and campus details can change, so check with West-MEC.</li>
+    <li><b>Demo.</b> The families shown right now are samples, not real people.</li></ul>
+    <p>Questions? <a href="mailto:${CONTACT_EMAIL}">Contact us</a>.</p>`],
+  about:["About West-MEC Carpool",`<p class="lede2">An independent, student-built community project.</p>
+    <p>West-MEC Carpool was built by Kavin, a student, to help families share the drive to West-MEC's campuses. West-MEC sessions run on their own schedule, separate from the high school day, and campuses are spread across the West Valley. That can mean a lot of driving for one family, and a lot less if two families share it.</p>
+    <p>The site is not run by or affiliated with West-MEC. For programs, campuses and enrollment, visit <a href="https://www.west-mec.edu" target="_blank" rel="noopener noreferrer">west-mec.edu</a>.</p>
+    <h2>Where things stand</h2><p>This is a working demo. The families you see are samples, and your answers are saved only on your device. The next step is real accounts so families can find each other.</p>
+    <h2>Contact</h2><p>Questions, ideas or a problem to report? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`]};
+function renderPage(){destroyMap();const pg=PAGES[pageId]||PAGES.about;
+  $("#root").innerHTML=`<div class="intro page"><header class="i-top">${LOGO()}<a class="link" href="#/">← Back to home</a></header>
+    <main class="i-main" id="main"><article class="doc"><h1 tabindex="-1" id="ph">${pg[0]}</h1>${pg[1]}</article></main>${footHTML()}</div>`;
+  window.scrollTo(0,0);try{$("#ph").focus({preventScroll:true})}catch(e){}
+  const live=$("#stepLive");if(live)live.textContent=pg[0]}
 // ---------- brand: car logo + wordmark ----------
 // body = car paint, det = windows/wheels/speed lines
 const carSVG=(body,det,cls="",lines=true)=>`<svg class="${cls}" viewBox="0 0 46 26" aria-hidden="true" focusable="false">
@@ -1439,7 +1719,7 @@ const carSVG=(body,det,cls="",lines=true)=>`<svg class="${cls}" viewBox="0 0 46 
   <rect x="39.6" y="13" width="2.6" height="1.7" rx=".8" fill="#FFE2B8"/>
   <g class="wh"><circle cx="15" cy="20.2" r="3.9" fill="${det}"/><circle cx="15" cy="20.2" r="1.4" fill="${body}"/><path d="M15 18.6v-1.9" stroke="${body}" stroke-width=".9" stroke-linecap="round"/></g>
   <g class="wh"><circle cx="34.6" cy="20.2" r="3.9" fill="${det}"/><circle cx="34.6" cy="20.2" r="1.4" fill="${body}"/><path d="M34.6 18.6v-1.9" stroke="${body}" stroke-width=".9" stroke-linecap="round"/></g></g></svg>`;
-const LOGO=()=>`<a class="logo" href="#top" aria-label="West-MEC Carpool home">${carSVG("var(--orange)","var(--navy)","logo-car")}<span class="wm"><b>West-MEC</b> <em>Carpool</em></span></a>`;
+const LOGO=()=>`<a class="logo" href="#/" aria-label="West-MEC Carpool home">${carSVG("var(--orange)","var(--navy)","logo-car")}<span class="wm"><b>West-MEC</b> <em>Carpool</em></span></a>`;
 function goHome(){
   const sm=reduce()?"auto":"smooth";
   if(screen==="app"){closeMini(true);closeProfile();closeChat(true);if(setOpen)closeSettings();
@@ -1561,160 +1841,278 @@ function introMotion(){
 }
 
 // ---------- form: road progress, step slides, filtering ----------
-let obPrev="welcome",roadP=0;
+let obPrev="welcome",roadP=0,editReturn=false;
 const FLAG=`<svg viewBox="0 0 14 20" aria-hidden="true"><path d="M2 19V2" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 2.5h9l-2 3 2 3h-9z" fill="var(--orange)"/></svg>`;
 const CARQ=`<svg viewBox="0 0 46 40" width="62" height="54" aria-hidden="true"><text x="23" y="12" text-anchor="middle" font-family="var(--serif)" font-size="13" font-weight="600" fill="var(--navy)">?</text><g transform="translate(0,14)">${carSVG("var(--orange)","var(--navy)","",false).replace(/<\/?svg[^>]*>/g,"")}</g></svg>`;
-function roadHTML(p){return `<div class="road-p" style="--p:${p}" aria-hidden="true"><span class="rp-fill"></span><span class="rp-dash"></span><span class="rp-flag">${FLAG}</span><span class="rp-carw"><span class="rp-car">${carSVG("var(--orange)","var(--navy)","",false)}</span></span></div>`}
-function moveRoad(p,i){const rd=$(".road-p");if(!rd)return;const from=roadP;roadP=p;if(from===p)return;
+function roadHTML(p,i,n){const txt=i<n?`Step ${i+1} of ${n}`:"Review your answers";
+  return `<div class="road-p" style="--p:${p}" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="${n+1}" aria-valuenow="${i+1}" aria-valuetext="${txt}"><span class="rp-fill"></span><span class="rp-dash"></span><span class="rp-flag">${FLAG}</span><span class="rp-carw"><span class="rp-car">${carSVG("var(--orange)","var(--navy)","",false)}</span></span></div>`}
+function moveRoad(p){const rd=$(".road-p");if(!rd)return;const from=roadP;roadP=p;if(from===p)return;
   const cw=rd.querySelector(".rp-car");if(cw&&!reduce()){cw.classList.add(p<from?"back":"fwd");setTimeout(()=>cw.classList.remove("fwd","back"),560)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>rd.style.setProperty("--p",p)));
-  if(p===1&&from<1&&!reduce())setTimeout(()=>celebrate(rd),560)}
-function celebrate(rd){if(!rd.isConnected)return;const car=rd.querySelector(".rp-car");car.animate([{transform:"none"},{transform:"translateY(-7px)",offset:.4},{transform:"none",offset:.75},{transform:"translateY(-2px)",offset:.88},{transform:"none"}],{duration:520,easing:"ease-out"});
-  const fl=rd.querySelector(".rp-flag");const small=innerWidth<=820;
-  for(let k=0;k<(small?10:16);k++){const c=document.createElement("i");c.className="cf "+(k%2?"nv":"or");fl.appendChild(c);const a=-Math.PI*(.15+Math.random()*.7),d=(small?22:34)+Math.random()*24;
-    c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*300}deg)`,opacity:1,offset:.7},{transform:`translate(${Math.cos(a)*d*1.1}px,${Math.sin(a)*d+12}px) rotate(${Math.random()*400}deg)`,opacity:0}],{duration:700+Math.random()*200,easing:"cubic-bezier(.2,.8,.3,1)",fill:"forwards"}).onfinish=()=>c.remove()}}
+  if(p===1&&from<1&&!reduce())setTimeout(()=>{const car=rd.querySelector(".rp-car");if(car&&car.isConnected)car.animate([{transform:"none"},{transform:"translateY(-6px)",offset:.4},{transform:"none",offset:.75},{transform:"translateY(-2px)",offset:.88},{transform:"none"}],{duration:520,easing:"ease-out"})},560)}
 function mkGhost(oldQ){if(!oldQ||reduce())return null;const r=oldQ.getBoundingClientRect();
-  const g=oldQ.cloneNode(true);g.classList.add("q-ghost");g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
-  Object.assign(g.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",margin:"0",pointerEvents:"none",zIndex:50});
+  const g=oldQ.cloneNode(true);g.classList.add("q-ghost");g.setAttribute("aria-hidden","true");g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  Object.assign(g.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",margin:"0",pointerEvents:"none",zIndex:50,overflow:"hidden"});
   document.body.appendChild(g);return g}
 function slideQ(g,dir){if(!g)return;const small=innerWidth<=820,dx=small?28:48;
   g.animate([{transform:"none",opacity:1},{transform:`translateX(${-dir*dx}px)`,opacity:0}],{duration:small?170:200,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).onfinish=()=>g.remove();
   const nq=$(".ob .q");if(nq)nq.animate([{transform:`translateX(${dir*dx}px)`,opacity:0},{transform:"none",opacity:1}],{duration:small?250:300,delay:small?50:70,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})}
-function focusStep(){if(!matchMedia("(pointer:fine)").matches)return;const el=$("#search")||$(".q .inp")||$('#opts .row[aria-pressed="true"]')||$("#opts .row");if(el)try{el.focus({preventScroll:true})}catch(e){}}
-function filterRows(){const list=$("#opts");if(!list)return;const ql=q.toLowerCase().trim(),anim=!reduce();
-  const rows=[...list.querySelectorAll(".row[data-k]")],st=list.scrollTop,vh=list.clientHeight,before=new Map();
+function focusStep(){const fine=matchMedia("(pointer:fine)").matches;
+  const el=fine&&($("#search")||$(".q .inp")||$('#opts [role="radio"][aria-checked="true"]')||$('#opts [role="radio"]:not([hidden])'));
+  try{(el||$("#qh")).focus({preventScroll:true})}catch(e){}}
+const normQ=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+const visRows=()=>[...document.querySelectorAll('#opts .row:not([hidden])')];
+function roving(){const rows=visRows();const cur=rows.find(r=>r.getAttribute("aria-checked")==="true")||rows[0];
+  document.querySelectorAll("#opts .row").forEach(r=>r.tabIndex=r===cur?0:-1)}
+function filterRows(){const list=$("#opts");if(!list)return;const ql=normQ(q),anim=!reduce();
+  const rows=[...list.querySelectorAll(".row[data-k]")],lt=list.getBoundingClientRect().top,before=new Map();
   rows.forEach(r=>{if(!r.hidden)before.set(r,r.offsetTop)});
   const out=[];let shown=0;rows.forEach(r=>{const m=r.dataset.k.includes(ql);if(m)shown++;if(!m&&!r.hidden)out.push(r);r.hidden=!m});
-  const inView=t=>t>st-80&&t<st+vh+80;
-  if(anim){out.forEach(r=>{const t=before.get(r);if(!inView(t))return;const g=r.cloneNode(true);g.hidden=false;g.classList.add("row-ghost");g.style.top=t+"px";list.appendChild(g);
+  list.querySelectorAll(".pgroup").forEach(g=>{g.hidden=!g.querySelector(".row:not([hidden])")});
+  const inView=t=>lt+t>-80&&lt+t<innerHeight+80;
+  if(anim){out.forEach(r=>{const t=before.get(r);if(!inView(t))return;const g=r.cloneNode(true);g.hidden=false;g.removeAttribute("id");g.setAttribute("aria-hidden","true");g.classList.add("row-ghost");g.style.top=t+"px";list.appendChild(g);
       g.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(.97)"}],{duration:180,easing:"ease-in",fill:"forwards"}).onfinish=()=>g.remove()});
     rows.forEach(r=>{if(r.hidden)return;const b=before.get(r),a=r.offsetTop;if(!inView(a))return;
       if(b==null)r.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:240,delay:60,easing:"ease-out",fill:"backwards"});
       else if(b!==a)r.animate([{transform:`translateY(${b-a}px)`},{transform:"none"}],{duration:280,easing:"cubic-bezier(.2,.8,.2,1)"})})}
-  const nr=list.querySelector(".nores");if(nr){const was=nr.hidden;nr.hidden=shown>0;if(was&&!nr.hidden&&anim)nr.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})}}
+  const nr=list.querySelector(".nores");if(nr){const was=nr.hidden;nr.hidden=shown>0;if(was&&!nr.hidden&&anim)nr.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})}
+  const live=$("#stepLive");if(live)live.textContent=shown?`${shown} result${shown===1?"":"s"}`:"No results";
+  const sx=$("#sx");if(sx)sx.hidden=!q;roving()}
+
+// ---------- names ----------
+const tc=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim().replace(/(^|[\s'-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
+const firstName=n=>tc(n).split(" ")[0]||"";
+const pubName=n=>{const p=tc(n).split(" ");return p.length>1?`${p[0]} ${p[p.length-1][0]}.`:p[0]||""};
+const NAME_RE=/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
+function nameErr(v,kid){v=String(v||"").trim().replace(/\s+/g," ");
+  if(!v)return kid?"Add your student's first name.":"Add your name.";
+  if(v.length<2)return "That looks too short.";
+  if(v.length>(kid?20:40))return kid?"Use 20 characters or fewer.":"Use 40 characters or fewer.";
+  if(!NAME_RE.test(v))return "Use letters only. Spaces, hyphens and apostrophes are fine.";
+  if(kid&&/\s/.test(v))return "Just their first name, please.";
+  return ""}
+
+// ---------- rough location from a ZIP code or cross streets ----------
+// approximate ZIP centres (lat,lng); rounded again below, so they only place you in the right area
+const ZIPS={85003:[33.451,-112.078],85004:[33.452,-112.068],85006:[33.465,-112.048],85007:[33.446,-112.09],85008:[33.465,-111.99],85009:[33.456,-112.128],85012:[33.508,-112.07],85013:[33.509,-112.083],85014:[33.509,-112.057],85015:[33.508,-112.101],85016:[33.507,-112.032],85017:[33.515,-112.122],85018:[33.495,-111.99],85019:[33.512,-112.142],85020:[33.565,-112.055],85021:[33.56,-112.093],85022:[33.63,-112.052],85023:[33.632,-112.111],85024:[33.68,-112.041],85027:[33.684,-112.115],85028:[33.586,-112.009],85029:[33.596,-112.12],85031:[33.494,-112.169],85032:[33.625,-112.003],85033:[33.494,-112.213],85035:[33.472,-112.191],85037:[33.491,-112.26],85041:[33.389,-112.095],85042:[33.375,-112.03],85043:[33.432,-112.197],85050:[33.69,-111.97],85051:[33.559,-112.133],85053:[33.63,-112.132],85083:[33.722,-112.163],85085:[33.758,-112.093],85086:[33.818,-112.115],85087:[33.92,-112.12],85301:[33.533,-112.18],85302:[33.567,-112.176],85303:[33.528,-112.214],85304:[33.598,-112.176],85305:[33.528,-112.25],85306:[33.623,-112.177],85307:[33.54,-112.312],85308:[33.665,-112.184],85309:[33.535,-112.375],85310:[33.704,-112.163],85322:[33.35,-112.85],85323:[33.43,-112.33],85326:[33.37,-112.58],85335:[33.59,-112.33],85337:[32.95,-112.72],85338:[33.41,-112.39],85339:[33.33,-112.17],85340:[33.505,-112.41],85345:[33.575,-112.235],85351:[33.605,-112.28],85353:[33.425,-112.265],85354:[33.42,-112.95],85355:[33.58,-112.44],85361:[33.73,-112.6],85363:[33.585,-112.3],85373:[33.69,-112.297],85374:[33.65,-112.37],85375:[33.685,-112.36],85378:[33.64,-112.33],85379:[33.605,-112.375],85381:[33.605,-112.225],85382:[33.63,-112.25],85383:[33.725,-112.27],85387:[33.715,-112.455],85388:[33.61,-112.45],85390:[33.97,-112.73],85392:[33.475,-112.31],85395:[33.475,-112.41],85396:[33.52,-112.65]};
+function placeHome(str){const s=String(str||"").trim();if(!s)return null;
+  const z=s.match(/\b(8[56]\d{3})\b/);
+  if(z){const c=ZIPS[z[1]];if(!c)return {bad:"zip"};const x=Math.round(-(c[1]+112.074)*57.6*2)/2,y=Math.round((c[0]-33.4515)*69.05*2)/2;
+    const a=nearestName(AVES,x),b=nearestName(STS,y);return {x,y,near:a&&b?`${b} and ${a}`:`the ${z[1]} area`}}
+  return placeAddress(s.replace(/&|\band\b|@|\//gi," "))}
 
 // ---------- onboarding ----------
-const STEPS=["hs","program","campus","slot","from","role","about"];
-function render(){screen==="app"?renderApp():renderOb()}
-function renderOb(){
-  destroyMap();
-  const root=$("#root");
-  if(screen==="welcome"){
-    root.innerHTML=introHTML();playIntro();obPrev="welcome";
-    return;
-  }
-  const i=STEPS.indexOf(screen); let body="", title="", sub="", next=false;
+const STEPS=["hs","program","campus","slot","home","from","role","about"];
+const STEP_TITLE={hs:"High school",program:"Program",campus:"Campus",slot:"Session and days",home:"Home area",from:"Rides",role:"How you carpool",about:"Your profile"};
+const PROG_GROUPS=[["Health care",["Dental Assisting","Emergency Medical Technology","Emergency Room Technology","Medical Assisting","Medical Laboratory Science","Nursing Services","Patient Care Technology","Pharmacy Science","Physical Therapy","Sterile Processing Technology","Veterinary Science"]],
+  ["Technology",["Architectural Design","Artificial Intelligence","Coding","Drone Technology","IT Security"]],
+  ["Construction and trades",["Air Conditioning Technology","Electrical Trade Specialty","Energy Operations","General Construction Technology","Low-Voltage Electrical","Plumbing Technology","Precision Machining","Water Systems","Welding Technology"]],
+  ["Manufacturing and robotics",["Advanced Manufacturing","Automation & Robotic Systems","Energy & Manufacturing Systems","Logistics, Distribution & Robotics"]],
+  ["Transportation",["Automotive Technology","Aviation Maintenance Technology","Collision Repair & Refinishing","Medium/Heavy Diesel Technology","Powersports Technology"]],
+  ["Beauty, food and hospitality",["Aesthetics","Cosmetology","Culinary Arts","Hairstyling","Hospitality Management"]],
+  ["Public safety and services",["Early Childhood Education","Fire Science","Law & Public Safety","Paralegal"]]];
+{const grouped=new Set(PROG_GROUPS.flatMap(g=>g[1]));const rest=programs.filter(p=>!grouped.has(p));if(rest.length)PROG_GROUPS.push(["Other programs",rest]);PROG_GROUPS.forEach(g=>g[1]=g[1].filter(p=>programs.includes(p)))}
+const sessStart=s=>(s.time.match(/^\D*([\d:]+\s*[AP]M)/)||[])[1]||"";
+const fromOK=v=>v==="home"||(me.slot&&me.slot!=="am"&&S[me.hs]&&S[me.hs].x!=null);
+function firstIncomplete(){
+  if(!me.hs||!S[me.hs])return "hs";if(!me.program)return "program";
+  if(!me.campus||!C[me.campus]||!C[me.campus].programs.includes(me.program))return "campus";
+  if(!me.slot||!sessionsFor(C[me.campus]).some(x=>x.key===me.slot)||!daysList().length)return "slot";
+  if(!me.home)return "home";if(!me.from||!fromOK(me.from))return "from";if(!me.role)return "role";
+  if(nameErr(me.name)||nameErr(me.kid,1))return "about";return null}
+const complete=()=>!firstIncomplete();
+const radio=(v,on,inner,extra="")=>`<button type="button" class="row" role="radio" aria-checked="${on}" data-v="${esc(v)}" ${extra}>${inner}</button>`;
+function stepBody(){let body="",title="",sub="",next=false,nextTxt="Continue";
   if(screen==="hs"){
     title="Which high school does your student attend?"; sub="Pick their home high school.";
-    const ql=q.toLowerCase(),key=s=>(s.name+" "+s.district).toLowerCase(),any=schools.some(s=>key(s).includes(ql));
-    body=`<input class="search" id="search" placeholder="Search ${schools.length} schools" value="${esc(q)}" aria-label="Search high schools" autocomplete="off">
-      <div class="list scroll" id="opts">${schools.map(s=>`<button class="row" data-k="${esc(key(s))}" ${key(s).includes(ql)?"":"hidden"} data-v="${s.id}" aria-pressed="${me.hs===s.id}"><span><b>${esc(s.name)}</b><small>${esc(s.district)}</small></span></button>`).join("")}<div class="nores" ${any?"hidden":""}>${CARQ}<p>No schools found.</p></div></div>`;
+    const ql=normQ(q),key=s=>normQ(s.name+" "+s.district+" "+hsShort(s.name)),any=schools.some(s=>key(s).includes(ql));
+    body=`<div class="sbox"><input class="search" id="search" type="search" placeholder="Search ${schools.length} schools or districts" value="${esc(q)}" aria-label="Search high schools or districts" aria-controls="opts" autocomplete="off" enterkeyhint="go"><button type="button" class="sx" id="sx" aria-label="Clear search" ${q?"":"hidden"}>✕</button></div>
+      <div class="list" id="opts" role="radiogroup" aria-labelledby="qh">${schools.map(s=>radio(s.id,me.hs===s.id,`<span><b>${esc(s.name)}</b><small>${esc(s.district)}</small></span>`,`data-k="${esc(key(s))}" ${key(s).includes(ql)?"":"hidden"}`)).join("")}<div class="nores" ${any?"hidden":""}>${CARQ}<p>No schools found.</p></div></div>`;
   } else if(screen==="program"){
     title="Which West-MEC program are they in?"; sub="Not enrolled yet? Pick the one they're applying for.";
-    const ql=q.toLowerCase(),any=programs.some(p=>p.toLowerCase().includes(ql));
-    body=`<input class="search" id="search" placeholder="Search ${programs.length} programs" value="${esc(q)}" aria-label="Search programs" autocomplete="off">
-      <div class="list scroll" id="opts">${programs.map(p=>`<button class="row" data-k="${esc(p.toLowerCase())}" ${p.toLowerCase().includes(ql)?"":"hidden"} data-v="${esc(p)}" aria-pressed="${me.program===p}"><span><b>${esc(p)}</b></span></button>`).join("")}<div class="nores" ${any?"hidden":""}>${CARQ}<p>No programs found.</p></div></div>`;
+    const ql=normQ(q),any=programs.some(p=>normQ(p).includes(ql));
+    body=`<div class="sbox"><input class="search" id="search" type="search" placeholder="Search ${programs.length} programs" value="${esc(q)}" aria-label="Search programs" aria-controls="opts" autocomplete="off" enterkeyhint="go"><button type="button" class="sx" id="sx" aria-label="Clear search" ${q?"":"hidden"}>✕</button></div>
+      <div class="list" id="opts" role="radiogroup" aria-labelledby="qh">${PROG_GROUPS.map(([g,ps],gi)=>{const vis=ps.some(p=>normQ(p).includes(ql));return `<div class="pgroup" role="group" aria-labelledby="pg${gi}" ${vis?"":"hidden"}><h2 class="ghd" id="pg${gi}">${esc(g)}</h2>${ps.map(p=>radio(p,me.program===p,`<span><b>${esc(p)}</b></span>`,`data-k="${esc(normQ(p))}" ${normQ(p).includes(ql)?"":"hidden"}`)).join("")}</div>`}).join("")}<div class="nores" ${any?"hidden":""}>${CARQ}<p>No programs found.</p></div></div>`;
   } else if(screen==="campus"){
     title="Which campus?"; sub="Students usually go to the campus closest to their high school.";
     const from=S[me.hs].x!=null?S[me.hs]:{x:12,y:6};
     const list=campuses.filter(c=>c.programs.includes(me.program)).sort((a,b)=>dist(a,from)-dist(b,from));
-    body=`<div class="list" id="opts">${list.map((c,k)=>`<button class="row" data-v="${c.id}" aria-pressed="${me.campus===c.id}"><span><b>${esc(short(c.name))}</b><small>${esc(c.addr)}</small></span>${k===0&&list.length>1?`<span class="tagline">Closest</span>`:""}</button>`).join("")}</div>`;
+    body=`<div class="list" id="opts" role="radiogroup" aria-labelledby="qh">${list.map((c,k)=>radio(c.id,me.campus===c.id,`<span><b>${esc(short(c.name))}${k===0&&list.length>1?` <span class="tagline">Closest</span>`:""}</b><small>${esc(c.addr)}</small></span>`)).join("")}</div>`;
   } else if(screen==="slot"){
     title="When is their session?"; sub="These are West-MEC's published times for this campus.";
-    body=`<div class="list" id="opts">${sessionsFor(C[me.campus]).map(s=>`<button class="row" data-v="${s.key}" aria-pressed="${me.slot===s.key}"><span><b>${s.time}</b><small>${s.label}</small></span></button>`).join("")}</div>`;
+    const ss=sessionsFor(C[me.campus]),dl=daysList();
+    body=`<div class="list" id="opts" role="radiogroup" aria-labelledby="qh">${ss.map(s=>radio(s.key,me.slot===s.key,`<span><b>${slotName[s.key]}</b><small>${esc(s.time.replace(/^About /,""))}${s.label!==slotName[s.key]?` · ${esc(s.label)}`:""}</small></span>`)).join("")}</div>
+      <fieldset class="dayset"><legend>Which days do you need rides?</legend><div class="days">${DAYS.map(d=>`<button type="button" data-day="${d}" aria-pressed="${dl.includes(d)}">${d}</button>`).join("")}</div><p class="hint" id="dayHint">${dl.length?"":"Pick at least one day."}</p></fieldset>`;
+    next=true;
+  } else if(screen==="home"){
+    title="Where do you live?"; sub="Other families only see a rough area, never your address.";
+    const pl=placeHome(me.address);
+    body=`<div class="form"><div><label for="addr">ZIP code or nearest cross streets</label>
+      <input class="inp" id="addr" placeholder="e.g. 85338 or Bell Rd & 83rd Ave" value="${esc(me.address)}" autocomplete="postal-code" enterkeyhint="next" aria-describedby="addrHint">
+      <div class="hint ${pl&&!pl.bad?"ok":""}" id="addrHint" aria-live="polite">${pl&&!pl.bad?`We'll show you near ${esc(pl.near)}. Your exact address is never shown.`:"A ZIP code works fine. We round it to about a mile."}</div></div></div>`;
+    next=true;
   } else if(screen==="from"){
-    title="Where will rides start?"; sub="Some students go to West-MEC from home, others leave straight from their high school.";
-    const pl=placeAddress(me.address);
-    body=`<div class="list" id="opts">
-      <button class="row" data-v="home" aria-pressed="${me.from==="home"}"><span><b>From home</b><small>Before or after the school day</small></span></button>
-      <button class="row" data-v="school" aria-pressed="${me.from==="school"}"><span><b>From ${esc(hsShort(S[me.hs].name))}</b><small>Mid-day, between their high school and West-MEC</small></span></button></div>
-      <div class="form" id="addrBox" ${me.from==="home"?"":"hidden"}><div><label for="addr">Home address</label>
-        <input class="inp" id="addr" placeholder="e.g. 14802 W Wigwam Blvd, Goodyear" value="${esc(me.address)}" autocomplete="street-address">
-        <div class="hint ${pl?"ok":""}" id="addrHint">${pl?`We'll show you near ${esc(pl.near)}. Your exact address stays private.`:"Only a rough area near you is ever shown to other families."}</div></div></div>`;
-    next=me.from==="home";
+    title="Where will rides start?";
+    const ss=sessionsFor(C[me.campus]).find(x=>x.key===me.slot),start=ss?sessStart(ss):"",hsOK=S[me.hs].x!=null&&me.slot!=="am";
+    sub=me.slot==="am"?"Morning sessions start before the high school day, so rides start from home.":"Pick where your student leaves from on West-MEC days.";
+    if(!fromOK(me.from))me.from=hsOK?null:"home";
+    body=`<div class="list" id="opts" role="radiogroup" aria-labelledby="qh">
+      ${radio("home",me.from==="home",`<span><b>From home</b><small>${start?`Leave home in time for the ${esc(start)} start`:"Leave from home"}</small></span>`)}
+      ${hsOK?radio("school",me.from==="school",`<span><b>From ${esc(hsShort(S[me.hs].name))}</b><small>Leave ${esc(hsShort(S[me.hs].name))} mid-day for the ${esc(start)} start</small></span>`):""}</div>
+      <fieldset class="dayset"><legend>Which rides do you need?</legend><div class="seg2 trips" role="radiogroup" aria-label="Which rides do you need?">${[["there","To West-MEC"],["back","Back home"],["both","Both ways"]].map(([v,t])=>`<button type="button" role="radio" data-trip="${v}" aria-checked="${(me.trips||"both")===v}">${t}</button>`).join("")}</div></fieldset>`;
+    next=true;
   } else if(screen==="role"){
     title="How would you like to carpool?"; sub="You can change this any time.";
-    body=`<div class="list" id="opts">${[["drive","I can drive","I have open seats"],["need","We need a ride","Looking for a driver"],["both","Take turns","Share the driving with another family"]].map(([v,a,b])=>`<button class="row" data-v="${v}" aria-pressed="${me.role===v}"><span><b>${a}</b><small>${b}</small></span></button>`).join("")}</div>`;
-  } else {
-    title="Tell other parents about you"; sub="This is what families see on your profile.";
+    body=`<div class="list" id="opts" role="radiogroup" aria-labelledby="qh">${[["drive","I can drive","I have open seats"],["need","We need a ride","Looking for a driver"],["both","Take turns","Share the driving with another family"]].map(([v,a,b])=>radio(v,me.role===v,`<span><b>${a}</b><small>${b}</small></span>`)).join("")}</div>`;
+  } else if(screen==="about"){
+    title="Tell other parents about you"; sub="Other parents see your first name and last initial, never your full name or address.";
     body=profileForm(); next=true;
+  } else {
+    title="Check your answers"; sub="Tap Edit to change anything. Then we'll find families on your route.";
+    const ss=sessionsFor(C[me.campus]).find(x=>x.key===me.slot);
+    const rows=[["hs",S[me.hs].name],["program",me.program],["campus",short(C[me.campus].name)],["slot",`${slotName[me.slot]}${ss?`, ${ss.time.replace(/^About /,"")}`:""} · ${me.days||"Mon to Fri"}`],
+      ["home",me.home?`Near ${me.home.near||nearTxt(me.home)} (rough area)`:""],["from",`${me.from==="school"?"From "+hsShort(S[me.hs].name):"From home"} · ${{there:"To West-MEC",back:"Back home",both:"Both ways"}[me.trips||"both"]}`],
+      ["role",{drive:"I can drive",need:"We need a ride",both:"Take turns"}[me.role]],["about",`${pubName(me.name)} · parent of ${tc(me.kid)}${me.role!=="need"&&me.carMake?` · ${carTxt(me)}, ${me.seats} seat${me.seats===1?"":"s"}`:""}`]];
+    body=`<p class="rv-sum">${esc(hsShort(S[me.hs].name))} → ${esc(short(C[me.campus].name))} · ${esc(me.program)} · ${slotName[me.slot]} · ${me.from==="school"?"From school":"From home"} · ${{drive:"Can drive",need:"Need a ride",both:"Take turns"}[me.role]}</p>
+      <dl class="review">${rows.map(([k,v])=>`<div class="rvrow"><dt>${STEP_TITLE[k]}</dt><dd><span>${esc(v)}</span><button type="button" class="link" data-edit="${k}" aria-label="Edit ${STEP_TITLE[k].toLowerCase()}">Edit</button></dd></div>`).join("")}</dl>`;
+    next=true;nextTxt="Find matches";
   }
-  const stepP=i/(STEPS.length-1),fromStep=STEPS.includes(obPrev);if(!fromStep)roadP=stepP;
-  const moved=!quiet&&fromStep&&obPrev!==screen,dir=STEPS.indexOf(obPrev)<i?1:-1;
+  return {body,title,sub,next,nextTxt}}
+function render(){if(screen==="app")renderApp();else if(screen==="page")renderPage();else renderOb();syncURL()}
+function renderOb(){
+  destroyMap();
+  const root=$("#root");
+  if(screen==="welcome"){root.innerHTML=introHTML();playIntro();obPrev="welcome";return}
+  if(screen!=="review"&&!STEPS.includes(screen))screen="hs";
+  const n=STEPS.length,i=screen==="review"?n:STEPS.indexOf(screen);
+  const {body,title,sub,next,nextTxt}=stepBody();
+  const stepP=i/n,known=STEPS.includes(obPrev)||obPrev==="review";if(!known)roadP=stepP;
+  const pi=obPrev==="review"?n:STEPS.indexOf(obPrev);
+  const moved=!quiet&&known&&obPrev!==screen,dir=pi<i?1:-1;
   const ghost=moved?mkGhost(root.querySelector(".ob .q")):null;
-  root.innerHTML=`<div class="ob"><div class="ob-top">${LOGO()}<span class="count">${i+1} of ${STEPS.length}</span></div>
-    ${roadHTML(roadP)}
-    <div class="q"><h1>${title}</h1><p class="sub">${sub}</p>${body}
-    <div class="nav"><button class="link" id="back">Back</button>${next?`<button class="btn" id="next">${screen==="about"?"Find matches":"Continue"}</button>`:""}</div></div></div>`;
+  root.innerHTML=`<div class="ob"><div class="ob-top">${LOGO()}<span class="count" aria-hidden="true">${i<n?`${i+1} of ${n}`:"Review"}</span></div>
+    ${roadHTML(roadP,i,n)}
+    <main class="q" id="main"><h1 id="qh" tabindex="-1">${title}</h1><p class="sub">${sub}</p>${body}
+    <div class="nav"><button type="button" class="link" id="back">${editReturn&&screen!=="review"?"Back to review":"Back"}</button>${next?`<button type="button" class="btn" id="next">${nextTxt}</button>`:""}</div></main></div>`;
   if(quiet)document.querySelectorAll(".q>*,#opts .row").forEach(x=>x.style.animation="none");
   {let k=0;document.querySelectorAll("#opts .row").forEach(r=>{r.style.setProperty("--i",r.hidden?0:Math.min(k++,12));r.insertAdjacentHTML("beforeend",CK)})}
-  slideQ(ghost,dir);moveRoad(stepP,i);obPrev=screen;
-  $("#back").onclick=()=>{screen=i?STEPS[i-1]:"welcome";q="";render()};
-  const s=$("#search"); if(s){s.oninput=()=>{q=s.value;filterRows()}}
-  const go=()=>{q="";const k=STEPS.indexOf(screen);
-    if(screen==="about"){if(driving)return;save();zoomToMatches(()=>{screen="app";tab="matches";hl=null;openT=null;drawNext=true;ensureCompany();render()},$("#next"));setTimeout(()=>toast(`Thanks, ${me.name.split(" ")[0]}. Here's who's on your route.`),reduce()?250:innerWidth<=820?1700:2050);return}
-    screen=STEPS[k+1]; if(screen==="slot"&&me.slot&&!sessionsFor(C[me.campus]).some(x=>x.key===me.slot))me.slot=null; render()};
-  if(screen==="from"){
-    const a=$("#addr"),nb=$("#next");
-    const upd=()=>{me.address=a.value;const pl=placeAddress(a.value);me.home=pl?{x:pl.x,y:pl.y}:null;
-      $("#addrHint").className="hint"+(pl?" ok":"");$("#addrHint").textContent=pl?`We'll show you near ${pl.near}. Your exact address stays private.`:(a.value.length>5?"Add the street number and direction, like 14802 W Wigwam Blvd, Goodyear.":"Only a rough area near you is ever shown to other families.");
-      if(nb)nb.disabled=!pl};
-    a.oninput=upd; if(nb){nb.disabled=!placeAddress(me.address);nb.onclick=()=>{if(placeAddress(me.address))go()}}
-    a.addEventListener("keydown",e=>{if(e.key==="Enter"&&placeAddress(a.value))go()});
-  }
-  if(screen==="about") bindProfileForm(()=>{const ok=me.name.trim().length>1;$("#next").disabled=!ok}),$("#next").onclick=()=>{if(me.name.trim().length>1)go()},$("#next").disabled=me.name.trim().length<2;
+  roving();slideQ(ghost,dir);moveRoad(stepP);obPrev=screen;
+  const live=$("#stepLive");if(live&&!quiet)live.textContent=`${i<n?`Step ${i+1} of ${n}`:"Review"}. ${title}`;
+  $("#back").onclick=()=>{q="";if(editReturn&&screen!=="review"){screen="review"}else{screen=i===0?"welcome":screen==="review"?STEPS[n-1]:STEPS[i-1];if(screen==="welcome")editReturn=false}render()};
+  // search: type to filter, Enter picks the top result, arrows move through results, ✕ clears
+  const s=$("#search");
+  if(s){s.oninput=()=>{q=s.value;filterRows()};
+    s.onkeydown=e=>{const rows=visRows();if(e.key==="Enter"){e.preventDefault();if(rows[0])rows[0].click()}else if(e.key==="ArrowDown"&&rows[0]){e.preventDefault();rows[0].focus()}else if(e.key==="Escape"&&q){e.preventDefault();q="";s.value="";filterRows()}};
+    $("#sx").onclick=()=>{q="";s.value="";filterRows();s.focus()}}
   const opts=$("#opts");
-  if(opts) opts.onclick=e=>{const b=e.target.closest("button[data-v]");if(!b)return;const v=b.dataset.v;
-    if(screen==="hs"){if(me.hs!==v){me.home=null;me.address=""}me.hs=v}
+  if(opts)opts.addEventListener("keydown",e=>{const r=e.target.closest(".row");if(!r)return;const rows=visRows(),k=rows.indexOf(r);
+    let t=null;if(e.key==="ArrowDown"||e.key==="ArrowRight")t=rows[k+1];else if(e.key==="ArrowUp"||e.key==="ArrowLeft")t=k?rows[k-1]:s;else if(e.key==="Home")t=rows[0];else if(e.key==="End")t=rows[rows.length-1];else return;
+    e.preventDefault();if(t){t.focus();t.scrollIntoView({block:"nearest"})}});
+  const go=()=>{q="";save();
+    if(screen==="review"){if(driving)return;editReturn=false;save();zoomToMatches(()=>{screen="app";tab="matches";hl=null;openT=null;drawNext=true;ensureCompany();render()},$("#next"));setTimeout(()=>toast(`Thanks, ${firstName(me.name)}. Here's who's on your route.`),reduce()?250:innerWidth<=820?1700:2050);return}
+    const k=STEPS.indexOf(screen);
+    if(screen==="slot"&&me.slot&&!sessionsFor(C[me.campus]).some(x=>x.key===me.slot))me.slot=null;
+    screen=editReturn?(firstIncomplete()||"review"):(STEPS[k+1]||"review");render()};
+  const nb=$("#next");
+  if(screen==="slot"){const upd=()=>{if(nb)nb.disabled=!me.slot||!daysList().length;$("#dayHint").textContent=daysList().length?"":"Pick at least one day."};upd();
+    document.querySelector(".dayset .days").onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;const l=daysList(),d=b.dataset.day;setDays(l.includes(d)?l.filter(x=>x!==d):[...l,d]);b.setAttribute("aria-pressed",String(daysList().includes(d)));upd()};
+    nb.onclick=()=>{if(!nb.disabled)go()};opts.addEventListener("click",()=>setTimeout(upd,0))}
+  if(screen==="home"){const a=$("#addr");
+    const upd=()=>{me.address=a.value;const pl=placeHome(a.value),ok=pl&&!pl.bad;me.home=ok?{x:pl.x,y:pl.y,near:pl.near}:null;const h=$("#addrHint");
+      h.className="hint"+(ok?" ok":(a.value.trim().length>4?" err":""));
+      h.textContent=ok?`We'll show you near ${pl.near}. Your exact address is never shown.`:pl&&pl.bad?"We don't have that ZIP code yet. Try cross streets, like Bell Rd & 83rd Ave.":a.value.trim().length>4?"Try a ZIP code, or two cross streets like Bell Rd & 83rd Ave.":"A ZIP code works fine. We round it to about a mile.";
+      nb.disabled=!ok};
+    a.oninput=upd;upd();a.addEventListener("keydown",e=>{if(e.key==="Enter"&&me.home)go()});nb.onclick=()=>{if(me.home)go()}}
+  if(screen==="from"){const upd=()=>{nb.disabled=!me.from};upd();
+    document.querySelector(".trips").onclick=e=>{const b=e.target.closest("[data-trip]");if(!b)return;me.trips=b.dataset.trip;document.querySelectorAll(".trips [data-trip]").forEach(x=>x.setAttribute("aria-checked",String(x===b)))};
+    nb.onclick=()=>{if(me.from)go()};opts.addEventListener("click",()=>setTimeout(upd,0))}
+  if(screen==="about"){bindProfileForm(()=>{});nb.onclick=()=>{if(validateProfile(true))go()}}
+  if(screen==="review"){nb.onclick=go;document.querySelector(".review").onclick=e=>{const b=e.target.closest("[data-edit]");if(!b)return;editReturn=true;q="";screen=b.dataset.edit;render()}}
+  if(opts) opts.addEventListener("click",e=>{const b=e.target.closest(".row[data-v]");if(!b)return;const v=b.dataset.v;
+    if(screen==="hs")me.hs=v;
     if(screen==="program"){me.program=v;if(me.campus&&!C[me.campus].programs.includes(v))me.campus=null}
     if(screen==="campus")me.campus=v;
-    if(screen==="slot")me.slot=v;
-    if(screen==="role")me.role=v;
-    document.querySelectorAll("#opts .row").forEach(r=>r.setAttribute("aria-pressed",String(r===b)));
-    if(screen==="from"){me.from=v;if(v==="home"){$("#addrBox").hidden=false;quiet=true;renderOb();quiet=false;setTimeout(()=>{const a=$("#addr");a&&a.focus()},50);return}}
-    setTimeout(go,260);
-  };
-  if(moved||!fromStep)window.scrollTo(0,0);
+    if(screen==="slot"){me.slot=v;if(!fromOK(me.from))me.from=null}
+    if(screen==="from")me.from=v;
+    if(screen==="role"){me.role=v;if(v==="need")me.seats=0;else if(!me.seats)me.seats=2}
+    document.querySelectorAll("#opts .row").forEach(r=>r.setAttribute("aria-checked",String(r===b)));roving();
+    if(screen==="slot"||screen==="from")return;
+    setTimeout(go,260)});
+  if(moved||!known)window.scrollTo(0,0);
   if(!quiet)focusStep();
 }
-function profileForm(){
-  return `<div class="form">
-    <div class="photo-pick">${avatar({...me,color:myColor},64)}<div><label for="photo" class="btn ghost" style="display:inline-block;padding:8px 14px;font-size:14px;margin:0;cursor:pointer">Add a photo</label><input type="file" id="photo" accept="image/*" hidden><div class="hint" style="margin-top:4px">Optional</div></div></div>
-    <div class="two"><div><label for="pname">Your name</label><input class="inp" id="pname" value="${esc(me.name)}" placeholder="e.g. Maria Lopez" autocomplete="name"></div>
-    <div><label for="pkid">Student's first name</label><input class="inp" id="pkid" value="${esc(me.kid)}" placeholder="e.g. Ava"></div></div>
-    ${me.role==="need"?"":`<div class="two"><div><label for="pmake">Car</label><select class="inp" id="pmake"><option value="">Choose a brand</option>${Object.keys(BRANDS).map(b=>`<option ${b===me.carMake?"selected":""}>${b}</option>`).join("")}</select></div>
-    <div><label for="pmodel">Model</label><input class="inp" id="pmodel" value="${esc(me.carModel)}" placeholder="e.g. Sienna"></div></div>
-    <div><label for="pseats">Open seats</label><select class="inp" id="pseats">${[1,2,3,4,5,6].map(n=>`<option ${n==me.seats?"selected":""}>${n}</option>`).join("")}</select></div>`}
-    <div><label for="pbio">About you <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea class="inp" id="pbio" rows="3" placeholder="e.g. I work early shifts, so mornings work best.">${esc(me.bio)}</textarea></div>
+function profileForm(){const drv=me.role!=="need";
+  return `<div class="form" novalidate>
+    <div class="photo-pick">${avatar({...me,color:myColor},64)}<div><label for="photo" class="btn ghost" style="display:inline-block;padding:10px 14px;font-size:14px;margin:0;cursor:pointer">Add a photo</label><input type="file" id="photo" accept="image/*" class="sr-only"><div class="hint" style="margin-top:4px">Optional</div></div></div>
+    <div class="two"><div><label for="pname">Your first and last name <span class="req">(required)</span></label><input class="inp" id="pname" value="${esc(me.name)}" placeholder="e.g. Maria Lopez" autocomplete="name" maxlength="40" required aria-required="true" aria-describedby="pnameErr"><div class="ferr" id="pnameErr" aria-live="polite"></div></div>
+    <div><label for="pkid">Student's first name <span class="req">(required)</span></label><input class="inp" id="pkid" value="${esc(me.kid)}" placeholder="e.g. Ava" maxlength="20" required aria-required="true" aria-describedby="pkidErr"><div class="ferr" id="pkidErr" aria-live="polite"></div></div></div>
+    ${drv?`<div class="two"><div><label for="pmake">Car</label><select class="inp" id="pmake"><option value="">Choose a brand</option>${Object.keys(BRANDS).map(b=>`<option ${b===me.carMake?"selected":""}>${b}</option>`).join("")}</select></div>
+    <div><label for="pmodel">Model</label><input class="inp" id="pmodel" value="${esc(me.carModel)}" placeholder="e.g. Sienna" maxlength="24"></div></div>
+    <div><label for="pseats">Open seats</label><select class="inp" id="pseats">${[1,2,3,4,5,6].map(n=>`<option ${n==me.seats?"selected":""}>${n}</option>`).join("")}</select></div>`:""}
+    <div><label for="pbio">About you <span class="opt">(optional)</span></label><textarea class="inp" id="pbio" rows="3" maxlength="280" placeholder="e.g. I work early shifts, so mornings work best.">${esc(me.bio)}</textarea></div>
   </div>`;
 }
+function validateProfile(show){const a=nameErr(me.name),b=nameErr(me.kid,1);
+  if(show){const ea=$("#pnameErr"),eb=$("#pkidErr");if(ea){ea.textContent=a;$("#pname").setAttribute("aria-invalid",String(!!a))}if(eb){eb.textContent=b;$("#pkid").setAttribute("aria-invalid",String(!!b))}
+    if(a||b){const f=$(a?"#pname":"#pkid");if(f)f.focus()}}
+  return !a&&!b}
 function bindProfileForm(onChange){
-  const bind=(id,key,num)=>{const e=$("#"+id);if(!e)return;e.addEventListener("input",()=>{me[key]=num?+e.value:e.value;if(key==="carMake"||key==="name")refreshPick();onChange&&onChange()})};
+  const bind=(id,key,num)=>{const e=$("#"+id);if(!e)return;e.addEventListener("input",()=>{me[key]=num?+e.value:e.value;if(key==="name")refreshPick();onChange&&onChange()})};
   bind("pname","name");bind("pkid","kid");bind("pmake","carMake");bind("pmodel","carModel");bind("pseats","seats",1);bind("pbio","bio");
+  [["pname","name",0],["pkid","kid",1]].forEach(([id,key,kid])=>{const e=$("#"+id);if(!e)return;e.addEventListener("blur",()=>{if(e.value.trim()){me[key]=tc(e.value);e.value=me[key]}const m=nameErr(me[key],kid),er=$("#"+id+"Err");if(er)er.textContent=e.value.trim()?m:"";e.setAttribute("aria-invalid",String(!!(e.value.trim()&&m)))})});
   const ph=$("#photo"); if(ph) ph.onchange=()=>{const f=ph.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shrink(r.result,256).then(u=>{me.photo=u;refreshPick()})};r.readAsDataURL(f)};
   function refreshPick(){const p=document.querySelector(".photo-pick .av");if(p)p.outerHTML=avatar({...me,color:myColor},64)}
 }
 function shrink(src,max){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);try{res(c.toDataURL("image/jpeg",.82))}catch(e){res(src)}};img.onerror=()=>res(src);img.src=src})}
 
+// ---------- addresses in the browser bar: each step, the matches and the info pages get their own link ----------
+const ROUTES={welcome:"/",hs:"/find/school",program:"/find/program",campus:"/find/campus",slot:"/find/session",home:"/find/home",from:"/find/rides",role:"/find/role",about:"/find/profile",review:"/find/review",app:"/matches"};
+let routing=false,pageId=null;
+const routeOf=()=>screen==="page"?"/"+pageId:ROUTES[screen]||"/";
+function syncURL(){if(routing)return;const h="#"+routeOf();if(location.hash===h||(h==="#/"&&!location.hash))return;try{history.pushState(null,"",h)}catch(e){}}
+function closeOverlays(){if(typeof closeMini==="function"){closeMini(true);closeProfile();closeChat(true);if(setOpen)closeSettings(true);closeModal&&closeModal()}}
+function fromURL(first){const h=(location.hash||"#/").slice(1)||"/";
+  let s=Object.keys(ROUTES).find(k=>ROUTES[k]===h),pg=null;
+  if(!s&&PAGES[h.slice(1)]){s="page";pg=h.slice(1)}
+  s=s||"welcome";
+  if(s!=="welcome"&&s!=="page"){const fi=firstIncomplete();
+    if(s==="app"&&fi)s=fi;else if(s==="review"&&fi)s=fi;else if(STEPS.includes(s)&&fi&&STEPS.indexOf(s)>STEPS.indexOf(fi))s=fi}
+  if(!first&&s===screen&&pg===pageId)return;
+  routing=true;closeOverlays();screen=s;pageId=pg;q="";if(s==="app")ensureCompany();render();routing=false;
+  const want="#"+routeOf();if(location.hash!==want&&!(want==="#/"&&!location.hash))try{history.replaceState(null,"",want)}catch(e){}}
+addEventListener("popstate",()=>fromURL());addEventListener("hashchange",()=>fromURL());
 // ---------- matching ----------
+const daysOf=s=>{s=String(s||"Mon to Fri");return /mon to fri/i.test(s)?[...DAYS]:DAYS.filter(d=>s.includes(d))};
+const dayTxt=l=>l.length===5?"Mon to Fri":l.join(", ");
+function roleFit(a,b){if(a==="both"&&b==="both")return 2;if((a==="need"&&b==="drive")||(a==="drive"&&b==="need"))return 2;if(a==="both"||b==="both")return b==="need"&&a==="need"?0:1;return 0}
 function matches(){
-  const o=origin(); const all=families.filter(f=>!isBlocked(f.id)).map(f=>({...f,d:dist(f,o)}));
-  const ok=f=>filter==="all"||(filter==="drive"&&f.role!=="need")||(filter==="need"&&f.role!=="drive");
-  const same=all.filter(f=>f.campus===me.campus&&f.slot===me.slot&&ok(f)).sort((a,b)=>a.d-b.d);
-  return {best:same.filter(f=>f.from===me.from),other:same.filter(f=>f.from!==me.from).slice(0,8)};
+  const o=origin(),mine=daysList();
+  const all=families.filter(f=>!isBlocked(f.id)&&f.campus===me.campus&&f.slot===me.slot).map(f=>{const d=dist(f,o),common=mine.filter(x=>daysOf(f.days).includes(x)),fit=roleFit(me.role,f.role);
+    return {...f,d,common,fit,score:fit*2+(common.length?1:0)+(f.trips===me.trips||f.trips==="both"||me.trips==="both"?1:0)}}).filter(f=>f.d<=15);
+  const counts={all:all.length,drive:0,need:0,both:0};all.forEach(f=>counts[f.role]++);
+  const shown=all.filter(f=>filter==="all"||f.role===filter);
+  const best=shown.filter(f=>f.from===me.from&&f.d<=6).sort((a,b)=>b.score-a.score||a.d-b.d);
+  const diff=shown.filter(f=>f.from!==me.from).sort((a,b)=>a.d-b.d).slice(0,8);
+  const far=shown.filter(f=>f.from===me.from&&f.d>6).sort((a,b)=>a.d-b.d).slice(0,6);
+  return {best,other:[...diff,...far],diff,far,counts};
 }
 const fromTxt=f=>f.from==="school"?"Leaves from "+hsShort(S[f.hs].name):"Leaves from home";
 const roleTxt=f=>f.role==="drive"?`Can drive, ${f.seats} seat${f.seats>1?"s":""}`:f.role==="need"?"Needs a ride":"Wants to take turns";
+const ROLE_C={drive:"#13294B",need:"#C2410C",both:"#2F7D5B"};
+const ROLE_L={drive:"Can drive",need:"Needs a ride",both:"Take turns"};
 
 // ---------- app shell ----------
 let sideKey="";
+const routeTxt=()=>`${me.from==="home"?"Home":hsShort(S[me.hs].name)} → ${short(C[me.campus].name)} · ${slotName[me.slot]}`;
 function renderApp(){
   if(!$("#map")){
     $("#root").innerHTML=`<div class="app"><header class="top">${LOGO()}
       <div class="route" id="route"></div><button class="gear" id="setBtn" aria-label="Settings">${GEAR}</button><button class="me-btn" id="meBtn" aria-label="My profile"></button></header>
-      <div class="main" id="main"><div class="mapbox"><div id="map" aria-label="Map of your route and nearby families"></div>
-        <div class="syncbar" id="syncbar" hidden></div><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fit my route" title="Fit my route" style="font-size:15px">⤢</button></div></div>
-      <aside class="side" id="sideBox"><button class="handle" id="handle" aria-label="Expand or collapse the list"><i></i></button><div class="tabs" role="tablist"><button role="tab" id="tm">Matches</button><button role="tab" id="tc">Messages<span class="dot" id="ud" hidden></span></button></div><div class="scrollv" id="side"></div></aside></div></div>`;
+      <div class="main" id="main"><div class="mapbox"><div id="map" role="region" aria-label="Map of your route and nearby families. The same families are listed in the panel."></div>
+        <div class="syncbar" id="syncbar" hidden></div>
+        <div class="legend" id="legend" aria-label="Map key"><b>Sample families (demo)</b>${["drive","need","both"].map(r=>`<span><i style="background:${ROLE_C[r]}"></i>${ROLE_L[r]}</span>`).join("")}<span><i class="lg-camp"></i>Campus</span></div>
+        <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fit my route" title="Fit my route" style="font-size:15px">⤢</button></div></div>
+      <aside class="side" id="sideBox" aria-label="Families and messages"><button class="handle" id="handle" aria-label="Expand or collapse the list" aria-expanded="false"><i></i></button><p class="route-line" id="routeLine"></p><div class="tabs" role="tablist"><button role="tab" id="tm" aria-controls="side">Matches</button><button role="tab" id="tc" aria-controls="side">Messages<span class="dot" id="ud" hidden></span></button></div><div class="scrollv" id="side" role="tabpanel"></div></aside></div></div>`;
     $("#meBtn").onclick=()=>openProfile("me");$("#setBtn").onclick=openSettings;
     $("#tm").onclick=()=>{tab="matches";openT=null;renderApp()};
     $("#tc").onclick=()=>{tab="messages";renderApp()};
@@ -1722,45 +2120,58 @@ function renderApp(){
     bindSide(); initMap();
   }
   $("#meBtn").innerHTML=avatar({...me,color:myColor},34);
-  $("#route").innerHTML=`<b>${esc(me.from==="home"?"Home":hsShort(S[me.hs].name))}</b> to <b>${esc(short(C[me.campus].name))}</b> · ${slotName[me.slot]}`;
+  $("#route").textContent=routeTxt();$("#routeLine").textContent=routeTxt();
   $("#tm").setAttribute("aria-selected",String(tab==="matches")); $("#tc").setAttribute("aria-selected",String(tab==="messages"));
   $("#ud").hidden=!Object.values(threads).some(t=>t.unread);
   {const html=sideHTML(),sd=$("#side"),key=tab+"|"+filter+"|"+(tab==="matches"?(html.match(/data-f="[^"]+"/g)||[]).join():Object.keys(threads).join()),
     sameTab=sideKey.split("|")[0]===tab,st=sd.scrollTop;sd.classList.toggle("noanim",key===sideKey);sideKey=key;sd.innerHTML=html;sd.scrollTop=sameTab?st:0}
   updateMap();syncBar();
 }
-function setFull(on){const s=$("#sideBox");if(s)s.classList.toggle("full",on)}
-function famRow(f,extra,i){return `<div class="fam ${hl===f.id?"on":""}" data-f="${f.id}" id="r-${f.id}" style="--i:${Math.min(i||0,10)}">
-  ${avatar(f)}<div class="nm">${esc(f.name)}</div><div class="mi">${f.d.toFixed(1)} mi</div>
-  <div class="ds"><span class="role">${roleTxt(f)}</span> · ${esc(extra?fromTxt(f):hsShort(S[f.hs].name))}${f.carMake?` · ${esc(carTxt(f))}`:""}</div>
-  <button class="cta" data-msg="${f.id}">Message</button></div>`}
+function setFull(on){const s=$("#sideBox");if(s){s.classList.toggle("full",on);const h=$("#handle");if(h)h.setAttribute("aria-expanded",String(on))}}
+function whyTags(f){const t=[];if(f.slot===me.slot)t.push("Same session");if(f.from===me.from)t.push(f.from==="school"?"Same school start":"Same start point");
+  if(f.role!=="need"&&me.role!=="drive"&&f.seats)t.push(`Has ${f.seats} seat${f.seats>1?"s":""}`);if(f.role==="need"&&me.role!=="need")t.push("Needs the seat you have");
+  if(f.common&&f.common.length)t.push(f.common.length===5?"Same days":dayTxt(f.common));return t}
+function famRow(f,extra,i){const car=f.role!=="need"&&f.carMake?` · ${esc(carTxt(f))}`:"";
+  return `<div class="fam ${hl===f.id?"on":""}" data-f="${f.id}" id="r-${f.id}" style="--i:${Math.min(i||0,10)}">
+  ${avatar(f)}<div class="nm"><button type="button" class="nmb" data-prof="${f.id}">${esc(f.name)}</button></div><div class="mi">${f.d.toFixed(1)} mi</div>
+  <div class="ds"><span class="role"><i class="rdot" style="background:${ROLE_C[f.role]}"></i>${roleTxt(f)}</span> · ${esc(extra?fromTxt(f):hsShort(S[f.hs].name))}${car}</div>
+  <button type="button" class="cta" data-msg="${f.id}" aria-label="Message ${esc(f.name)}">Message</button>
+  <ul class="why" aria-label="Why this family matches">${whyTags(f).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`}
+const DEMO_NOTE=`<p class="demo-note"><b>Demo:</b> these are sample families, not real people. Real families will show up once the site launches.</p>`;
 function sideHTML(){
   if(tab==="messages"){
     const ids=Object.keys(threads).filter(id=>!isBlocked(id));
     if(!ids.length) return `<div class="pad"><p class="empty">No messages yet. Choose <b>Message</b> next to a family to say hello.</p></div>`;
     const lastTs=id=>{const m=threads[id].msgs;return m.length?m[m.length-1].ts:0};
-    return ``+ids.sort((a,b)=>lastTs(b)-lastTs(a)).map((id,i)=>{const f=famById(id),t=threads[id],l=t.msgs[t.msgs.length-1];return `<button class="thread" data-open="${id}" style="--i:${i}">${avatar(f)}<div><div class="th-top"><b style="font-weight:${t.unread?600:500}">${esc(f.name)}</b><time>${l?fmtTime(l.ts):""}</time></div><p>${l?(l.me?"You: ":"")+esc(l.t):"Say hello 👋"}</p></div>${t.unread?'<span class="dot"></span>':""}</button>`}).join("");
+    return ``+ids.sort((a,b)=>lastTs(b)-lastTs(a)).map((id,i)=>{const f=famById(id),t=threads[id],l=t.msgs[t.msgs.length-1];return `<button class="thread" data-open="${id}" style="--i:${i}">${avatar(f)}<div><div class="th-top"><b style="font-weight:${t.unread?600:500}">${esc(f.name)}</b><time>${l?fmtTime(l.ts):""}</time></div><p>${l?(l.sys?"":l.me?"You: ":"")+esc(l.t):"Say hello 👋"}</p></div>${t.unread?'<span class="dot" aria-label="Unread"></span>':""}</button>`}).join("");
   }
-  const {best,other}=matches();
-  return `${P().paused?`<div class="pad" style="padding-bottom:0"><div class="paused" style="margin:0">Your profile is paused, so families can't find you.<button class="wb" id="unpause">Resume</button></div></div>`:""}<div class="pad"><div class="lead">${best.length} ${best.length===1?"family":"families"} on your route</div>
-    <p>${esc(me.program)} at ${esc(short(C[me.campus].name))}, ${slotName[me.slot].toLowerCase()} session, leaving ${me.from==="school"?"from "+esc(hsShort(S[me.hs].name)):"from home"}</p>
-    <div class="seg" role="group" aria-label="Filter"><button data-flt="all" aria-pressed="${filter==="all"}">Everyone</button><button data-flt="drive" aria-pressed="${filter==="drive"}">Can drive</button><button data-flt="need" aria-pressed="${filter==="need"}">Need a ride</button></div>
-    ${best.length?best.map((f,i)=>famRow(f,0,i)).join(""):`<p class="empty">No one on this exact route yet.</p>`}
-    ${other.length?`<div class="sect">Same session, ${me.from==="home"?"leaving from school":"leaving from home"}</div>${other.map((f,i)=>famRow(f,1,i+best.length)).join("")}`:""}
+  const {best,diff,far,counts}=matches(),none=!best.length&&!diff.length&&!far.length;
+  const flt=[["all","All"],["drive","Can drive"],["need","Need a ride"],["both","Take turns"]];
+  return `${P().paused?`<div class="pad" style="padding-bottom:0"><div class="paused" style="margin:0">Your profile is paused, so families can't find you.<button class="wb" id="unpause">Resume</button></div></div>`:""}<div class="pad">${DEMO_NOTE}<h2 class="lead">${best.length} ${best.length===1?"family":"families"} on your route</h2>
+    <p>${esc(me.program)} at ${esc(short(C[me.campus].name))}, ${slotName[me.slot].toLowerCase()} session, leaving ${me.from==="school"?"from "+esc(hsShort(S[me.hs].name)):"from home"}${routeMins()}</p>
+    <div class="seg" role="group" aria-label="Show">${flt.map(([v,t])=>`<button type="button" data-flt="${v}" aria-pressed="${filter===v}">${t} <span class="n">(${counts[v]})</span></button>`).join("")}</div>
+    ${none?emptyHTML():`${best.length?best.map((f,i)=>famRow(f,0,i)).join(""):`<p class="empty">No one with the same start point yet${filter!=="all"?" for this filter":""}.</p>`}
+    ${diff.length?`<h3 class="sect">Nearby, but different start</h3>${diff.map((f,i)=>famRow(f,1,i+best.length)).join("")}`:""}
+    ${far.length?`<h3 class="sect">Further away</h3>${far.map((f,i)=>famRow(f,0,i+best.length+diff.length)).join("")}`:""}`}
   </div>`;
 }
+function emptyHTML(){return `<div class="nomatch">${CARQ}<p><b>No families on your route yet.</b> We'll let you know when someone joins.</p><button type="button" class="btn ghost sm" id="invite">Invite a family</button></div>`}
+function inviteLink(){const u=location.href.split("#")[0];const done=()=>toast("Link copied. Share it with another West-MEC family.");
+  try{navigator.clipboard.writeText(u).then(done,()=>toast(u))}catch(e){toast(u)}}
 function bindSide(){
   const hov=(e,on)=>{const r=e.target.closest&&e.target.closest(".fam");if(!r||(e.relatedTarget&&r.contains(e.relatedTarget)))return;r.classList.toggle("hot",on);pinHot(r.dataset.f,on)};
   $("#side").addEventListener("mouseover",e=>hov(e,true));$("#side").addEventListener("mouseout",e=>hov(e,false));
+  $("#side").addEventListener("focusin",e=>{const r=e.target.closest(".fam");if(r)pinHot(r.dataset.f,true)});$("#side").addEventListener("focusout",e=>{const r=e.target.closest(".fam");if(r)pinHot(r.dataset.f,false)});
   $("#side").addEventListener("click",e=>{
     const b=e.target.closest("button");
     if(b&&b.dataset.flt){filter=b.dataset.flt;renderApp();return}
     if(b&&b.id==="unpause"){P().paused=false;save();renderApp();toast("Your profile is visible again.");return}
+    if(b&&b.id==="invite"){inviteLink();return}
     if(b&&b.dataset.msg){openChat(b.dataset.msg,b);return}
     if(b&&b.dataset.open){openChat(b.dataset.open,b);return}
     if(b&&b.dataset.prof){openMini(b.dataset.prof,b);return}
     const r=e.target.closest(".fam"); if(r){
-      if(e.target.closest(".av,.nm")){openMini(r.dataset.f,e.target.closest(".av")||e);return}
+      if(e.target.closest(".av")){openMini(r.dataset.f,e.target.closest(".av"));return}
       hl=r.dataset.f;sync=null;setFull(false);renderApp();focusFamily(hl)}
   });
 }
@@ -1840,11 +2251,11 @@ function insertAtCaret(s){const ta=$("#msgIn");const a=ta.selectionStart??ta.val
 
 // --- rendering ---
 const isJumbo=s=>/^(\p{Extended_Pictographic}|️|‍|\s){1,12}$/u.test(s)&&[...s.replace(/\s/g,"")].length<=6;
-function bubble(m,i){return `<div class="bw ${m.me?"me":"them"}${isJumbo(m.t)?" jumbo":""}${m.react?" has-react":""}" data-i="${i}"><div class="bb">${esc(m.t).replace(/(\S•+)/g,'<span class="masked" title="Filtered">$1</span>')}${m.react?`<span class="react">${m.react}</span>`:""}</div>${m.masked?`<div class="mnote">${SHIELD}Some words were filtered</div>`:""}</div>`}
+function bubble(m,i){if(m.sys)return `<div class="sysmsg" data-i="${i}">${esc(m.t)}</div>`;return `<div class="bw ${m.me?"me":"them"}${isJumbo(m.t)?" jumbo":""}${m.react?" has-react":""}" data-i="${i}"><div class="bb">${esc(m.t).replace(/(\S•+)/g,'<span class="masked" title="Filtered">$1</span>')}${m.react?`<span class="react">${m.react}</span>`:""}</div>${m.masked?`<div class="mnote">${SHIELD}Some words were filtered</div>`:""}</div>`}
 function scrollEnd(smooth){const b=$("#cBody");if(b)b.scrollTo({top:b.scrollHeight,behavior:smooth&&!reduce()?"smooth":"auto"})}
 function appendMsg(m,i,anim){const box=$("#cIn");if(!box)return;const tmp=document.createElement("div");tmp.innerHTML=bubble(m,i);const el=tmp.firstChild;
   const dots=$("#tdots");box.insertBefore(el,dots||null);
-  if(anim&&!reduce()){const bb=el.querySelector(".bb");
+  if(anim&&!reduce()&&el.querySelector(".bb")){const bb=el.querySelector(".bb");
     if(m.me){bb.style.transformOrigin="100% 100%";bb.animate([{transform:"translate(-10px,64px) scale(.55)",opacity:.2,filter:"blur(3px)"},{transform:"translate(0,-5px) scale(1.03)",opacity:1,filter:"blur(0)",offset:.6},{transform:"translate(0,1px) scale(.995)",offset:.82},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"})}
     else{bb.style.transformOrigin="0% 100%";bb.animate([{transform:"translateY(16px) scale(.96)",opacity:0},{transform:"translateY(-2px)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})}}
   scrollEnd(anim)}
@@ -1874,9 +2285,10 @@ function openChat(id,src){
   <header class="cfs-head"><button class="cfs-back" id="cBack" aria-label="Back to messages">‹</button>
     <button class="me-btn" id="cAv" aria-label="View ${esc(f.name)}'s profile">${avatar(f,40)}</button>
     <div class="cfs-who"><b>${esc(f.name)}</b><small><i class="online"></i>${f.kid?`Parent of ${esc(f.kid)} · `:""}${esc(hsShort(S[f.hs].name))}</small></div>
+    <button class="c-more" id="cMore" aria-label="More options" aria-haspopup="menu" aria-expanded="false">⋯</button>
 </header>
   <div class="cfs-body" id="cBody"><div class="cfs-inner" id="cIn">
-    <div class="c-hero">${avatar(f,76)}<b>${esc(f.name)}</b><small>${esc(roleTxt(f))}${f.carMake?" · "+esc(carTxt(f)):""} · ${dist(f,origin()).toFixed(1)} mi away</small>
+    <div class="c-hero">${avatar(f,76)}<b>${esc(f.name)}</b><small>${esc(roleTxt(f))}${f.role!=="need"&&f.carMake?" · "+esc(carTxt(f)):""} · ${dist(f,origin()).toFixed(1)} mi away</small>
     <p>${SHIELD}<span>Bad language is hidden and links are blocked. Your phone number and address stay private until you share them.</span></p></div>
     <div class="day">Today</div></div></div>
   <footer class="cfs-foot"><div class="foot-in"><div id="cWarn"></div><div class="sugs" id="sugs" aria-label="Suggestions"></div>
@@ -1884,6 +2296,7 @@ function openChat(id,src){
     <button class="sendb" id="sendB" aria-label="Send" disabled>${ARROW}</button></form>
     <div class="emo" id="emo"></div></div></footer></div>`;
   th.msgs.forEach((m,i)=>appendMsg(m,i,false));
+  $("#cMore").onclick=e=>chatMenu(e.currentTarget);
   const lm=th.msgs[th.msgs.length-1];if(lm&&lm.me)setStatus(th.pending?"Sent":P().receipts?"Seen":"Delivered");
   if(th.pending&&th.typing)showTyping(true);
   renderSugs();renderEmo();
@@ -1941,12 +2354,12 @@ function scheduleReply(id){const th=threads[id];if(th.pending)return;th.pending=
     if(screen==="app")renderApp()},2100+Math.random()*600)}
 
 // ---------- settings ----------
-const PREF0={vis:"everyone",precision:"approx",phone:"approve",blocked:[],msgFrom:"everyone",filter:"standard",receipts:true,nMatch:true,nMsg:true,nRemind:true,quiet:false,qFrom:"21:00",qTo:"06:30",theme:"light",text:1,paused:false,sound:false};
+const PREF0={vis:"everyone",precision:"approx",phone:"approve",blocked:[],msgFrom:"everyone",filter:"standard",receipts:true,nMatch:true,nMsg:true,nRemind:true,quiet:false,qFrom:"21:00",qTo:"06:30",theme:"light",text:1,paused:false,sound:false,nEmail:false,nText:false,emailAddr:"",phoneNum:""};
 const P=()=>{if(!me.prefs)me.prefs={...PREF0,blocked:[]};else for(const k in PREF0)if(!(k in me.prefs))me.prefs[k]=Array.isArray(PREF0[k])?[]:PREF0[k];return me.prefs};
 let themeSetByUs=false;
-function applyTheme(){const t=P().theme,r=document.documentElement;
+function applyTheme(){const t="light",r=document.documentElement; // one warm light theme
   if(t==="auto"){if(themeSetByUs)delete r.dataset.theme;themeSetByUs=false}else{r.dataset.theme=t;themeSetByUs=true}
-  r.style.setProperty("--ts",P().text)}
+  r.style.setProperty("--ts",1)}
 function rebuildMap(){if(screen!=="app")return;destroyMap();$("#root").innerHTML="";renderApp()}
 const toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m};
 function quietNow(){const p=P();if(!p.quiet)return false;const d=new Date(),n=d.getHours()*60+d.getMinutes(),a=toMin(p.qFrom),b=toMin(p.qTo);return a<=b?n>=a&&n<b:n>=a||n<b}
@@ -1957,14 +2370,14 @@ function daysList(){const d=me.days||"Mon to Fri";if(d==="Mon to Fri")return [..
 function setDays(l){l=DAYS.filter(x=>l.includes(x));me.days=l.length===5?"Mon to Fri":l.length===0?"No days yet":l.length===2?l.join(" and "):l.join(", ")}
 const fmt12=s=>{const [h,m]=s.split(":").map(Number);return `${(h%12)||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`};
 const GEAR=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
-const SECS=[["profile","Profile"],["carpool","Carpool"],["privacy","Privacy"],["messages","Messages"],["notifications","Notifications"],["appearance","Appearance"],["account","Account"]];
+const SECS=[["profile","Profile"],["carpool","Carpool"],["privacy","Privacy"],["notifications","Notifications"],["account","Account"]];
 let setOpen=false,confirmDel=false;
 const sw=(k,label,sub)=>`<div class="srow"><span class="st"><b>${label}</b>${sub?`<small>${sub}</small>`:""}</span><button class="sw" role="switch" aria-checked="${!!P()[k]}" data-sw="${k}" aria-label="${label}"><i></i></button></div>`;
 const seg=(k,label,opts,sub)=>`<div class="srow col"><span class="st"><b>${label}</b>${sub?`<small>${sub}</small>`:""}</span><div class="seg2" role="group" aria-label="${label}">${opts.map(([v,t])=>`<button data-seg="${k}" data-v="${v}" aria-pressed="${String(P()[k])===String(v)}">${t}</button>`).join("")}</div></div>`;
 const link=(act,label,sub,cls)=>`<button class="srow link-row ${cls||""}" data-act="${act}"><span class="st"><b>${label}</b>${sub?`<small>${sub}</small>`:""}</span><span class="chev" aria-hidden="true">›</span></button>`;
 function settingsHTML(){const p=P(),fam=id=>famById(id);
   const filterSub={relaxed:"Hides swear words and blocks threats",standard:"Hides swear words, blocks threats, links and scams, and asks before insults",strict:"Everything in Standard, plus insults and contact details are blocked"}[p.filter];
-  return `<div class="me-card">${avatar({...me,color:myColor},56)}<div class="st"><b>${esc(me.name)}</b><small>${me.kid?`Parent of ${esc(me.kid)} · `:""}${esc(hsShort(S[me.hs].name))}</small></div><button class="btn ghost sm" data-act="viewme">View</button></div>
+  return `<nav class="set-menu" aria-label="Settings sections">${SECS.map(([k,t])=>`<button type="button" data-jump="${k}">${t}</button>`).join("")}</nav><div class="me-card">${avatar({...me,color:myColor},56)}<div class="st"><b>${esc(tc(me.name))}</b><small>${me.kid?`Parent of ${esc(me.kid)} · `:""}${esc(hsShort(S[me.hs].name))}</small></div><button class="btn ghost sm" data-act="viewme">View</button></div>
   ${p.paused?`<div class="paused">Your profile is paused. Other families can't find or message you.<button class="wb" data-act="resume">Resume</button></div>`:""}
   <section class="sgrp" id="s-profile"><h2>Profile</h2><div class="grp">
     ${link("edit","Photo, name and bio",esc(me.bio?me.bio.slice(0,60)+(me.bio.length>60?"…":""):"Add a short note about your family"))}
@@ -1973,7 +2386,7 @@ function settingsHTML(){const p=P(),fam=id=>famById(id);
   </div></section>
   <section class="sgrp" id="s-carpool"><h2>Carpool</h2><div class="grp">
     ${link("route","School, program, campus and session",`${esc(hsShort(S[me.hs].name))} to ${esc(short(C[me.campus].name))} · ${slotName[me.slot]}`)}
-    <div class="srow col"><span class="st"><b>Rides start from</b>${me.from==="home"&&me.address?`<small>${esc(me.address)}</small>`:""}</span><div class="seg2" role="group" aria-label="Rides start from"><button data-from="home" aria-pressed="${me.from==="home"}">Home</button><button data-from="school" aria-pressed="${me.from==="school"}">${esc(hsShort(S[me.hs].name))}</button></div></div>
+    ${me.slot==="am"||S[me.hs].x==null?"":`<div class="srow col"><span class="st"><b>Rides start from</b>${me.from==="home"&&me.address?`<small>${esc(me.address)}</small>`:""}</span><div class="seg2" role="group" aria-label="Rides start from"><button data-from="home" aria-pressed="${me.from==="home"}">Home</button><button data-from="school" aria-pressed="${me.from==="school"}">${esc(hsShort(S[me.hs].name))}</button></div></div>`}
     <div class="srow col"><span class="st"><b>How you carpool</b></span><div class="seg2" role="group" aria-label="How you carpool">${[["drive","I can drive"],["need","Need a ride"],["both","Take turns"]].map(([v,t])=>`<button data-role="${v}" aria-pressed="${me.role===v}">${t}</button>`).join("")}</div></div>
     <div class="srow col"><span class="st"><b>Days that work</b><small>${esc(me.days||"Mon to Fri")}</small></span><div class="days">${DAYS.map(d=>`<button data-day="${d}" aria-pressed="${daysList().includes(d)}">${d}</button>`).join("")}</div></div>
   </div></section>
@@ -1984,32 +2397,34 @@ function settingsHTML(){const p=P(),fam=id=>famById(id);
     <div class="srow col"><span class="st"><b>Blocked parents</b><small>${p.blocked.length?"They can't see you or message you":"No one is blocked. You can block a parent from their profile."}</small></span>
       ${p.blocked.length?`<div class="blist">${p.blocked.map(id=>{const f=fam(id);return f?`<div class="bl">${avatar(f,32)}<span>${esc(f.name)}</span><button class="wb" data-unblock="${id}">Unblock</button></div>`:""}).join("")}</div>`:""}</div>
   </div></section>
-  <section class="sgrp" id="s-messages"><h2>Messages</h2><div class="grp">
+  <section class="sgrp" id="s-notifications"><h2>Notifications and messages</h2>
+  <h3 class="set-sub">Messages</h3><div class="grp">
     ${seg("msgFrom","Who can message you",[["everyone","Any West-MEC parent"],["matches","Route matches only"]])}
     ${seg("filter","Language filter",[["relaxed","Relaxed"],["standard","Standard"],["strict","Strict"]],filterSub)}
     ${sw("receipts","Read receipts","Let others see when you've read their messages")}
-  </div></section>
-  <section class="sgrp" id="s-notifications"><h2>Notifications</h2><div class="grp">
+  </div>
+  <h3 class="set-sub">Notifications</h3><div class="grp">
     ${sw("nMatch","New matches","When a family joins your route")}
     ${sw("nMsg","Messages","When a parent messages you")}
     ${sw("nRemind","Ride reminders","The evening before a carpool day")}
+    ${sw("nEmail","Email me too","Send these notifications to your email")}
+    ${p.nEmail?`<div class="srow col"><label class="st" for="nEmailIn"><b>Email address</b><small>Never shown to other parents</small></label><input class="inp" id="nEmailIn" type="email" inputmode="email" data-txt="emailAddr" value="${esc(p.emailAddr)}" placeholder="name@example.com" autocomplete="email"></div>`:""}
+    ${sw("nText","Text me too","Send these notifications as text messages")}
+    ${p.nText?`<div class="srow col"><label class="st" for="nTextIn"><b>Mobile number</b><small>Never shown to other parents</small></label><input class="inp" id="nTextIn" type="tel" inputmode="tel" data-txt="phoneNum" value="${esc(p.phoneNum)}" placeholder="(602) 555-0123" autocomplete="tel"></div>`:""}
     ${sw("quiet","Quiet hours",p.quiet?`Silent from ${fmt12(p.qFrom)} to ${fmt12(p.qTo)}`:"Pause notifications overnight")}
     ${p.quiet?`<div class="srow times"><label>From<input type="time" data-time="qFrom" value="${p.qFrom}"></label><label>To<input type="time" data-time="qTo" value="${p.qTo}"></label></div>`:""}
-  </div></section>
-  <section class="sgrp" id="s-appearance"><h2>Appearance</h2><div class="grp">
-    <div class="srow col"><span class="st"><b>Theme</b></span><div class="themes">${[["light","Light"],["dark","Dark"],["auto","Match device"],["chroma","Liquid Glass"]].map(([v,t])=>`<button class="th-card" data-theme-pick="${v}" aria-pressed="${p.theme===v}"><span class="th-prev th-${v}"><i></i><i></i></span><span>${t}</span></button>`).join("")}</div></div>
-    ${seg("text","Text size",[[.92,"Small"],[1,"Default"],[1.1,"Large"],[1.2,"Larger"]])}
     ${sw("sound","Sound effects","A short engine rev and whoosh when you find matches")}
-  </div></section>
+  </div>
+  <p class="fine">Demo: email and text alerts aren't sent yet. Your choices are saved on this device only.</p></section>
   <section class="sgrp" id="s-account"><h2>Account</h2><div class="grp">
     ${sw("paused","Pause my profile","Hide yourself from matches and messages for a while")}
     ${link("signout","Sign out","")}
-    ${confirmDel?`<div class="srow col danger-box"><span class="st"><b>Delete your account?</b><small>This removes your profile, route and messages from this device. It can't be undone.</small></span><div class="seg2"><button class="del" data-act="delyes">Delete account</button><button data-act="delno">Cancel</button></div></div>`:link("delete","Delete account","","danger")}
+    ${confirmDel?`<div class="srow col danger-box"><span class="st"><b>Delete your account?</b><small>This removes your profile, route and messages from this device. It can't be undone.</small></span><div class="seg2"><button class="del" data-act="delyes">Delete everything</button><button data-act="delno">Cancel</button></div></div>`:link("delete","Delete my account and data","","danger")}
   </div></section>
   <p class="fine set-foot">Settings are saved on this device.</p>`}
 function openSettings(){setOpen=true;confirmDel=false;
-  $("#setfs").innerHTML=`<div class="set-bg" id="setBg"></div><div class="set" id="set" role="dialog" aria-modal="true" aria-label="Settings">
-    <header class="set-head"><button class="cfs-back" id="sBack" aria-label="Close settings">‹</button><h1>Settings</h1></header>
+  $("#setfs").innerHTML=`<div class="set-bg" id="setBg"></div><div class="set" id="set" role="dialog" aria-modal="true" aria-labelledby="setH">
+    <header class="set-head"><h1 id="setH">Settings</h1><button class="set-x" id="sBack" aria-label="Close settings">✕</button></header>
     <nav class="set-nav" aria-label="Settings sections">${SECS.map(([k,t])=>`<button data-jump="${k}">${t}</button>`).join("")}</nav>
     <div class="set-body" id="setBody"><div class="set-in" id="setIn">${settingsHTML()}</div></div></div>`;
   const s=$("#set"),wide=innerWidth>820;
@@ -2017,11 +2432,11 @@ function openSettings(){setOpen=true;confirmDel=false;
     $("#setBg").animate([{opacity:0},{opacity:1}],{duration:300});
     [...document.querySelectorAll("#setIn .sgrp,#setIn .me-card")].forEach((e,i)=>e.animate([{transform:"translateY(14px)",opacity:0},{transform:"none",opacity:1}],{duration:420,delay:60+i*40,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}))}
   $("#sBack").onclick=closeSettings;$("#setBg").onclick=closeSettings;
-  s.addEventListener("click",onSetClick);s.addEventListener("change",onSetChange);
+  s.addEventListener("click",onSetClick);s.addEventListener("change",onSetChange);trapFocus(s);
   $("#setBody").addEventListener("scroll",spyNav,{passive:true});spyNav();
   $("#sBack").focus({preventScroll:true});
 }
-function closeSettings(){const s=$("#set");setOpen=false;if(!s){$("#setfs").innerHTML="";return}
+function closeSettings(noFocus){const s=$("#set");setOpen=false;if(noFocus!==true&&s){const g=$("#setBtn");if(g)setTimeout(()=>{try{g.focus({preventScroll:true})}catch(e){}},0)}if(!s){$("#setfs").innerHTML="";return}
   if(reduce()){$("#setfs").innerHTML="";return}
   const wide=innerWidth>820;$("#setBg").animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"});
   s.animate([{transform:"none",opacity:1},{transform:wide?"translateX(40px)":"translateY(30px)",opacity:0}],{duration:220,easing:"ease-in",fill:"forwards"}).onfinish=()=>{if(!setOpen)$("#setfs").innerHTML=""}}
@@ -2038,7 +2453,7 @@ function onSetClick(e){const b=e.target.closest("button");if(!b)return;const d=b
     setTimeout(()=>commit({map:d.sw==="paused"}),180);return}
   if(d.seg){const v=d.seg==="text"?+d.v:d.v;p[d.seg]=v;commit({map:d.seg==="vis"||d.seg==="precision"});return}
   if(d.themePick){p.theme=d.themePick;applyTheme();save();rebuildMap();refreshSettings();return}
-  if(d.from){if(d.from===me.from)return;if(d.from==="home"&&!me.home){closeSettings();screen="from";me.from="home";render();return}
+  if(d.from){if(d.from===me.from)return;if(d.from==="home"&&!me.home){closeSettings(true);me.from="home";editReturn=true;screen="home";render();return}
     me.from=d.from;ensureCompany();hl=null;commit({map:true});setTimeout(fitRoute,80);return}
   if(d.role){me.role=d.role;if(d.role==="need")me.seats=0;else if(!me.seats)me.seats=2;commit();return}
   if(d.day){const l=daysList();setDays(l.includes(d.day)?l.filter(x=>x!==d.day):[...l,d.day]);commit();return}
@@ -2046,7 +2461,7 @@ function onSetClick(e){const b=e.target.closest("button");if(!b)return;const d=b
   const a=d.act;if(!a)return;
   if(a==="edit"){profileOf="me";editing=true;renderProfile();return}
   if(a==="viewme"){openProfile("me");return}
-  if(a==="route"){closeSettings();closeChat(true);screen="hs";render();return}
+  if(a==="route"){closeSettings(true);closeChat(true);editReturn=false;q="";screen="review";render();return}
   if(a==="resume"){p.paused=false;toast("Your profile is visible again.");commit({map:true});return}
   if(a==="signout"||a==="delyes"){const del=a==="delyes";closeSettings();closeChat(true);closeProfile();
     try{localStorage.removeItem("wmc3")}catch(_){}
@@ -2055,7 +2470,7 @@ function onSetClick(e){const b=e.target.closest("button");if(!b)return;const d=b
   if(a==="delete"){confirmDel=true;refreshSettings();return}
   if(a==="delno"){confirmDel=false;refreshSettings();return}
 }
-function onSetChange(e){const t=e.target;if(t.dataset.time){P()[t.dataset.time]=t.value||PREF0[t.dataset.time];save();
+function onSetChange(e){const t=e.target;if(t.dataset.txt){P()[t.dataset.txt]=t.value.trim();save();return}if(t.dataset.time){P()[t.dataset.time]=t.value||PREF0[t.dataset.time];save();
   const sub=t.closest(".grp").querySelector('[data-sw="quiet"]');if(sub){const sm=sub.parentElement.querySelector("small");if(sm)sm.textContent=`Silent from ${fmt12(P().qFrom)} to ${fmt12(P().qTo)}`}}}
 function blockFamily(id){const p=P();if(!p.blocked.includes(id))p.blocked.push(id);delete threads[id];if(openT===id)closeChat(true);if(hl===id)hl=null;closeMini(true);closeProfile();save();
   if(screen==="app")renderApp();toast(`${famById(id).name} is blocked. You can undo this in Settings.`)}
@@ -2071,20 +2486,25 @@ const ICON={
   hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.5-3 2.8-5 5.5-5s5 2 5.5 5M14.5 15.2c.8-.7 1.6-1 2.5-1 2 0 3.6 1.6 4 4"/></svg>'
 };
 function nearTxt(p){const a=nearestName(AVES,p.x),b=nearestName(STS,p.y);return a&&b?`${b} and ${a}`:(a||b||"")}
-function openProfile(id){profileOf=id;editing=false;renderProfile()}
+let profileFrom=null;
+function openProfile(id){if(!profileOf)profileFrom=document.activeElement;profileOf=id;editing=false;renderProfile();const c=$("#pClose");if(c)try{c.focus({preventScroll:true})}catch(e){}}
+function closeProfileBack(){const b=profileFrom;profileFrom=null;closeProfile();if(b&&b.isConnected)try{b.focus({preventScroll:true})}catch(e){}}
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 let miniId=null;
 function srcPoint(src){if(!src)return [innerWidth/2,innerHeight/2];if(src.clientX!=null)return [src.clientX,src.clientY];const r=src.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
 function openMini(id,src){
-  const f=families.find(x=>x.id===id); if(!f) return; miniId=id; hl=id;
+  const f=families.find(x=>x.id===id); if(!f) return; miniId=id; hl=id; miniFrom=document.activeElement;
   const [sx,sy]=srcPoint(src), dx=sx-innerWidth/2, dy=sy-innerHeight/2;
+  const car=f.role!=="need"&&f.carMake?` in a ${esc(carTxt(f))}`:"";
   $("#mini").innerHTML=`<div class="glass-bg" id="gbg"></div>
-  <div class="glass" id="gcard" role="dialog" aria-label="${esc(f.name)} preview" tabindex="-1">
-    <div class="g-top">${avatar(f)}<div style="min-width:0"><div class="g-name">${esc(f.name)}</div><div class="g-sub">${f.kid?`Parent of ${esc(f.kid)} · `:""}${esc(hsShort(S[f.hs].name))}</div></div></div>
-    <div class="g-lines"><div>${esc(roleTxt(f))}${f.carMake?` in a ${esc(carTxt(f))}`:""}</div><div>${dist(f,origin()).toFixed(1)} miles from you · ${slotName[f.slot].toLowerCase()} session · leaves from ${f.from==="school"?"school":"home"}</div></div>
+  <div class="glass" id="gcard" role="dialog" aria-modal="true" aria-labelledby="gName" tabindex="-1">
+    <button type="button" class="g-x" id="gX" aria-label="Close">✕</button>
+    <div class="g-top">${avatar(f)}<div style="min-width:0"><h2 class="g-name" id="gName">${esc(f.name)}</h2><div class="g-sub">${f.kid?`Parent of ${esc(f.kid)} · `:""}${esc(hsShort(S[f.hs].name))}</div></div></div>
+    <div class="g-lines"><div>${esc(roleTxt(f))}${car}</div><div>${dist(f,origin()).toFixed(1)} miles from you · ${slotName[f.slot].toLowerCase()} session · leaves from ${f.from==="school"?"school":"home"} · ${esc(dayTxt(daysOf(f.days)))}</div></div>
     ${f.bio?`<p class="g-bio">${esc(f.bio)}</p>`:""}
     <div class="g-actions"><button class="btn" id="gMsg">Message</button><button class="btn ghost" id="gSync">Compare routes</button></div>
-    <div class="g-hint">Tap the card to see the full profile</div>
+    <button type="button" class="g-full" id="gFull">View full profile</button>
+    <div class="g-foot"><span class="g-demo">Sample profile (demo)</span><span><button type="button" class="g-link" id="gRep">Report</button><button type="button" class="g-link" id="gBlk">Block</button></span></div>
   </div>`;
   const card=$("#gcard");
   if(!reduce()) card.animate([
@@ -2092,14 +2512,60 @@ function openMini(id,src){
     {transform:"translate(-50%,-50%) scale(1.05)",opacity:1,filter:"blur(0)",borderRadius:"24px",offset:.55},
     {transform:"translate(-50%,-50%) scale(.98)",offset:.78},
     {transform:"translate(-50%,-50%) scale(1)",borderRadius:"28px"}],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});
-  card.focus({preventScroll:true});
-  $("#gbg").onclick=()=>closeMini();
+  card.focus({preventScroll:true});trapFocus(card);
+  $("#gbg").onclick=()=>closeMini();$("#gX").onclick=()=>closeMini();
   $("#gSync").onclick=e=>{e.stopPropagation();startSync(id)};
   $("#gMsg").onclick=e=>{e.stopPropagation();closeMini(true);openChat(id,e)};
-  card.onclick=()=>expandMini();
+  $("#gFull").onclick=()=>expandMini();
+  $("#gRep").onclick=()=>reportFamily(id);$("#gBlk").onclick=()=>confirmBlock(id);
   if(screen==="app")renderApp();
 }
+let miniFrom=null;
+function trapFocus(box){box.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...box.querySelectorAll('button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}})}
+// ---------- report / block ----------
+let modalFrom=null;
+function closeModal(){const m=$("#modal");if(m&&m.innerHTML){m.innerHTML="";if(modalFrom&&modalFrom.isConnected)try{modalFrom.focus()}catch(e){}}}
+function modal(html,bind){modalFrom=document.activeElement;const m=$("#modal");
+  m.innerHTML=`<div class="md-bg" id="mdBg"></div><div class="md" role="dialog" aria-modal="true" aria-labelledby="mdH" tabindex="-1">${html}</div>`;
+  const box=m.querySelector(".md");$("#mdBg").onclick=closeModal;trapFocus(box);
+  if(!reduce())box.animate([{transform:"translate(-50%,-46%)",opacity:0},{transform:"translate(-50%,-50%)",opacity:1}],{duration:240,easing:"cubic-bezier(.2,.8,.2,1)"});
+  bind(box);const f=box.querySelector("input,button");(f||box).focus()}
+function reportFamily(id){const f=famById(id);if(!f)return;
+  modal(`<h2 id="mdH">Report ${esc(f.name)}</h2><p>What's wrong? Reports help keep families safe.</p>
+    <fieldset class="rep"><legend class="sr-only">Reason</legend>${["Inappropriate or unsafe messages","Seems like a fake profile","Asked for money or personal details","Something else"].map((r,i)=>`<label><input type="radio" name="rep" value="${i}" ${i?"":"checked"}> ${r}</label>`).join("")}</fieldset>
+    <label class="rep-more" for="repTxt">Anything else we should know? <span class="opt">(optional)</span></label><textarea class="inp" id="repTxt" rows="2" maxlength="400"></textarea>
+    <label class="rep-blk"><input type="checkbox" id="repBlock" checked> Also block ${esc(f.name.split(" ")[0])}</label>
+    <div class="md-act"><button class="btn" id="repGo">Send report</button><button class="btn ghost" id="repNo">Cancel</button></div>
+    <p class="fine">Demo: reports are saved on this device only. If anyone is in danger, call 911.</p>`,box=>{
+    $("#repNo").onclick=closeModal;
+    $("#repGo").onclick=()=>{const blk=$("#repBlock").checked;(me.reports=me.reports||[]).push({id,why:box.querySelector('input[name="rep"]:checked').value,ts:Date.now()});closeModal();
+      if(blk)blockFamily(id);else{save();toast("Thanks. Your report was saved.")}}})}
+function confirmBlock(id){const f=famById(id);if(!f)return;
+  modal(`<h2 id="mdH">Block ${esc(f.name)}?</h2><p>They won't see you on the map or be able to message you, and your chat with them will be removed. You can undo this in Settings.</p>
+    <div class="md-act"><button class="btn danger" id="blkGo">Block</button><button class="btn ghost" id="blkNo">Cancel</button></div>`,()=>{$("#blkNo").onclick=closeModal;$("#blkGo").onclick=()=>{closeModal();blockFamily(id)}})}
+// ---------- chat menu and shared driving schedule ----------
+function chatMenu(btn){const id=openT;if(!id)return;const ex=$("#cMenu");if(ex){ex.remove();btn.setAttribute("aria-expanded","false");return}
+  const m=document.createElement("div");m.className="cmenu";m.id="cMenu";m.setAttribute("role","menu");
+  m.innerHTML=`<button role="menuitem" data-m="sched">Driving schedule</button><button role="menuitem" data-m="prof">View profile</button><button role="menuitem" data-m="rep">Report</button><button role="menuitem" data-m="blk" class="danger">Block</button>`;
+  $(".cfs-head").appendChild(m);btn.setAttribute("aria-expanded","true");m.querySelector("button").focus();
+  const close=()=>{m.remove();btn.setAttribute("aria-expanded","false")};
+  m.addEventListener("keydown",e=>{const items=[...m.querySelectorAll("button")],k=items.indexOf(document.activeElement);if(e.key==="ArrowDown"){e.preventDefault();items[(k+1)%items.length].focus()}else if(e.key==="ArrowUp"){e.preventDefault();items[(k-1+items.length)%items.length].focus()}else if(e.key==="Escape"){e.stopPropagation();close();btn.focus()}});
+  m.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;close();const a=b.dataset.m;
+    if(a==="sched")openSchedule(id);if(a==="prof"){openProfile(id)}if(a==="rep")reportFamily(id);if(a==="blk")confirmBlock(id)};
+  setTimeout(()=>document.addEventListener("click",function off(e){if(!m.contains(e.target)&&e.target!==btn){m.remove();btn.setAttribute("aria-expanded","false");document.removeEventListener("click",off)}}),0)}
+function openSchedule(id){const th=threads[id],f=famById(id),first=esc(f.name.split(" ")[0]);th.sched=th.sched||{};
+  const row=d=>`<div class="sc-row"><span class="sc-day">${d}</span><div class="seg2" role="radiogroup" aria-label="${d}: who drives">${[["me","You drive"],["them",`${first} drives`],["","No ride"]].map(([v,t])=>`<button type="button" role="radio" data-d="${d}" data-w="${v}" aria-checked="${(th.sched[d]||"")===v}">${t}</button>`).join("")}</div></div>`;
+  modal(`<h2 id="mdH">Driving schedule with ${first}</h2><p>Pick who drives each day. Both families can change it, and the other family is told about each change.</p>
+    <div class="sched">${DAYS.map(row).join("")}</div><div class="md-act"><button class="btn" id="scDone">Done</button></div>
+    <p class="fine">Demo: in this preview the schedule is saved on this device and ${first} is a sample family.</p>`,box=>{
+    $("#scDone").onclick=closeModal;
+    box.querySelector(".sched").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const d=b.dataset.d,w=b.dataset.w;if((th.sched[d]||"")===w)return;th.sched[d]=w;
+      b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
+      const txt=`You updated the schedule: ${{Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"}[d]}, ${w==="me"?"you drive":w==="them"?f.name.split(" ")[0]+" drives":"no ride"}. ${f.name.split(" ")[0]} was notified.`;
+      const m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);appendMsg(m,th.msgs.length-1,true);save()}})}
 function closeMini(instant){
+  {const b=miniFrom,id=miniId;miniFrom=null;if(instant!==true&&$("#gcard")){const t=b&&b.isConnected?b:document.querySelector(`[data-prof="${id}"]`)||document.querySelector(`#r-${id} .cta`);if(t)setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},0)}}
   const card=$("#gcard"),bg=$("#gbg"); miniId=null; if(!card){$("#mini").innerHTML="";return}
   if(instant||reduce()){$("#mini").innerHTML="";return}
   card.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(.9)",opacity:0,filter:"blur(6px)"}],{duration:180,easing:"ease-in",fill:"forwards"});
@@ -2124,7 +2590,7 @@ function renderProfile(){
       <div class="p-actions" style="margin-top:20px"><button class="btn" id="pSave">Save</button><button class="btn ghost" id="pCancel">Cancel</button></div></div></div></div>`;
     const snap=JSON.stringify(me);
     bindProfileForm();
-    $("#pSave").onclick=()=>{if(me.name.trim().length<2){toast("Add your name first.");return}save();editing=false;renderProfile();renderApp();refreshSettings();toast("Profile saved.")};
+    $("#pSave").onclick=()=>{if(!validateProfile(true))return;me.name=tc(me.name);me.kid=tc(me.kid);save();editing=false;renderProfile();renderApp();refreshSettings();toast("Profile saved.")};
     $("#pCancel").onclick=$("#pClose").onclick=()=>{me={...BLANK,...JSON.parse(snap)};editing=false;renderProfile()};
     return;
   }
@@ -2135,14 +2601,14 @@ function renderProfile(){
     ["Session",`${slotName[p.slot]} session`,esc(sessTime(p))],
     ["Starts from",p.from==="school"?`Leaves from ${esc(hsShort(S[p.hs].name))}`:"Leaves from home",loc?`Lives near ${esc(loc)} (approximate)`:""],
     ["Carpools",esc(roleTxt(p)),""],
-    ...(p.carMake?[["Car",`${brandBadge(p.carMake)} ${esc(carTxt(p))}`,p.seats?`${p.seats} open seat${p.seats>1?"s":""}`:""]]:[]),
+    ...(p.role!=="need"&&p.carMake?[["Car",`${brandBadge(p.carMake)} ${esc(carTxt(p))}`,p.seats?`${p.seats} open seat${p.seats>1?"s":""}`:""]]:[]),
     ["Days",esc(p.days||"Mon to Fri"),"Days that work"]
   ];
   const kid=p.kid?`Parent of ${esc(p.kid)}`:"West-MEC parent";
   $("#layer").innerHTML=`<div class="profile" role="dialog" aria-label="${esc(p.name)} profile"><div class="p-wrap">
     <div class="cover"><button class="p-back" id="pClose">‹ Back</button></div>
-    <div class="p-head"><span class="p-av av" style="${p.photo?`background-image:url(${p.photo})`:`background-color:${p.color}`}">${p.photo?"":esc((p.name||"?")[0])}${brandBadge(p.carMake)}</span>
-      <h1 class="p-name">${esc(p.name)}</h1><div class="p-sub">${kid} · ${esc(hsShort(S[p.hs].name))}${p.since?` · Joined ${esc(p.since)}`:""}</div>
+    <div class="p-head"><span class="p-av av" style="${p.photo?`background-image:url(${p.photo})`:`background-color:${p.color}`}">${p.photo?"":esc((p.name||"?")[0].toUpperCase())}${brandBadge(p.carMake)}</span>
+      <h1 class="p-name">${esc(mine?tc(p.name):p.name)}</h1>${mine?`<p class="p-pub">Other parents see you as <b>${esc(pubName(me.name))}</b>${me.kid?`, parent of ${esc(tc(me.kid))}`:""}.</p>`:""}<div class="p-sub">${kid} · ${esc(hsShort(S[p.hs].name))}${p.since?` · Joined ${esc(p.since)}`:""}</div>
       <div class="p-actions">${mine?`<button class="btn" id="pEdit">Edit profile</button><button class="btn ghost" id="pSet">Settings</button>`:`<button class="btn" id="pMsg">Message</button><button class="btn ghost" id="pMap">Compare routes</button>`}</div></div>
     ${mine?"":`<p class="p-meta">${dist(p,origin()).toFixed(1)} miles from you<span>·</span>${p.seats?`${p.seats} open seat${p.seats===1?"":"s"}`:"no open seats"}<span>·</span>${slotName[p.slot].toLowerCase()} session</p>`}
     ${mine?"":(()=>{const sh=[];if(p.campus===me.campus)sh.push("Same campus");if(p.slot===me.slot)sh.push("Same session");if(p.hs===me.hs)sh.push("Same high school");if(p.program===me.program)sh.push("Same program");if(p.from===me.from)sh.push(p.from==="home"?"Both leave from home":"Both leave from school");const l=sh.map((s,i)=>i?s[0].toLowerCase()+s.slice(1):s);const txt=l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0];return sh.length?`<section class="p-sec"><h2>In common</h2><p class="bio">${txt}.</p></section>`:""})()}
@@ -2150,92 +2616,118 @@ function renderProfile(){
     <section class="p-sec"><h2>Carpool details</h2><div class="facts">${facts.map(([ic,a,b])=>`<div class="fact"><span class="fl">${ic}</span><div>${a}${b?`<small>${b}</small>`:""}</div></div>`).join("")}</div></section>
     <section class="p-sec"><p class="fine" style="margin:0">Phone numbers and home addresses are never shown on profiles.</p>${mine?"":`<div class="p-safety"><button id="pBlock">Block ${esc(p.name.split(" ")[0])}</button><button id="pReport">Report</button></div>`}</section>
   </div></div>`;
-  $("#pClose").onclick=closeProfile;
+  $("#pClose").onclick=closeProfileBack;
   if(mine){$("#pEdit").onclick=()=>{editing=true;renderProfile()};$("#pSet").onclick=()=>{closeProfile();if(!setOpen)openSettings()}}
-  else{$("#pBlock").onclick=()=>blockFamily(p.id);$("#pReport").onclick=()=>toast("Thanks for reporting. A West-MEC parent volunteer will review it.");$("#pMsg").onclick=e=>openChat(p.id,e);$("#pMap").onclick=()=>startSync(p.id)}
+  else{$("#pBlock").onclick=()=>confirmBlock(p.id);$("#pReport").onclick=()=>reportFamily(p.id);$("#pMsg").onclick=e=>openChat(p.id,e);$("#pMap").onclick=()=>startSync(p.id)}
 }
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(miniId)closeMini();else if(profileOf)closeProfile();else if(setOpen)closeSettings();else if(openT&&$("#cfs"))closeChat()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+  if($("#modal").innerHTML){e.preventDefault();closeModal();return}
+  const cm=$("#cMenu");if(cm){cm.remove();const b=$("#cMore");if(b){b.setAttribute("aria-expanded","false");b.focus()}return}
+  const em=$("#emo");if(em&&em.classList.contains("open")){toggleEmo(false);$("#msgIn").focus();return}
+  if(miniId)closeMini();else if(profileOf)closeProfileBack();else if(setOpen)closeSettings();else if(openT&&$("#cfs"))closeChat()});
 
-// ---------- map (Leaflet, plain grid in miles: lat = miles north, lng = -miles west) ----------
-let map=null, dyn=null;
-const LL=p=>[p.y,-p.x];
-const LLs=pts=>pts.map(([x,y])=>[y,-x]);
+// ---------- map (Leaflet on real streets; other families only appear as a rough area) ----------
+let map=null, dyn=null, tilesOK=null;
+const LL=p=>[33.4515+p.y/69.05,-112.074-p.x/57.6];          // our mile grid -> latitude/longitude
+const GL=(y,nx)=>LL({x:-nx,y});                               // old [y,-x] pairs
+const LLs=pts=>pts.map(([x,y])=>LL({x,y}));
+const MI=1609.34;
 const HILLS=[["White Tank Mountains",[[27,2],[28,6],[29.5,13],[32,14],[34.5,11],[34,7],[31,1]],[31,7.5]],
   ["Estrella Mountains",[[13,-5.5],[15,-4.5],[19,-5],[21,-7],[22,-10],[20,-12.5],[17,-12],[14.5,-11],[12.5,-8.5]],[17,-8.8]],
   ["South Mountain",[[6.5,-6],[3,-5.3],[-2,-5.4],[-6,-6.3],[-6.5,-7.5],[-2,-8.2],[2,-8],[5,-7.8],[7,-7.2]],[0.3,-6.9]],
   ["Phoenix Mountains",[[1.5,9.5],[3,10],[4.6,11],[4.2,12.2],[3,12.8],[1.6,11.8],[1.2,10.5]],[2.9,11.2]]];
-const PARKS=[["Luke Air Force Base",[[15.4,6.6],[17.6,6.6],[17.6,8.8],[15.4,8.8]],[16.5,9.2]],["Thunderbird Park",[[7.3,15.6],[8.6,15.6],[8.6,17.6],[7.3,17.6]],[7.95,18]]];
-const RIVERS=[["Agua Fria River",[[13.2,26],[13.6,18],[14,12],[14.3,7],[14.6,3],[14.8,0],[15.2,-4.2]],[13.5,20]],
-  ["New River",[[6,26],[7.5,20],[9.5,13],[11.2,7],[12.5,3.5],[13.8,0],[14.6,-2]],[8,19]],
-  ["Salt River",[[-8,-1.6],[-4,-1.8],[0,-2.2],[4,-2.4],[8,-2.6],[12,-3.2],[15.2,-4.2]],[3,-2.9]],
-  ["Gila River",[[15.2,-4.2],[18,-4.6],[22,-5.2],[26,-4.6],[30,-4],[34,-4.8],[40,-6]],[24,-5.6]]];
+const RIVERS=[["Agua Fria River",[[13.2,26],[13.6,18],[14,12],[14.3,7],[14.6,3],[14.8,0],[15.2,-4.2]]],["New River",[[6,26],[7.5,20],[9.5,13],[11.2,7],[12.5,3.5],[13.8,0],[14.6,-2]]],
+  ["Salt River",[[-8,-1.6],[-4,-1.8],[0,-2.2],[4,-2.4],[8,-2.6],[12,-3.2],[15.2,-4.2]]],["Gila River",[[15.2,-4.2],[18,-4.6],[22,-5.2],[26,-4.6],[30,-4],[34,-4.8],[40,-6]]]];
 const HWYS=[[[-8,0.2],[32,0.3],[48,1]],[[1.6,-2],[1.6,18],[2.4,32]],[[12.4,0.2],[12.4,10.5],[11,14.5],[2,15],[-7,15.5],[-8,10],[-8,-3]],[[1,1.5],[12,8],[22,15],[30,23],[47,42]],[[21.5,-1],[21.5,10],[19,18],[12,24]],[[-8,-3],[-2,-3.6],[9,-4],[13,-2],[14,0.2]]];
-const SHIELDS=[["I-10",20.5,0.25],["I-10",-4,0.2],["I-17",1.6,10],["101",12.4,9.3],["101",6,15.1],["303",21.5,6],["202",4,-3.7],["Grand Ave",17.4,11.7]];
-const CITIES=[["Phoenix",3,4],["Glendale",8,7.2],["Peoria",10.2,12.6],["Surprise",19,14.6],["Avondale",14,2.4],["Goodyear",19.5,1.8],["Buckeye",30,-1.8],["Tolleson",10,-1.2],["El Mirage",15,9.6],["Anthem",2.5,29],["Scottsdale",-5.5,8],["Wittmann",29,25.5],["Tonopah",47,4.5],["Wickenburg",47,43.5]];
+const CITIES=[["Phoenix",3,4],["Glendale",8,7.2],["Peoria",10.2,12.6],["Surprise",19,14.6],["Avondale",14,2.4],["Goodyear",19.5,1.8],["Buckeye",30,-1.8],["Tolleson",10,-1.2],["El Mirage",15,9.6],["Anthem",2.5,29]];
 const lbl=(latlng,text,cls)=>L.marker(latlng,{interactive:false,keyboard:false,icon:L.divIcon({className:"lbl "+cls,html:`<span>${esc(text)}</span>`,iconSize:[0,0]})});
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 function destroyMap(){if(map){map.remove();map=null;dyn=null}}
+function drawFallback(){ // a simple drawn map, only used if street tiles can't load (offline, or a host that blocks them)
+  const g=L.layerGroup().addTo(map);map.getContainer().classList.add("drawn");
+  HILLS.forEach(([n,pts])=>L.polygon(LLs(pts),{stroke:false,fillColor:css("--hill"),fillOpacity:.6,interactive:false}).addTo(g));
+  RIVERS.forEach(([n,pts])=>L.polyline(LLs(pts),{color:css("--water"),weight:2,opacity:.7,interactive:false}).addTo(g));
+  const streets=L.layerGroup();
+  AVES.forEach(([n,x])=>L.polyline([GL(-8,-x),GL(26,-x)],{color:css("--street"),weight:1.5,interactive:false}).addTo(streets));
+  STS.forEach(([n,y])=>L.polyline([GL(y,8),GL(y,-32)],{color:css("--street"),weight:1.5,interactive:false}).addTo(streets));
+  const show=()=>{const on=map.getZoom()>=12;if(on&&!map.hasLayer(streets))streets.addTo(g);if(!on&&map.hasLayer(streets))g.removeLayer(streets)};map.on("zoomend",show);show();
+  HWYS.forEach(pts=>L.polyline(LLs(pts),{color:css("--road"),weight:4,interactive:false,lineCap:"round",lineJoin:"round"}).addTo(g));
+  CITIES.forEach(([n,x,y])=>lbl(LL({x,y}),n,"city").addTo(g));
+  requestAnimationFrame(declutter)}
 function initMap(){
   if(typeof L==="undefined"){$("#map").innerHTML='<p class="empty" style="padding:20px">The map could not load. The list of families still works.</p>';return}
-  map=L.map("map",{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,minZoom:2,maxZoom:7.5,zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:90,maxBounds:[[-48,-60],[52,16]],maxBoundsViscosity:.8,tap:false});
-  map.setView([6,-14],3.5);
-  const base=L.layerGroup().addTo(map);
-  HILLS.forEach(([n,pts,c])=>{L.polygon(LLs(pts),{stroke:false,fillColor:css("--hill"),fillOpacity:.6,interactive:false}).addTo(base)});
-  RIVERS.forEach(([n,pts,c])=>{L.polyline(LLs(pts),{color:css("--water"),weight:2,opacity:.7,interactive:false,lineCap:"round"}).addTo(base)});
-  const streets=L.layerGroup();
-  const edgeA=[],edgeS=[];
-  AVES.forEach(([n,x])=>{L.polyline([[-8,-x],[26,-x]],{color:css("--street"),weight:1.5,interactive:false}).addTo(streets);const m=lbl([12,-x],n,"street v street-l").addTo(streets);m._x=-x;edgeA.push(m)});
-  STS.forEach(([n,y])=>{L.polyline([[y,8],[y,-32]],{color:css("--street"),weight:1.5,interactive:false}).addTo(streets);const m=lbl([y,-18],n,"street h street-l").addTo(streets);m._y=y;edgeS.push(m)});
-  pinEdges=()=>{if(!map.hasLayer(streets))return;const small=innerWidth<=820,tl=map.containerPointToLatLng([10,small?10:12]);
-    edgeA.forEach(m=>m.setLatLng([tl.lat,m._x]));edgeS.forEach(m=>m.setLatLng([m._y,tl.lng]))};
-  map.on("moveend zoomend",()=>{pinEdges();requestAnimationFrame(declutter)});
-  const showStreets=()=>{const on=map.getZoom()>=5.75;if(on&&!map.hasLayer(streets)){streets.addTo(map);pinEdges()}if(!on&&map.hasLayer(streets))map.removeLayer(streets)};
-  map.on("zoomend",showStreets); setTimeout(showStreets,0);
-  HWYS.forEach(pts=>L.polyline(LLs(pts),{color:css("--road"),weight:4,interactive:false,lineCap:"round",lineJoin:"round"}).addTo(map));
-  SHIELDS.forEach(([n,x,y])=>L.marker([y,-x],{interactive:false,keyboard:false,icon:L.divIcon({className:"shield",html:`<span>${n}</span>`,iconSize:[0,0]})}).addTo(map));
-  CITIES.forEach(([n,x,y])=>lbl([y,-x],n,"city").addTo(map));
+  map=L.map("map",{zoomControl:false,attributionControl:true,minZoom:8,maxZoom:15,zoomSnap:.25,zoomDelta:.75,wheelPxPerZoomLevel:90,
+    maxBounds:L.latLngBounds(LL({x:60,y:-48}),LL({x:-16,y:52})),maxBoundsViscosity:.8,tap:false});
+  map.attributionControl.setPrefix(false);
+  map.setView(LL({x:14,y:6}),10);
+  tilesOK=null;let ok=0,bad=0;const fail=()=>{if(tilesOK!==null||!map)return;tilesOK=false;map.removeLayer(tiles);drawFallback()};
+  const tiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,className:"tiles",
+    attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'});
+  tiles.on("tileload",()=>{ok++;if(tilesOK===null){tilesOK=true;map.getContainer().classList.add("has-tiles")}});
+  tiles.on("tileerror",()=>{bad++;if(!ok&&bad>=2)fail()});tiles.addTo(map);setTimeout(()=>{if(!ok)fail()},5000);
   dyn=L.layerGroup().addTo(map);
-  const z=()=>{const c=map.getContainer();c.classList.toggle("z5",map.getZoom()>=5);c.classList.toggle("z-far",map.getZoom()<3.5)};
-  map.on("zoomend",z);
-  z();
+  const z=()=>{const c=map.getContainer();c.classList.toggle("z5",map.getZoom()>=11.5);c.classList.toggle("z-far",map.getZoom()<10)};
+  map.on("zoomend",z);z();map.on("moveend zoomend",()=>requestAnimationFrame(declutter));
   $("#zi").onclick=()=>map.zoomIn(); $("#zo").onclick=()=>map.zoomOut(); $("#zf").onclick=fitRoute;
-  new ResizeObserver(()=>{if(map){map.invalidateSize({pan:false});pinEdges();requestAnimationFrame(declutter)}}).observe($("#map"));
+  new ResizeObserver(()=>{if(map){map.invalidateSize({pan:false});requestAnimationFrame(declutter)}}).observe($("#map"));
   setTimeout(fitRoute,60);
 }
+// routes: real roads from OSRM when it answers (rough start area only), otherwise a smooth curve
+const routeCache={},routePending={};
+function smoothRoute(a,b){const A=LL(a),B=LL(b),dx=B[0]-A[0],dy=B[1]-A[1],c=[(A[0]+B[0])/2-dy*.16,(A[1]+B[1])/2+dx*.16],pts=[];
+  for(let i=0;i<=24;i++){const t=i/24,u=1-t;pts.push([u*u*A[0]+2*u*t*c[0]+t*t*B[0],u*u*A[1]+2*u*t*c[1]+t*t*B[1]])}return pts}
+function routeKey(a,b){return LL(a).map(v=>v.toFixed(3)).join(",")+";"+LL(b).map(v=>v.toFixed(3)).join(",")}
+function roadRoute(a,b){const k=routeKey(a,b);if(routeCache[k])return routeCache[k].pts?routeCache[k]:null;
+  if(!routePending[k]&&typeof fetch==="function"){routePending[k]=1;const A=LL(a),B=LL(b),ctl=typeof AbortController!=="undefined"?new AbortController():null;if(ctl)setTimeout(()=>ctl.abort(),5000);
+    fetch(`https://router.project-osrm.org/route/v1/driving/${A[1].toFixed(3)},${A[0].toFixed(3)};${B[1].toFixed(3)},${B[0].toFixed(3)}?overview=simplified&geometries=geojson`,ctl?{signal:ctl.signal}:{})
+      .then(r=>r.json()).then(j=>{const c=j&&j.routes&&j.routes[0];if(!c)throw 0;routeCache[k]={pts:c.geometry.coordinates.map(([x,y])=>[y,x]),mi:c.distance/MI,min:c.duration/60};
+        if(map&&screen==="app"){if(driving)setTimeout(()=>{if(map&&screen==="app")renderApp()},2300);else renderApp()}})
+      .catch(()=>{routeCache[k]={pts:null}})}
+  return null}
+const routePts=(a,b)=>{const r=roadRoute(a,b);return r?r.pts:smoothRoute(a,b)};
+function routeMins(){const r=routeCache[routeKey(origin(),C[me.campus])];return r&&r.min?`. About ${Math.round(r.min)} minutes by car from your area`:""}
+// spread pins that share a spot, and keep them off the "You" marker
+function pinSpots(list,o){const by={},out={};list.forEach(f=>{const k=f.x+","+f.y;(by[k]=by[k]||[]).push(f)});
+  Object.values(by).forEach(g=>g.forEach((f,i)=>{let x=f.x,y=f.y;if(g.length>1){const a=i/g.length*Math.PI*2;x+=Math.cos(a)*.3;y+=Math.sin(a)*.3}
+    const d=Math.hypot(x-o.x,y-o.y);if(d<.55){const a=d?Math.atan2(y-o.y,x-o.x):i;x=o.x+Math.cos(a)*.65;y=o.y+Math.sin(a)*.65}out[f.id]={x,y}}));return out}
+let spots={};
 function updateMap(){
   if(!map||!dyn) return; dyn.clearLayers();
   const o=origin(), camp=C[me.campus], {best,other}=matches();
-  const route=[LL(o),[o.y,-camp.x],LL(camp)];
+  const route=routePts(o,camp);
   L.polyline(route,{color:css("--bg"),weight:8,opacity:.9,interactive:false,lineJoin:"round",lineCap:"round"}).addTo(dyn);
-  L.polyline(route,{color:css("--orange"),weight:4,opacity:.9,dashArray:"9 7",interactive:false,lineJoin:"round",lineCap:"butt"}).addTo(dyn);
+  L.polyline(route,{color:css("--orange"),weight:4,opacity:.95,dashArray:"9 7",interactive:false,lineJoin:"round",lineCap:"butt"}).addTo(dyn);
   routeCover=drawNext&&!reduce()?L.polyline(route,{color:css("--bg"),weight:9,opacity:1,interactive:false,lineJoin:"round",lineCap:"round",className:"rt-cover"}).addTo(dyn):null;
-  if(me.from==="home"&&me.home) L.circle(LL(me.home),{radius:{approx:.6,area:1.2,city:2.4}[P().precision]||.6,color:css("--fg"),weight:1.5,dashArray:"3 4",fill:false,interactive:false}).addTo(dyn);
   if(S[me.hs].x!=null&&me.from!=="school"){L.circleMarker(LL(S[me.hs]),{radius:4.5,stroke:false,fillColor:css("--fg"),fillOpacity:1,interactive:false}).addTo(dyn);lbl(LL(S[me.hs]),hsShort(S[me.hs].name),"hs mine").addTo(dyn)}
   const sf=sync&&famById(sync),scamp=sf&&C[sf.campus];
   campuses.forEach(c=>{const sel=c.id===me.campus||(scamp&&c.id===scamp.id);if(c.type!=="campus"&&!sel)return;
-    L.marker(LL(c),{keyboard:false,icon:L.divIcon({className:"",html:`<div class="cmk ${sel?"sel":"dim"}"></div>`,iconSize:[0,0]}),zIndexOffset:sel?800:100}).bindTooltip(`${c.name}<br>${c.addr}`,{direction:"top",offset:[0,-8]}).addTo(dyn);
+    L.marker(LL(c),{keyboard:false,icon:L.divIcon({className:"",html:`<div class="cmk ${sel?"sel":"dim"}"></div>`,iconSize:[0,0]}),zIndexOffset:sel?800:100}).bindTooltip(`${esc(c.name)}<br>${esc(c.addr)}`,{direction:"top",offset:[0,-8]}).addTo(dyn);
     if(sel)lbl(LL(c),short(c.name),"campus sel").addTo(dyn)});
-  if(sf){const so=fromPt(sf),sr=[LL(so),[so.y,-scamp.x],LL(scamp)];
+  if(sf){const sr=routePts(fromPt(sf),scamp);
     L.polyline(sr,{color:css("--bg"),weight:9,opacity:.9,interactive:false,lineJoin:"round",lineCap:"round"}).addTo(dyn);
     const th=L.polyline(sr,{color:css("--navy"),weight:4.5,opacity:.9,dashArray:"1 9",lineJoin:"round",lineCap:"round",className:"rt-them"}).addTo(dyn);
     const hit=L.polyline(sr,{color:"#000",weight:22,opacity:0,className:"rt-them"}).addTo(dyn);
     [th,hit].forEach(l=>{l.bindTooltip(`${esc(sf.name.split(" ")[0])}'s route · tap for Google Maps`,{sticky:true});l.on("click",()=>openGmaps(gmapsFor(sf)))});}
+  // you: a rough-area circle when starting from home, the school when starting from school
+  const rad=({approx:.6,area:1.2,city:2.4}[P().precision]||.6)*MI;
+  if(me.from==="home")L.circle(LL(o),{radius:rad,color:css("--orange"),weight:1.5,dashArray:"4 4",fillColor:css("--orange"),fillOpacity:.14,interactive:false,className:"youarea"}).addTo(dyn);
+  L.marker(LL(o),{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:"",html:`<div class="you ${me.from==="home"?"area":""}"></div>`,iconSize:[0,0]})}).addTo(dyn);
+  const list=sf?[{...sf,d:0}]:[...other,...best];spots=pinSpots(list,o);
   const fg=css("--bg");pinEls={};
-  (sf?[{...sf,d:0}]:[...other,...best]).forEach(f=>{const on=hl===f.id||sync===f.id,mine=sync===f.id||best.some(b=>b.id===f.id);
-    if(on)L.circle(LL(f),{radius:.6,color:css("--orange"),weight:1.5,fillColor:css("--orange"),fillOpacity:.12,interactive:false}).addTo(dyn);
-    const mk=L.circleMarker(LL(f),{radius:on?9:7,color:fg,weight:2,fillColor:mine?f.color:css("--city"),fillOpacity:1,bubblingMouseEvents:false,className:"pin"}).addTo(dyn);
+  list.forEach(f=>{const on=hl===f.id||sync===f.id,mine=sync===f.id||best.some(b=>b.id===f.id),p=LL(spots[f.id]||f);
+    const mk=L.circleMarker(p,{radius:on?10:7.5,color:on?css("--orange"):fg,weight:on?3:2,fillColor:ROLE_C[f.role],fillOpacity:mine?1:.45,bubblingMouseEvents:false,className:"pin"+(on?" on":"")}).addTo(dyn);
+    mk.bindTooltip(`${esc(f.name)} · ${ROLE_L[f.role]}`,{direction:"top",offset:[0,-8]});
     pinEls[f.id]=mk.getElement();mk.on("mouseover",()=>{rowHot(f.id,true);pinHot(f.id,true)});mk.on("mouseout",()=>{rowHot(f.id,false);pinHot(f.id,false)});
-    mk.on("click",ev=>{tab="matches";openT=null;openMini(f.id,ev.originalEvent);
-      const row=document.getElementById("r-"+f.id);if(row)row.scrollIntoView({block:"nearest",behavior:"smooth"})});
+    mk.on("click",ev=>{tab="matches";openT=null;setFull(false);openMini(f.id,ev.originalEvent);
+      const row=document.getElementById("r-"+f.id);if(row)row.scrollIntoView({block:"nearest",behavior:reduce()?"auto":"smooth"})});
   });
-  L.marker(LL(o),{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:"",html:'<div class="you"></div>',iconSize:[0,0]})}).addTo(dyn);
   const hidden=P().paused||P().vis==="hidden";
-  lbl(LL(o),(me.from==="school"&&S[me.hs].x!=null&&innerWidth>820?"You · "+hsShort(S[me.hs].name):"You")+(hidden?" (hidden)":""),"youl").addTo(dyn);
+  lbl(LL(o),(me.from==="school"&&S[me.hs].x!=null&&innerWidth>820?"You · "+hsShort(S[me.hs].name):me.from==="home"?"You (rough area)":"You")+(hidden?" (hidden)":""),"youl").addTo(dyn);
   requestAnimationFrame(declutter);
 }
 // ---------- compare routes ----------
 const fromPt=f=>f.from==="school"&&S[f.hs].x!=null?S[f.hs]:f;
-const geo=pt=>`${(33.4515+pt.y/69.05).toFixed(3)},${(-112.074-pt.x/57.6).toFixed(3)}`;
+const geo=pt=>{const g=LL(pt);return `${g[0].toFixed(3)},${g[1].toFixed(3)}`};
 const placeStr=c=>`${c.addr}, AZ`;
 function gmapsFor(f,withMe){const c=C[f.campus],start=f.from==="school"&&S[f.hs].addr?S[f.hs].addr+", AZ":geo(f);
   let u=`https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(placeStr(c))}`;
@@ -2244,32 +2736,37 @@ function gmapsFor(f,withMe){const c=C[f.campus],start=f.from==="school"&&S[f.hs]
 function openGmaps(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove()}
 function startSync(id){closeMini(true);closeProfile();closeChat(true);if(setOpen)closeSettings();sync=id;hl=id;tab="matches";setFull(false);renderApp();setTimeout(fitRoute,60)}
 function endSync(){sync=null;renderApp();setTimeout(fitRoute,60)}
-function syncBar(){const b=$("#syncbar");if(!b)return;const f=sync&&famById(sync);if(!f){b.hidden=true;b.innerHTML="";return}
+function syncBar(){const b=$("#syncbar");if(!b)return;const f=sync&&famById(sync);if(!f){b.hidden=true;b.innerHTML="";$("#legend")&&($("#legend").hidden=false);return}
+  if($("#legend"))$("#legend").hidden=innerWidth<=820;
   const same=f.campus===me.campus,o=origin(),fo=fromPt(f),c=C[me.campus],first=esc(f.name.split(" ")[0]);
   const detour=same?Math.max(0,dist(o,fo)+dist(fo,c)-dist(o,c)):null;
   b.hidden=false;b.innerHTML=`<div class="sb-rows"><div class="sb-row"><i class="sw-me"></i><span><b>You</b><em> to ${esc(short(c.name))}</em></span></div><div class="sb-row"><i class="sw-them"></i><span><b>${first}</b><em> to ${esc(short(C[f.campus].name))}</em></span></div></div>
   <p class="sb-note">${same?`Same campus. Starts ${dist(o,fo).toFixed(1)} miles apart${detour!=null?`, and picking ${first} up adds about ${detour.toFixed(1)} miles`:""}.`:`Different campuses, ${dist(c,C[f.campus]).toFixed(1)} miles apart. Starts ${dist(o,fo).toFixed(1)} miles apart.`}</p>
   <div class="sb-act">${same?`<a class="btn sm" href="${gmapsFor(f,true)}" target="_blank" rel="noopener noreferrer">Drive time with pickup ↗</a>`:""}<a class="btn ghost sm" href="${gmapsFor(f)}" target="_blank" rel="noopener noreferrer">${first}'s route ↗</a><button class="link" id="sbDone">Done</button></div>`;
   $("#sbDone").onclick=endSync}
-// hide labels that would collide with higher-priority labels, markers or the zoom buttons
-let pinEdges=()=>{};
-const LBL_ORDER=[".youl",".lbl.mine",".lbl.campus.sel",".lbl.campus",".lbl.city",".lbl.hs",".leaflet-marker-icon.shield",".lbl.terrain",".lbl.street.h",".lbl.street.v"];
-function declutter(){if(!map)return;const c=map.getContainer();
-  const all=[...c.querySelectorAll(".lbl,.leaflet-marker-icon.shield")];all.forEach(e=>e.classList.remove("hid"));
+// hide labels that would collide; keep the important ones on screen by flipping them to the other side
+const LBL_ORDER=[".youl",".lbl.mine",".lbl.campus.sel",".lbl.campus",".lbl.city",".lbl.hs"];
+function declutter(){if(!map)return;const c=map.getContainer(),cr=c.getBoundingClientRect();
+  const all=[...c.querySelectorAll(".lbl")];all.forEach(e=>e.classList.remove("hid","flipL","flipR"));
   const pad=(r,p)=>({l:r.left-p,r:r.right+p,t:r.top-p,b:r.bottom+p});
-  const placed=[...c.querySelectorAll("path.leaflet-interactive:not(.rt-them):not(.rt-cover),.you,.cmk")].map(e=>({...pad(e.getBoundingClientRect(),1),m:1}));
-  const z=document.querySelector(".zoom");if(z)placed.push(pad(z.getBoundingClientRect(),6));
+  const placed=[...c.querySelectorAll("path.pin,.you,.cmk")].map(e=>({...pad(e.getBoundingClientRect(),1),m:1}));
+  [".zoom",".legend:not([hidden])",".syncbar:not([hidden])"].forEach(s=>{const z=document.querySelector(s);if(z)placed.push(pad(z.getBoundingClientRect(),6))});
   const seen=new Set();
   LBL_ORDER.forEach(sel=>c.querySelectorAll(sel).forEach(e=>{if(seen.has(e))return;seen.add(e);const s=e.firstElementChild;if(!s)return;
-    const r0=s.getBoundingClientRect();if(!r0.width)return;const r=pad(r0,3),an=e.getBoundingClientRect(),ax=an.left,ay=an.top;
-    if(!/youl|mine|campus sel/.test(e.className)&&placed.some(q=>!(q.m&&ax>=q.l-2&&ax<=q.r+2&&ay>=q.t-2&&ay<=q.b+2)&&r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))e.classList.add("hid");else placed.push(r)}))}
+    const must=/youl|mine|campus sel/.test(e.className);
+    let r0=s.getBoundingClientRect();if(!r0.width)return;
+    if(must&&r0.right>cr.right-6){e.classList.add("flipL");r0=s.getBoundingClientRect()}
+    if(must&&r0.left<cr.left+6){e.classList.remove("flipL");e.classList.add("flipR");r0=s.getBoundingClientRect()}
+    const r=pad(r0,3),an=e.getBoundingClientRect(),ax=an.left,ay=an.top;
+    if(!must&&placed.some(q=>!(q.m&&ax>=q.l-2&&ax<=q.r+2&&ay>=q.t-2&&ay<=q.b+2)&&r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))e.classList.add("hid");else placed.push(r)}))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(b){map&&map.closePopup();openProfile(b.dataset.pop)}});
-function padOpts(){const small=innerWidth<=820,sb=$("#syncbar"),sh=sb&&!sb.hidden?sb.offsetHeight:0;return small?{paddingTopLeft:[70,40+sh],paddingBottomRight:[110,Math.round(innerHeight*.46)+30]}:{paddingTopLeft:[sh?400:80,60],paddingBottomRight:[190,60]}}
-function fitRoute(){if(!map)return;const {best}=matches(),sf=sync&&famById(sync);const pts=(sf?[origin(),C[me.campus],fromPt(sf),C[sf.campus]]:[origin(),C[me.campus],...best.slice(0,5)]).map(LL);map.flyToBounds(L.latLngBounds(pts),{...padOpts(),maxZoom:5.5,duration:.6})}
+function padOpts(){const small=innerWidth<=820,sb=$("#syncbar"),sh=sb&&!sb.hidden?sb.offsetHeight:0;return small?{paddingTopLeft:[60,50+sh],paddingBottomRight:[60,Math.round(innerHeight*.46)+30]}:{paddingTopLeft:[sh?400:80,60],paddingBottomRight:[190,90]}}
+function fitRoute(){if(!map)return;const {best}=matches(),sf=sync&&famById(sync);const pts=(sf?[origin(),C[me.campus],fromPt(sf),C[sf.campus]]:[origin(),C[me.campus],...best.slice(0,5)]).map(LL);map.flyToBounds(L.latLngBounds(pts),{...padOpts(),maxZoom:12.5,duration:.6})}
 function focusFamily(id){if(!map)return;const f=families.find(x=>x.id===id);const small=innerWidth<=820;
-  const z=Math.max(map.getZoom(),5.5);const pt=map.project(LL(f),z).add([0,small?innerHeight*.2:0]);map.flyTo(map.unproject(pt,z),z,{duration:.5})}
-
+  const z=Math.max(map.getZoom(),12);const pt=map.project(LL(spots[id]||f),z).add([0,small?innerHeight*.2:0]);map.flyTo(map.unproject(pt,z),z,{duration:.5})}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;t.style.animation="none";void t.offsetWidth;t.style.animation="";clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)}
-applyTheme();render();
+applyTheme();fromURL(true);
 })();
 </script>
+</body>
+</html>
