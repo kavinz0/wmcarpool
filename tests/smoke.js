@@ -78,7 +78,7 @@ const log = (...a) => console.log(`[${W}${RM ? ' rm' : ''}]`, ...a);
   await p.click('#side .cta'); await wait(900); await p.fill('#msgIn', 'Hi! Are you still looking?'); await p.press('#msgIn', 'Enter'); await wait(3200);
   await p.click('#cMore'); await wait(300); await shot('15-chatmenu');
   await p.click('[data-m="sched"]'); await wait(500); await p.click('[data-d="Mon"][data-w="me"]'); await p.click('[data-d="Wed"][data-w="them"]'); await wait(200); await shot('16-schedule'); await axe('schedule');
-  await p.click('#scDone'); await wait(400); await shot('17-chat-sys');
+  await p.click('#rqNo'); await wait(400); await shot('17-chat-sys');
   await p.click('#cMore'); await wait(200); await p.click('[data-m="rep"]'); await wait(400); await shot('18-report'); await axe('report');
   await p.keyboard.press('Escape'); await wait(300); log('modal closed', await p.evaluate(() => !document.querySelector('#modal').innerHTML), 'chat still open', !!(await p.$('#cfs')));
   await p.keyboard.press('Escape'); await wait(600);

@@ -914,6 +914,14 @@ h2.g-name{margin:0}
 .cpc-act .link{color:#B42318;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
 #modal .gas{margin-top:12px}
 .hs-ico{width:42px;height:auto;flex:none;overflow:visible}.hs-ico .hs-spark{display:none}
+.cpf-ok.wait{background:#B7791F}.cpf-ok.wait::after{content:"";width:6px;height:6px;border:1.6px solid #fff;border-top-color:transparent;border-radius:50%}
+.cpf-ok.ask{background:#C2410C;color:#fff;font-size:12px;font-weight:700;line-height:1}
+.sc-changed{background:var(--orange-soft);border-radius:8px;padding-inline:6px}
+.cp-req{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px dashed var(--line);background:var(--bg);border-radius:12px;padding:12px;margin:12px 0 0;min-height:44px}
+.cp-req b{display:block}.cp-req small{color:var(--muted);font-size:13px}
+.cp-pend{margin:12px 0 0;font-size:13.5px;color:var(--fg);background:var(--orange-soft);padding:8px 10px;border-radius:8px}
+.cp-pend .link{color:var(--fg);text-decoration:underline;font-size:13.5px;min-height:0;padding:0}
+.lbl.route-l span{color:var(--navy);font-weight:700;font-size:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1591,7 +1599,7 @@ function bindSide(){
     if(b&&b.dataset.prof){openMini(b.dataset.prof,b);return}
     const r=e.target.closest(".fam"); if(r){
       if(e.target.closest(".av")){openMini(r.dataset.f,e.target.closest(".av"));return}
-      hl=r.dataset.f;sync=null;setFull(false);renderApp();focusFamily(hl)}
+      const id=r.dataset.f;hl=hl===id&&!sync?null:id;sync=null;setFull(false);renderApp();setTimeout(fitRoute,80)}
   });
 }
 const replies=["Hi! Yes, we're still looking. We leave around 6:40. Where are you?","That works for us. Want to try it for two weeks?","I can take Mondays and Wednesdays if you can do the rest.","Sounds good. Should we swap numbers to plan the details?","Great, talk soon!"];
@@ -1974,16 +1982,6 @@ function chatMenu(btn){const id=openT;if(!id)return;const ex=$("#cMenu");if(ex){
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;close();const a=b.dataset.m;
     if(a==="go")startCarpool(id);if(a==="cal")openCalendar(id);if(a==="end")endCarpool(id);if(a==="sched")openSchedule(id);if(a==="prof"){openProfile(id)}if(a==="rep")reportFamily(id);if(a==="blk")confirmBlock(id)};
   setTimeout(()=>document.addEventListener("click",function off(e){if(!m.contains(e.target)&&e.target!==btn){m.remove();btn.setAttribute("aria-expanded","false");document.removeEventListener("click",off)}}),0)}
-function openSchedule(id){const th=threads[id],f=famById(id),first=esc(f.name.split(" ")[0]);th.sched=th.sched||{};
-  const row=d=>`<div class="sc-row"><span class="sc-day">${d}</span><div class="seg2" role="radiogroup" aria-label="${d}: who drives">${[["me","You drive"],["them",`${first} drives`],["","No ride"]].map(([v,t])=>`<button type="button" role="radio" data-d="${d}" data-w="${v}" aria-checked="${(th.sched[d]||"")===v}">${t}</button>`).join("")}</div></div>`;
-  modal(`<h2 id="mdH">Driving schedule with ${first}</h2><p>Pick who drives each day. Both families can change it, and the other family is told about each change.</p>
-    <div class="sched">${DAYS.map(row).join("")}</div>${th.carpool?`<div id="scGas">${gasHTML(id)}</div>`:""}<div class="md-act"><button class="btn" id="scDone">Done</button></div>
-    <p class="fine">Demo: in this preview the schedule is saved on this device and ${first} is a sample family.</p>`,box=>{
-    $("#scDone").onclick=()=>{closeModal();renderCpBar(id);if(screen==="app")renderApp()};box.addEventListener("click",e=>{if(e.target.closest("[data-gasedit]"))editGas(()=>openSchedule(id))});
-    box.querySelector(".sched").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const d=b.dataset.d,w=b.dataset.w;if((th.sched[d]||"")===w)return;th.sched[d]=w;
-      b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
-      const txt=`You updated the schedule: ${{Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"}[d]}, ${w==="me"?"you drive":w==="them"?f.name.split(" ")[0]+" drives":"no ride"}. ${f.name.split(" ")[0]} was notified.`;
-      const m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);appendMsg(m,th.msgs.length-1,true);save();const g=$("#scGas");if(g)g.innerHTML=gasHTML(id)}})}
 function closeMini(instant){
   {const b=miniFrom,id=miniId;miniFrom=null;if(instant!==true&&$("#gcard")){const t=b&&b.isConnected?b:document.querySelector(`[data-prof="${id}"]`)||document.querySelector(`#r-${id} .cta`);if(t)setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},0)}}
   const card=$("#gcard"),bg=$("#gbg"); miniId=null; if(!card){$("#mini").innerHTML="";return}
@@ -2120,7 +2118,7 @@ function updateMap(){
   L.polyline(route,{color:css("--orange"),weight:4,opacity:.95,dashArray:"9 7",interactive:false,lineJoin:"round",lineCap:"butt"}).addTo(dyn);
   routeCover=drawNext&&!reduce()?L.polyline(route,{color:css("--bg"),weight:9,opacity:1,interactive:false,lineJoin:"round",lineCap:"round",className:"rt-cover"}).addTo(dyn):null;
   if(S[me.hs].x!=null&&me.from!=="school"){L.circleMarker(LL(S[me.hs]),{radius:4.5,stroke:false,fillColor:css("--fg"),fillOpacity:1,interactive:false}).addTo(dyn);lbl(LL(S[me.hs]),hsShort(S[me.hs].name),"hs mine").addTo(dyn)}
-  const sf=sync&&famById(sync),scamp=sf&&C[sf.campus];
+  const sid=sync||hl,sf=sid&&famById(sid),scamp=sf&&C[sf.campus];
   campuses.forEach(c=>{const sel=c.id===me.campus||(scamp&&c.id===scamp.id);if(c.type!=="campus"&&!sel)return;
     L.marker(LL(c),{keyboard:false,icon:L.divIcon({className:"",html:`<div class="cmk ${sel?"sel":"dim"}"></div>`,iconSize:[0,0]}),zIndexOffset:sel?800:100}).bindTooltip(`${esc(c.name)}<br>${esc(c.addr)}`,{direction:"top",offset:[0,-8]}).addTo(dyn);
     if(sel)lbl(LL(c),short(c.name),"campus sel").addTo(dyn)});
@@ -2128,12 +2126,12 @@ function updateMap(){
     L.polyline(sr,{color:css("--bg"),weight:9,opacity:.9,interactive:false,lineJoin:"round",lineCap:"round"}).addTo(dyn);
     const th=L.polyline(sr,{color:css("--navy"),weight:4.5,opacity:.9,dashArray:"1 9",lineJoin:"round",lineCap:"round",className:"rt-them"}).addTo(dyn);
     const hit=L.polyline(sr,{color:"#000",weight:22,opacity:0,className:"rt-them"}).addTo(dyn);
-    [th,hit].forEach(l=>{l.bindTooltip(`${esc(sf.name.split(" ")[0])}'s route · tap for Google Maps`,{sticky:true});l.on("click",()=>openGmaps(gmapsFor(sf)))});}
+    [th,hit].forEach(l=>{l.bindTooltip(`${esc(sf.name.split(" ")[0])}'s route · tap for Google Maps`,{sticky:true});l.on("click",()=>openGmaps(gmapsFor(sf)))});lbl(sr[Math.floor(sr.length*.55)],esc(firstName(sf.name))+"'s route","route-l").addTo(dyn);}
   // you: a rough-area circle when starting from home, the school when starting from school
   const rad=({approx:.6,area:1.2,city:2.4}[P().precision]||.6)*MI;
   if(me.from==="home")L.circle(LL(o),{radius:rad,color:css("--orange"),weight:1.5,dashArray:"4 4",fillColor:css("--orange"),fillOpacity:.14,interactive:false,className:"youarea"}).addTo(dyn);
   L.marker(LL(o),{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:"",html:`<div class="you ${me.from==="home"?"area":""}"></div>`,iconSize:[0,0]})}).addTo(dyn);
-  const list=sf?[{...sf,d:0}]:[...other,...best];spots=pinSpots(list,o);
+  const list=sync&&sf?[{...sf,d:0}]:[...other,...best];spots=pinSpots(list,o);
   const fg=css("--bg");pinEls={};
   list.forEach(f=>{const on=hl===f.id||sync===f.id,mine=sync===f.id||best.some(b=>b.id===f.id),p=LL(spots[f.id]||f);
     const mk=L.circleMarker(p,{radius:on?10:7.5,color:on?css("--orange"):fg,weight:on?3:2,fillColor:ROLE_C[f.role],fillOpacity:mine?1:.45,bubblingMouseEvents:false,className:"pin"+(on?" on":"")}).addTo(dyn);
@@ -2181,8 +2179,8 @@ function declutter(){if(!map)return;const c=map.getContainer(),cr=c.getBoundingC
     const r=pad(r0,3),an=e.getBoundingClientRect(),ax=an.left,ay=an.top;
     if(!must&&placed.some(q=>!(q.m&&ax>=q.l-2&&ax<=q.r+2&&ay>=q.t-2&&ay<=q.b+2)&&r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))e.classList.add("hid");else placed.push(r)}))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(b){map&&map.closePopup();openProfile(b.dataset.pop)}});
-function padOpts(){const small=innerWidth<=820,sb=$("#syncbar"),sh=sb&&!sb.hidden?sb.offsetHeight:0;return small?{paddingTopLeft:[60,50+sh],paddingBottomRight:[60,Math.round(innerHeight*.46)+30]}:{paddingTopLeft:[sh?400:80,60],paddingBottomRight:[190,90]}}
-function fitRoute(){if(!map)return;const {best}=matches(),sf=sync&&famById(sync);const pts=(sf?[origin(),C[me.campus],fromPt(sf),C[sf.campus]]:[origin(),C[me.campus],...best.slice(0,5)]).map(LL);map.flyToBounds(L.latLngBounds(pts),{...padOpts(),maxZoom:12.5,duration:.6})}
+function padOpts(){const small=innerWidth<=820,sb=$("#syncbar"),sh=sb&&!sb.hidden?sb.offsetHeight:0;const lg=$("#legend"),lh=small&&lg&&!lg.hidden?lg.offsetTop+lg.offsetHeight+18:50;return small?{paddingTopLeft:[60,Math.max(50,lh)+sh],paddingBottomRight:[60,Math.round(innerHeight*.46)+30]}:{paddingTopLeft:[sh?400:80,60],paddingBottomRight:[190,90]}}
+function fitRoute(){if(!map)return;const {best}=matches(),sf=famById(sync||hl);const pts=(sf?[origin(),C[me.campus],fromPt(sf),C[sf.campus]]:[origin(),C[me.campus],...best.slice(0,5)]).map(LL);map.flyToBounds(L.latLngBounds(pts),{...padOpts(),maxZoom:12.5,duration:.6})}
 function focusFamily(id){if(!map)return;const f=families.find(x=>x.id===id);const small=innerWidth<=820;
   const z=Math.max(map.getZoom(),12);const pt=map.project(LL(spots[id]||f),z).add([0,small?innerHeight*.2:0]);map.flyTo(map.unproject(pt,z),z,{duration:.5})}
 // ---------- carpools: confirm with a handshake, weekly schedule, calendar, gas split ----------
@@ -2215,9 +2213,53 @@ function handshake(done){const o=document.createElement("div");o.className="hs-o
   sp.animate([{opacity:0,transform:"translateY(12px) scale(.7)"},{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-6px)"}],{duration:520,delay:880,fill:"both"});
   o.animate([{opacity:1},{opacity:0}],{duration:240,delay:1380,fill:"forwards"}).onfinish=fin}
 function sysMsg(id,txt){const th=threads[id],m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);if(openT===id&&$("#cfs"))appendMsg(m,th.msgs.length-1,true);save()}
-function startCarpool(id){const th=threads[id],f=famById(id);if(!th||!f||th.carpool)return;
-  handshake(()=>{th.carpool={since:Date.now()};th.sched=Object.keys(th.sched||{}).length?th.sched:defaultSched(f);
-    sysMsg(id,`You and ${firstName(f.name)} are carpooling. ${firstName(f.name)} was told.`);renderCpBar(id);if(screen==="app")renderApp();openCalendar(id,true)})}
+// both families have to agree: you send a request with a schedule, they accept it or suggest a change
+const schedTxt=(s,fn)=>{const d=DAYS.filter(x=>s[x]);return d.length?d.map(x=>`${x} ${s[x]==="me"?"you":fn}`).join(", "):"no days yet"};
+function schedRows(s,fn,changed){return `<div class="sched">${DAYS.map(d=>`<div class="sc-row${changed===d?" sc-changed":""}"><span class="sc-day">${d}</span><div class="seg2" role="radiogroup" aria-label="${DAYNAME[d]}: who drives">${[["me","You drive"],["them",`${fn} drives`],["","No ride"]].map(([v,x])=>`<button type="button" role="radio" data-d="${d}" data-w="${v}" aria-checked="${(s[d]||"")===v}">${x}</button>`).join("")}</div></div>`).join("")}</div>`}
+function bindRows(box,s,onChange){box.querySelector(".sched").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;s[b.dataset.d]=b.dataset.w;
+  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));onChange&&onChange()}}
+const DEMO_REPLY=fn=>`<p class="fine">Demo: ${fn} is a sample family, so their answer is simulated. Real families will answer for themselves.</p>`;
+function startCarpool(id){const th=threads[id];if(!th)return;if(th.carpool)return cpActions(id);if(th.request&&th.request.status==="counter")return reviewCounter(id);if(th.request&&th.request.status==="pending")return pendingInfo(id);proposeCarpool(id)}
+function proposeCarpool(id,base){const th=threads[id],f=famById(id),fn=esc(firstName(f.name)),draft={...(base||defaultSched(f))};
+  modal(`<h2 id="mdH">Ask ${fn} to carpool</h2><p>Pick who drives each day. ${fn} has to accept the carpool and this schedule before it's confirmed.</p>${schedRows(draft,fn)}
+    <div class="md-act"><button class="btn" id="rqGo">Send carpool request</button><button class="btn ghost" id="rqNo">Cancel</button></div>${DEMO_REPLY(fn)}`,box=>{
+    bindRows(box,draft);$("#rqNo").onclick=closeModal;
+    $("#rqGo").onclick=()=>{if(!DAYS.some(d=>draft[d])){toast("Pick at least one day with a ride.");return}closeModal();
+      th.request={sched:{...draft},status:"pending",ts:Date.now(),kind:"new"};
+      sysMsg(id,`You asked ${firstName(f.name)} to carpool: ${schedTxt(draft,firstName(f.name))}. Waiting for ${firstName(f.name)} to accept.`);afterCp(id);simulateAnswer(id)}})}
+function afterCp(id){renderCpBar(id);save();if(screen==="app")renderApp()}
+function simulateAnswer(id){setTimeout(()=>{const th=threads[id],f=famById(id);if(!th||!f||!th.request||th.request.status!=="pending")return;const fn=firstName(f.name),s=th.request.sched;
+    const mine=DAYS.filter(d=>s[d]==="me").length,theirs=DAYS.filter(d=>s[d]==="them").length;
+    if(theirs>mine+1||(f.role==="need"&&theirs>0)){ // they'd drive more than their share: they suggest a fairer week
+      const d=DAYS.filter(x=>s[x]==="them").pop(),ns={...s,[d]:"me"};th.request={sched:ns,status:"counter",ts:Date.now(),kind:th.request.kind,changed:d};
+      sysMsg(id,`${fn} ${th.request.kind==="change"?"looked at your new schedule":"wants to carpool"} and suggested one change: ${DAYNAME[d]}, you drive. Accept it to confirm.`)}
+    else if(th.request.kind==="change"){th.sched={...s};th.request=null;sysMsg(id,`${fn} accepted the new schedule. Update your calendar from the Carpools tab.`)}
+    else{th.request.status="accepted";sysMsg(id,`${fn} accepted the carpool and the schedule.`);afterCp(id);confirmCarpool(id);return}
+    afterCp(id);if(openT!==id&&notifyOK("msg"))toast(`${fn} answered your carpool request.`)},2600)}
+function confirmCarpool(id){const th=threads[id],f=famById(id),fn=firstName(f.name),s=th.request?th.request.sched:th.sched;
+  handshake(()=>{th.sched={...s};if(th.request&&th.request.kind==="change"){th.request=null;sysMsg(id,`You accepted ${fn}'s schedule.`);afterCp(id);return}
+    th.carpool={since:Date.now()};th.request=null;sysMsg(id,`You and ${fn} are carpooling. You both agreed to the schedule.`);afterCp(id);openCalendar(id,true)})}
+function pendingInfo(id){const th=threads[id],f=famById(id),fn=esc(firstName(f.name));
+  modal(`<h2 id="mdH">Waiting for ${fn}</h2><p>You sent ${th.request.kind==="change"?"a new schedule":"a carpool request"}: ${esc(schedTxt(th.request.sched,firstName(f.name)))}. It's confirmed once ${fn} accepts.</p>
+    <div class="md-act"><button class="btn ghost" id="pdX">Cancel request</button><button class="btn" id="pdOk">OK</button></div>`,()=>{
+    $("#pdOk").onclick=closeModal;$("#pdX").onclick=()=>{th.request=null;closeModal();sysMsg(id,"You cancelled your request.");afterCp(id)}})}
+function reviewCounter(id){const th=threads[id],f=famById(id),fn=esc(firstName(f.name)),r=th.request,draft={...r.sched};
+  modal(`<h2 id="mdH">${fn} suggested a change</h2><p>${fn} ${r.kind==="change"?"looked at your new schedule":"wants to carpool"} and changed <b>${DAYNAME[r.changed]}</b> so you drive. Accept it, or change it and send it back.</p>${schedRows(draft,fn,r.changed)}
+    <div class="md-act"><button class="btn" id="cnOk">Accept schedule</button><button class="btn ghost" id="cnSend" hidden>Send my changes</button><button class="btn ghost" id="cnNo">${r.kind==="change"?"Keep the old schedule":"Decline"}</button></div>${DEMO_REPLY(fn)}`,box=>{
+    const same=()=>DAYS.every(d=>(draft[d]||"")===(r.sched[d]||""));
+    bindRows(box,draft,()=>{$("#cnOk").hidden=!same();$("#cnSend").hidden=same()});
+    $("#cnOk").onclick=()=>{closeModal();confirmCarpool(id)};
+    $("#cnSend").onclick=()=>{closeModal();th.request={sched:{...draft},status:"pending",ts:Date.now(),kind:r.kind};sysMsg(id,`You sent ${firstName(f.name)} a different schedule: ${schedTxt(draft,firstName(f.name))}.`);afterCp(id);simulateAnswer(id)};
+    $("#cnNo").onclick=()=>{th.request=null;closeModal();sysMsg(id,r.kind==="change"?"You kept the current schedule.":`You declined. You can still message ${firstName(f.name)}.`);afterCp(id)}})}
+// once carpooling, schedule changes also need the other family's OK
+function openSchedule(id){const th=threads[id],f=famById(id);if(!th||!f)return;if(!th.carpool)return startCarpool(id);
+  if(th.request)return th.request.status==="counter"?reviewCounter(id):pendingInfo(id);
+  const fn=esc(firstName(f.name)),draft={...th.sched};
+  modal(`<h2 id="mdH">Driving schedule with ${fn}</h2><p>Change who drives, then send it to ${fn}. The new schedule starts once ${fn} accepts it.</p>${schedRows(draft,fn)}<div id="scGas">${gasHTML(id)}</div>
+    <div class="md-act"><button class="btn" id="scSend" disabled>Send to ${fn}</button><button class="btn ghost" id="scDone">Close</button></div>${DEMO_REPLY(fn)}`,box=>{
+    bindRows(box,draft,()=>{$("#scSend").disabled=DAYS.every(d=>(draft[d]||"")===(th.sched[d]||""))});
+    $("#scDone").onclick=closeModal;box.addEventListener("click",e=>{if(e.target.closest("[data-gasedit]"))editGas(()=>openSchedule(id))});
+    $("#scSend").onclick=()=>{closeModal();th.request={sched:{...draft},status:"pending",ts:Date.now(),kind:"change"};sysMsg(id,`You suggested a new schedule: ${schedTxt(draft,firstName(f.name))}. Waiting for ${firstName(f.name)} to accept.`);afterCp(id);simulateAnswer(id)}})}
 function endCarpool(id){const f=famById(id);if(!f)return;
   modal(`<h2 id="mdH">End your carpool with ${esc(firstName(f.name))}?</h2><p>Your driving schedule will be cleared and ${esc(firstName(f.name))} will be told. You can still message each other, and you can start carpooling again any time.</p>
     <div class="md-act"><button class="btn danger" id="ecGo">End carpool</button><button class="btn ghost" id="ecNo">Keep carpooling</button></div>
@@ -2227,17 +2269,18 @@ function endCarpool(id){const f=famById(id);if(!f)return;
 function renderCpBar(id){const b=$("#cpBar");if(!b||openT!==id)return;const th=threads[id],f=famById(id),inner=$("#cIn");
   const on=!!(th&&th.carpool),heard=!!th&&th.msgs.some(m=>!m.me&&!m.sys);
   if(!f||(!on&&!heard)){b.innerHTML="";b.className="cp-bar";if(inner)inner.classList.remove("has-fab");return}
-  const fn=esc(firstName(f.name)),label=on?`Carpooling with ${fn}`:`Carpool with ${fn}`,fresh=!b.firstChild;
+  const fn=esc(firstName(f.name)),rq=th.request,st=on?"on":rq?rq.status:"none",label=st==="on"?`Carpooling with ${fn}`:st==="pending"?`Waiting for ${fn}`:st==="counter"?`${fn} suggested a change`:`Carpool with ${fn}`,fresh=!b.firstChild;
   b.className="cp-bar";if(inner)inner.classList.add("has-fab");
-  b.innerHTML=`<div class="cpf-dim" aria-hidden="true"></div><button type="button" class="cpf${on?" on":""}" aria-label="${label}"><span class="cpf-lbl" aria-hidden="true">${label}${on?"":`<small>Tap again to confirm</small>`}</span><span class="cpf-ic">${HANDICON}${on?'<i class="cpf-ok" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>':""}</span></button>`;
+  b.innerHTML=`<div class="cpf-dim" aria-hidden="true"></div><button type="button" class="cpf st-${st}" aria-label="${label}"><span class="cpf-lbl" aria-hidden="true">${label}<small>${st==="none"?"Tap again to send a request":"Tap again to open"}</small></span><span class="cpf-ic">${HANDICON}${st==="on"?'<i class="cpf-ok" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>':st==="pending"?'<i class="cpf-ok wait" aria-hidden="true"></i>':st==="counter"?'<i class="cpf-ok ask" aria-hidden="true">!</i>':""}</span></button>`;
   const btn=b.querySelector(".cpf"),dim=b.querySelector(".cpf-dim"),hover=matchMedia("(hover:hover) and (pointer:fine)").matches;let was=false;
   const open=v=>b.classList.toggle("open",v);
   if(hover){btn.addEventListener("mouseenter",()=>open(true));btn.addEventListener("mouseleave",()=>open(false))}
   btn.addEventListener("focus",()=>{if(btn.matches(":focus-visible"))open(true)});btn.addEventListener("blur",()=>open(false));
   btn.addEventListener("pointerdown",()=>{was=b.classList.contains("open")});
   // phones: first tap shows the label and dims the chat, second tap confirms; tapping anywhere else cancels
-  btn.onclick=e=>{if(!hover&&e.detail>0&&!was){open(true);return}open(false);if(on)cpActions(id);else startCarpool(id)};
+  btn.onclick=e=>{if(!hover&&e.detail>0&&!was){open(true);return}open(false);startCarpool(id)};
   dim.onclick=()=>open(false);
+  if(st==="counter"&&!reduce())btn.animate([{transform:"none"},{transform:"scale(1.08)"},{transform:"none"}],{duration:900,iterations:3});
   if(fresh&&!reduce())btn.animate([{transform:"scale(.3)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.6},{transform:"rotate(-8deg)",offset:.78},{transform:"rotate(6deg)",offset:.9},{transform:"none"}],{duration:620,easing:"cubic-bezier(.2,.8,.2,1)"})}
 function cpActions(id){const f=famById(id),fn=esc(firstName(f.name));
   modal(`<h2 id="mdH">Carpooling with ${fn}</h2><p>Since ${new Date(threads[id].carpool.since).toLocaleDateString([],{month:"long",day:"numeric"})}.</p>
@@ -2319,14 +2362,15 @@ function editGas(after){const p=P();
     $("#gNo").onclick=closeModal;$("#gSave").onclick=()=>{const pr=parseFloat($("#gPrice").value),mp=parseInt($("#gMpg").value,10);p.gasPrice=pr>1&&pr<10?pr:0;p.mpg=mp>=5&&mp<=150?mp:25;save();closeModal();after&&after()}})}
 
 // ---------- carpools tab ----------
-function carpoolsHTML(){loadGas();const ids=carpoolIds();
-  if(!ids.length)return `<div class="pad"><h2 class="lead">Your carpools</h2><div class="nomatch">${HANDS.replace('class="hs-svg"','class="hs-svg sm"')}<p><b>No carpools yet.</b> When you and another family agree to share rides, open your chat and choose <b>Carpool with…</b>. Your weekly schedule, calendar and gas split show up here.</p></div></div>`;
-  return `<div class="pad"><h2 class="lead">Your carpools</h2><p>Who drives each day, your calendar, and how to split gas.</p>${ids.map(id=>{const f=famById(id),th=threads[id],fn=esc(firstName(f.name));
+function carpoolsHTML(){loadGas();const ids=carpoolIds(),reqs=Object.keys(threads).filter(id=>threads[id].request&&!threads[id].carpool&&famById(id)&&!isBlocked(id));
+  const reqHTML=reqs.map(id=>{const f=famById(id),r=threads[id].request,fn=esc(firstName(f.name));return `<button type="button" class="cp-req" data-req="${id}">${avatar(f)}<span><b>${esc(f.name)}</b><small>${r.status==="counter"?`${fn} suggested a change. Tap to review.`:`Waiting for ${fn} to accept your request.`}</small></span></button>`}).join("");
+  if(!ids.length)return `<div class="pad"><h2 class="lead">Your carpools</h2>${reqHTML}<div class="nomatch">${HANDS.replace('class="hs-svg"','class="hs-svg sm"')}<p><b>No carpools yet.</b> When you and another family agree to share rides, open your chat and choose <b>Carpool with…</b>. Your weekly schedule, calendar and gas split show up here.</p></div></div>`;
+  return `<div class="pad"><h2 class="lead">Your carpools</h2><p>Who drives each day, your calendar, and how to split gas.</p>${reqHTML}${ids.map(id=>{const f=famById(id),th=threads[id],fn=esc(firstName(f.name));
     return `<article class="cpc" data-id="${id}"><div class="cpc-top">${avatar(f)}<div><b>${esc(f.name)}</b><small>Since ${new Date(th.carpool.since).toLocaleDateString([],{month:"short",day:"numeric"})} · ${legsOf(f).length>1?"Both ways":tripsOf(f)==="there"?"To West-MEC":"Rides home"}</small></div></div>
-      <ol class="wk" aria-label="Who drives each day">${DAYS.map(d=>{const w=(th.sched||{})[d]||"";return `<li class="${w?"w-"+w:"w-none"}"><span>${d}</span><b>${w==="me"?"You":w==="them"?fn:"No ride"}</b></li>`}).join("")}</ol>
+      ${th.request?`<p class="cp-pend">${th.request.status==="counter"?`${fn} suggested a schedule change.`:`New schedule sent. Waiting for ${fn}.`} <button type="button" class="link" data-req="${id}">Review</button></p>`:""}<ol class="wk" aria-label="Who drives each day">${DAYS.map(d=>{const w=(th.sched||{})[d]||"";return `<li class="${w?"w-"+w:"w-none"}"><span>${d}</span><b>${w==="me"?"You":w==="them"?fn:"No ride"}</b></li>`}).join("")}</ol>
       ${gasHTML(id)}
       <div class="cpc-act"><button type="button" class="btn sm" data-cpa="cal">Add to calendar</button><button type="button" class="btn ghost sm" data-cpa="sched">Edit schedule</button><button type="button" class="btn ghost sm" data-cpa="msg">Message</button><button type="button" class="link" data-cpa="end">End carpool</button></div></article>`}).join("")}</div>`}
-function cpClick(e){const g=e.target.closest("[data-gasedit]");if(g){editGas(()=>renderApp());return true}
+function cpClick(e){const rq=e.target.closest("[data-req]");if(rq){startCarpool(rq.dataset.req);return true}const g=e.target.closest("[data-gasedit]");if(g){editGas(()=>renderApp());return true}
   const b=e.target.closest("[data-cpa]");if(!b)return false;const id=b.closest(".cpc").dataset.id,a=b.dataset.cpa;
   if(a==="cal")openCalendar(id);if(a==="sched")openSchedule(id);if(a==="msg")openChat(id,b);if(a==="end")endCarpool(id);return true}
 
