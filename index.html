@@ -1451,6 +1451,8 @@ h2.g-name{margin:0}
 .ex-car svg{display:block;width:100%}
 @keyframes exfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .i-faq,.i-about{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:52px 0;border-top:1px solid var(--line)}
+.i-hero+.i-about{border-top:0;padding-top:20px}
+.i-about+.i-how{border-top:1px solid var(--line)}
 .i-faq h2,.i-about h2{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.015em;margin:0}
 .i-faq details{border-bottom:1px solid var(--line)}
 .i-faq details:first-child{border-top:1px solid var(--line)}
@@ -1673,6 +1675,11 @@ function introHTML(){
       <p class="i-lede">West-MEC classes run on their own schedule, at campuses spread across the valley. Find another family going to the same campus at the same time, and take turns driving.</p>
       <div class="i-cta"><button class="btn i-go bcar-btn" id="go"><span class="bclip" aria-hidden="true"><span class="bcar">${car}</span></span><span class="btx">Find a carpool</span></button><span>Takes about a minute.</span></div>
     </div>${heroArt()}</section>
+    <section class="i-about" aria-labelledby="abouth"><h2 id="abouth">Meet the founder</h2><div>
+      <div class="founder">${founderPhoto()}<div><b>Kavin Selvakumar</b><small>Founder · Student at Mountain Ridge High School</small></div></div>
+      <p class="f-note">Every day, the drive from my high school to West-MEC was a struggle, so I went looking for a carpool. I quickly realized there was no way to know who was going where, or at what time, without a long chain of word of mouth. So I started West-MEC Carpool on my own, as my community impact project, to make that part easy: tell us where your student goes, and see the families already on your route.</p>
+      <p>I designed and run it myself. It's independent and isn't run by West-MEC.</p>
+      <p><a href="#/about">More about the project</a> · <a href="mailto:${CONTACT_EMAIL}">Contact</a></p></div></section>
     <section class="i-how" aria-labelledby="how">
       <h2 id="how">How it works</h2>
       <div class="i-stepw"><ol class="i-steps">
@@ -1686,11 +1693,6 @@ function introHTML(){
       <p class="rv"><b>Every campus is included:</b> <span class="cnt" data-to="${nC}">${nC}</span> West-MEC campuses, <span class="cnt" data-to="${nS}">${nS}</span> high schools and <span class="cnt" data-to="${nP}">${nP}</span> programs.</p>
     </section>
     <section class="i-faq" aria-labelledby="faqh"><h2 id="faqh">Questions</h2><div>${faq.map(([qq,a])=>`<details><summary>${qq}</summary><p>${a}</p></details>`).join("")}</div></section>
-    <section class="i-about" aria-labelledby="abouth"><h2 id="abouth">About</h2><div>
-      <div class="founder">${founderPhoto()}<div><b>Kavin Selvakumar</b><small>Student at Mountain Ridge High School and West-MEC</small></div></div>
-      <p class="f-note">Every day, the drive from my high school to West-MEC was a struggle, so I went looking for a carpool. I quickly realized there was no way to know who was going where, or at what time, without a long chain of word of mouth. So I built West-MEC Carpool to make that part easy: tell us where your student goes, and see the families already on your route.</p>
-      <p>It's an independent community project, not run by West-MEC.</p>
-      <p><a href="#/about">More about the project</a> · <a href="mailto:${CONTACT_EMAIL}">Contact</a></p></div></section>
   </main>
   ${footHTML()}
   </div>`;
@@ -1722,7 +1724,7 @@ const PAGES={
     <li><b>Demo.</b> The families shown right now are samples, not real people.</li></ul>
     <p>Questions? <a href="mailto:${CONTACT_EMAIL}">Contact us</a>.</p>`],
   about:["About West-MEC Carpool",`<p class="lede2">An independent, student-built community project.</p>
-    <p>West-MEC Carpool was built by Kavin Selvakumar, a student at Mountain Ridge High School and West-MEC, to help families share the drive to West-MEC's campuses. West-MEC sessions run on their own schedule, separate from the high school day, and campuses are spread across the West Valley. That can mean a lot of driving for one family, and a lot less if two families share it.</p>
+    <p>West-MEC Carpool was founded and built by Kavin Selvakumar, a student at Mountain Ridge High School, as a community impact project. Kavin is its sole founder, and it exists to help families share the drive to West-MEC's campuses. West-MEC sessions run on their own schedule, separate from the high school day, and campuses are spread across the West Valley. That can mean a lot of driving for one family, and a lot less if two families share it.</p>
     <p>The site is not run by or affiliated with West-MEC. For programs, campuses and enrollment, visit <a href="https://www.west-mec.edu" target="_blank" rel="noopener noreferrer">west-mec.edu</a>.</p>
     <h2>Where things stand</h2><p>This is a working demo. The families you see are samples, and your answers are saved only on your device. The next step is real accounts so families can find each other.</p>
     <h2>Contact</h2><p>Questions, ideas or a problem to report? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`]};
