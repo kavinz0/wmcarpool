@@ -1525,6 +1525,45 @@ h2.g-name{margin:0}
 .f-pic{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line)}
 .f-mono{display:grid;place-items:center;background:var(--orange-soft);color:var(--navy);font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:.02em}
 .i-about .f-note{color:var(--fg);font-size:17px;line-height:1.6}
+/* carpools */
+.cp-bar:empty{display:none}
+.cp-bar{padding:0 0 8px}
+.cp-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border:1.5px solid var(--navy);background:var(--bg);color:var(--navy);border-radius:12px;font-weight:600;font-size:15px}
+.cp-go:hover{background:var(--soft)}
+.cp-on{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding:4px 2px}
+.cp-on>span:not(.cp-dot){font-weight:600;margin-right:auto}
+.cp-on .link{color:var(--fg);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:14px}
+.cp-dot{width:9px;height:9px;border-radius:50%;background:#2F7D5B;box-shadow:0 0 0 3px rgba(47,125,91,.18)}
+.hs-ov{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;background:rgba(20,33,58,.28);pointer-events:none}
+.hs-card{background:var(--bg);border-radius:24px;padding:26px 30px;box-shadow:0 20px 50px rgba(20,33,58,.25)}
+.hs-svg{display:block;width:min(260px,62vw);height:auto;overflow:visible}
+.hs-svg.sm{width:150px;margin:0 auto}
+.cp-kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2C6A4D!important;margin:0 0 4px!important}
+.cp-days{list-style:none;margin:4px 0 8px;padding:0;border-top:1px solid var(--line)}
+.cp-days li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.cp-days li span{color:var(--muted)}
+.md .md-act a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.cpc{border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.cpc-top{display:flex;gap:12px;align-items:center}
+.cpc-top b{display:block}.cpc-top small{color:var(--muted);font-size:13px}
+.wk{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wk li{border-radius:10px;padding:8px 4px;text-align:center;background:var(--soft);min-width:0}
+.wk li span{display:block;font-size:12px;color:var(--muted)}
+.wk li b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk .w-me{background:rgba(19,41,75,.08);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.wk .w-them{background:var(--orange-soft);box-shadow:inset 0 0 0 1.5px #E4631A}
+.wk .w-none b{color:var(--muted);font-weight:400}
+.gas{margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:14px}
+.gas p{margin:6px 0 0;color:var(--fg)}
+.gas-top{display:flex;justify-content:space-between;align-items:baseline}
+.gas-top span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.gas-owe{font-weight:600}
+.gas-src{color:var(--muted)!important;font-size:12.5px}
+.gas-src .link{font-size:12.5px;color:var(--fg);text-decoration:underline;text-underline-offset:2px;padding:0;min-height:0}
+.cpc-act{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px}
+.cpc-act .link{color:#B42318;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+#modal .gas{margin-top:12px}
+.hs-ico{width:46px;height:auto;flex:none}.hs-ico .hs-spark{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1634,7 +1673,9 @@ const BLANK={hs:null,program:null,campus:null,slot:null,from:null,address:"",hom
 let me={...BLANK};
 let sync=null, screen="welcome", tab="matches", filter="all", hl=null, openT=null, threads={}, q="", quiet=false, profileOf=null, editing=false;
 try{const s=JSON.parse(localStorage.getItem("wmc3"));if(s&&typeof s==="object"){me={...BLANK,...s};if(me.hs&&!S[me.hs])me.hs=null;if(me.campus&&!C[me.campus])me.campus=null}}catch(e){}
-function save(){try{localStorage.setItem("wmc3",JSON.stringify(me))}catch(e){try{const c={...me,photo:null};localStorage.setItem("wmc3",JSON.stringify(c))}catch(_){}}}
+try{const o=JSON.parse(localStorage.getItem("wmc3t"));if(o&&typeof o==="object")for(const k in o)if(o[k]&&Array.isArray(o[k].msgs))threads[k]=o[k]}catch(e){}
+function saveThreads(){try{const o={};for(const k in threads){const x=threads[k];o[k]={msgs:x.msgs.slice(-80),n:x.n||0,unread:x.unread||0,sched:x.sched||{},carpool:x.carpool||null,lastEv:x.lastEv||null}}localStorage.setItem("wmc3t",JSON.stringify(o))}catch(e){}}
+function save(){saveThreads();try{localStorage.setItem("wmc3",JSON.stringify(me))}catch(e){try{const c={...me,photo:null};localStorage.setItem("wmc3",JSON.stringify(c))}catch(_){}}}
 const origin=()=>(me.from==="home"&&me.home)||(S[me.hs].x!=null?S[me.hs]:C[me.campus]);
 const myColor="#13294B";
 function avatar(p,size){const bg=p.photo?`background-image:url(${p.photo});`:`background-color:${p.color||myColor};`;
@@ -2111,13 +2152,15 @@ function roleFit(a,b){if(a==="both"&&b==="both")return 2;if((a==="need"&&b==="dr
 function matches(){
   const o=origin(),mine=daysList();
   const all=families.filter(f=>!isBlocked(f.id)&&f.campus===me.campus&&f.slot===me.slot).map(f=>{const d=dist(f,o),common=mine.filter(x=>daysOf(f.days).includes(x)),fit=roleFit(me.role,f.role);
-    return {...f,d,common,fit,score:fit*2+(common.length?1:0)+(f.trips===me.trips||f.trips==="both"||me.trips==="both"?1:0)}}).filter(f=>f.d<=15);
+    const tripOK=!((me.trips==="there"&&f.trips==="back")||(me.trips==="back"&&f.trips==="there"));
+    return {...f,d,common,fit,tripOK,sched:common.length>0&&tripOK,score:fit*2+common.length*.6+(tripOK?1:0)}}).filter(f=>f.d<=15);
   const counts={all:all.length,drive:0,need:0,both:0};all.forEach(f=>counts[f.role]++);
   const shown=all.filter(f=>filter==="all"||f.role===filter);
-  const best=shown.filter(f=>f.from===me.from&&f.d<=6).sort((a,b)=>b.score-a.score||a.d-b.d);
-  const diff=shown.filter(f=>f.from!==me.from).sort((a,b)=>a.d-b.d).slice(0,8);
-  const far=shown.filter(f=>f.from===me.from&&f.d>6).sort((a,b)=>a.d-b.d).slice(0,6);
-  return {best,other:[...diff,...far],diff,far,counts};
+  const best=shown.filter(f=>f.sched&&f.from===me.from&&f.d<=6).sort((a,b)=>b.score-a.score||a.d-b.d);
+  const diff=shown.filter(f=>f.sched&&f.from!==me.from).sort((a,b)=>b.score-a.score||a.d-b.d).slice(0,8);
+  const far=shown.filter(f=>f.sched&&f.from===me.from&&f.d>6).sort((a,b)=>a.d-b.d).slice(0,6);
+  const off=shown.filter(f=>!f.sched&&f.d<=10).sort((a,b)=>a.d-b.d).slice(0,6);
+  return {best,other:[...diff,...far,...off],diff,far,off,counts};
 }
 const fromTxt=f=>f.from==="school"?"Leaves from "+hsShort(S[f.hs].name):"Leaves from home";
 const roleTxt=f=>f.role==="drive"?`Can drive, ${f.seats} seat${f.seats>1?"s":""}`:f.role==="need"?"Needs a ride":"Wants to take turns";
@@ -2135,23 +2178,24 @@ function renderApp(){
         <div class="syncbar" id="syncbar" hidden></div>
         <div class="legend" id="legend" aria-label="Map key"><b>Sample families (demo)</b>${["drive","need","both"].map(r=>`<span><i style="background:${ROLE_C[r]}"></i>${ROLE_L[r]}</span>`).join("")}<span><i class="lg-camp"></i>Campus</span></div>
         <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fit my route" title="Fit my route" style="font-size:15px">⤢</button></div></div>
-      <aside class="side" id="sideBox" aria-label="Families and messages"><button class="handle" id="handle" aria-label="Expand or collapse the list" aria-expanded="false"><i></i></button><p class="route-line" id="routeLine"></p><div class="tabs" role="tablist"><button role="tab" id="tm" aria-controls="side">Matches</button><button role="tab" id="tc" aria-controls="side">Messages<span class="dot" id="ud" hidden></span></button></div><div class="scrollv" id="side" role="tabpanel"></div></aside></div></div>`;
+      <aside class="side" id="sideBox" aria-label="Families and messages"><button class="handle" id="handle" aria-label="Expand or collapse the list" aria-expanded="false"><i></i></button><p class="route-line" id="routeLine"></p><div class="tabs" role="tablist"><button role="tab" id="tm" aria-controls="side">Matches</button><button role="tab" id="tc" aria-controls="side">Messages<span class="dot" id="ud" hidden></span></button><button role="tab" id="tp" aria-controls="side">Carpools</button></div><div class="scrollv" id="side" role="tabpanel"></div></aside></div></div>`;
     $("#meBtn").onclick=()=>openProfile("me");$("#setBtn").onclick=openSettings;
     $("#tm").onclick=()=>{tab="matches";openT=null;renderApp()};
     $("#tc").onclick=()=>{tab="messages";renderApp()};
+    $("#tp").onclick=()=>{tab="carpools";openT=null;renderApp()};
     $("#handle").onclick=()=>setFull(!$("#sideBox").classList.contains("full"));
     bindSide(); initMap();
   }
   $("#meBtn").innerHTML=avatar({...me,color:myColor},34);
   $("#route").textContent=routeTxt();$("#routeLine").textContent=routeTxt();
-  $("#tm").setAttribute("aria-selected",String(tab==="matches")); $("#tc").setAttribute("aria-selected",String(tab==="messages"));
+  $("#tm").setAttribute("aria-selected",String(tab==="matches")); $("#tc").setAttribute("aria-selected",String(tab==="messages"));$("#tp").setAttribute("aria-selected",String(tab==="carpools"));
   $("#ud").hidden=!Object.values(threads).some(t=>t.unread);
   {const html=sideHTML(),sd=$("#side"),key=tab+"|"+filter+"|"+(tab==="matches"?(html.match(/data-f="[^"]+"/g)||[]).join():Object.keys(threads).join()),
     sameTab=sideKey.split("|")[0]===tab,st=sd.scrollTop;sd.classList.toggle("noanim",key===sideKey);sideKey=key;sd.innerHTML=html;sd.scrollTop=sameTab?st:0}
   updateMap();syncBar();
 }
 function setFull(on){const s=$("#sideBox");if(s){s.classList.toggle("full",on);const h=$("#handle");if(h)h.setAttribute("aria-expanded",String(on))}}
-function whyTags(f){const t=[];if(f.slot===me.slot)t.push("Same session");if(f.from===me.from)t.push(f.from==="school"?"Same school start":"Same start point");
+function whyTags(f){const t=[];if(f.slot===me.slot)t.push(`Same ${slotName[me.slot].toLowerCase()} session`);if(f.tripOK)t.push({there:"Rides there",back:"Rides home",both:"Both ways"}[tripsOf(f)]);if(f.from===me.from)t.push(f.from==="school"?"Same school start":"Same start point");
   if(f.role!=="need"&&me.role!=="drive"&&f.seats)t.push(`Has ${f.seats} seat${f.seats>1?"s":""}`);if(f.role==="need"&&me.role!=="need")t.push("Needs the seat you have");
   if(f.common&&f.common.length)t.push(f.common.length===5?"Same days":dayTxt(f.common));return t}
 function famRow(f,extra,i){const car=f.role!=="need"&&f.carMake?` · ${esc(carTxt(f))}`:"";
@@ -2162,20 +2206,22 @@ function famRow(f,extra,i){const car=f.role!=="need"&&f.carMake?` · ${esc(carTx
   <ul class="why" aria-label="Why this family matches">${whyTags(f).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`}
 const DEMO_NOTE=`<p class="demo-note"><b>Demo:</b> these are sample families, not real people. Real families will show up once the site launches.</p>`;
 function sideHTML(){
+  if(tab==="carpools")return carpoolsHTML();
   if(tab==="messages"){
-    const ids=Object.keys(threads).filter(id=>!isBlocked(id));
+    const ids=Object.keys(threads).filter(id=>!isBlocked(id)&&famById(id));
     if(!ids.length) return `<div class="pad"><p class="empty">No messages yet. Choose <b>Message</b> next to a family to say hello.</p></div>`;
     const lastTs=id=>{const m=threads[id].msgs;return m.length?m[m.length-1].ts:0};
     return ``+ids.sort((a,b)=>lastTs(b)-lastTs(a)).map((id,i)=>{const f=famById(id),t=threads[id],l=t.msgs[t.msgs.length-1];return `<button class="thread" data-open="${id}" style="--i:${i}">${avatar(f)}<div><div class="th-top"><b style="font-weight:${t.unread?600:500}">${esc(f.name)}</b><time>${l?fmtTime(l.ts):""}</time></div><p>${l?(l.sys?"":l.me?"You: ":"")+esc(l.t):"Say hello 👋"}</p></div>${t.unread?'<span class="dot" aria-label="Unread"></span>':""}</button>`}).join("");
   }
-  const {best,diff,far,counts}=matches(),none=!best.length&&!diff.length&&!far.length;
+  const {best,diff,far,off,counts}=matches(),none=!best.length&&!diff.length&&!far.length&&!off.length;
   const flt=[["all","All"],["drive","Can drive"],["need","Need a ride"],["both","Take turns"]];
   return `${P().paused?`<div class="pad" style="padding-bottom:0"><div class="paused" style="margin:0">Your profile is paused, so families can't find you.<button class="wb" id="unpause">Resume</button></div></div>`:""}<div class="pad">${DEMO_NOTE}<h2 class="lead">${best.length} ${best.length===1?"family":"families"} on your route</h2>
     <p>${esc(me.program)} at ${esc(short(C[me.campus].name))}, ${slotName[me.slot].toLowerCase()} session, leaving ${me.from==="school"?"from "+esc(hsShort(S[me.hs].name)):"from home"}${routeMins()}</p>
     <div class="seg" role="group" aria-label="Show">${flt.map(([v,t])=>`<button type="button" data-flt="${v}" aria-pressed="${filter===v}">${t} <span class="n">(${counts[v]})</span></button>`).join("")}</div>
     ${none?emptyHTML():`${best.length?best.map((f,i)=>famRow(f,0,i)).join(""):`<p class="empty">No one with the same start point yet${filter!=="all"?" for this filter":""}.</p>`}
     ${diff.length?`<h3 class="sect">Nearby, but different start</h3>${diff.map((f,i)=>famRow(f,1,i+best.length)).join("")}`:""}
-    ${far.length?`<h3 class="sect">Further away</h3>${far.map((f,i)=>famRow(f,0,i+best.length+diff.length)).join("")}`:""}`}
+    ${far.length?`<h3 class="sect">Further away</h3>${far.map((f,i)=>famRow(f,0,i+best.length+diff.length)).join("")}`:""}
+    ${off.length?`<h3 class="sect">Same session, different days or rides</h3>${off.map((f,i)=>famRow(f,0,i+best.length+diff.length+far.length)).join("")}`:""}`}
   </div>`;
 }
 function emptyHTML(){return `<div class="nomatch">${CARQ}<p><b>No families on your route yet.</b> We'll let you know when someone joins.</p><button type="button" class="btn ghost sm" id="invite">Invite a family</button></div>`}
@@ -2186,6 +2232,7 @@ function bindSide(){
   $("#side").addEventListener("mouseover",e=>hov(e,true));$("#side").addEventListener("mouseout",e=>hov(e,false));
   $("#side").addEventListener("focusin",e=>{const r=e.target.closest(".fam");if(r)pinHot(r.dataset.f,true)});$("#side").addEventListener("focusout",e=>{const r=e.target.closest(".fam");if(r)pinHot(r.dataset.f,false)});
   $("#side").addEventListener("click",e=>{
+    if(cpClick(e))return;
     const b=e.target.closest("button");
     if(b&&b.dataset.flt){filter=b.dataset.flt;renderApp();return}
     if(b&&b.id==="unpause"){P().paused=false;save();renderApp();toast("Your profile is visible again.");return}
@@ -2314,7 +2361,7 @@ function openChat(id,src){
     <div class="c-hero">${avatar(f,76)}<b>${esc(f.name)}</b><small>${esc(roleTxt(f))}${f.role!=="need"&&f.carMake?" · "+esc(carTxt(f)):""} · ${dist(f,origin()).toFixed(1)} mi away</small>
     <p>${SHIELD}<span>Bad language is hidden and links are blocked. Your phone number and address stay private until you share them.</span></p></div>
     <div class="day">Today</div></div></div>
-  <footer class="cfs-foot"><div class="foot-in"><div id="cWarn"></div><div class="sugs" id="sugs" aria-label="Suggestions"></div>
+  <footer class="cfs-foot"><div class="foot-in"><div id="cWarn"></div><div class="cp-bar" id="cpBar"></div><div class="sugs" id="sugs" aria-label="Suggestions"></div>
     <form class="crow" id="cForm"><div class="cbox" id="cBox"><textarea id="msgIn" rows="1" placeholder="Message ${esc(f.name.split(" ")[0])}" aria-label="Message" enterkeyhint="send" autocomplete="off"></textarea><button type="button" class="emb" id="emB" aria-label="Emoji" aria-expanded="false">😊</button></div>
     <button class="sendb" id="sendB" aria-label="Send" disabled>${ARROW}</button></form>
     <div class="emo" id="emo"></div></div></footer></div>`;
@@ -2322,7 +2369,7 @@ function openChat(id,src){
   $("#cMore").onclick=e=>chatMenu(e.currentTarget);
   const lm=th.msgs[th.msgs.length-1];if(lm&&lm.me)setStatus(th.pending?"Sent":P().receipts?"Seen":"Delivered");
   if(th.pending&&th.typing)showTyping(true);
-  renderSugs();renderEmo();
+  renderSugs();renderEmo();renderCpBar(id);
   const cfs=$("#cfs"),ta=$("#msgIn");
   const [sx,sy]=srcPoint(src);cfs.dataset.sx=sx;cfs.dataset.sy=sy;
   if(!reduce()){const R=Math.hypot(Math.max(sx,innerWidth-sx),Math.max(sy,innerHeight-sy));
@@ -2368,16 +2415,16 @@ function trySend(text,force){const s=(text||"").trim();if(!s||!openT)return;
   appendMsg(m,th.msgs.length-1,true);setStatus("Sent");sugKey="";renderSugs();
   const sv=$("#sendB svg"),sb=$("#sendB");if(sb&&!reduce())sb.animate([{transform:"none"},{transform:"translateX(6px)",offset:.35},{transform:"translateX(-1px)",offset:.7},{transform:"none"}],{duration:380,easing:"ease-out"});
   if(sv&&!reduce())sv.animate([{transform:"none",opacity:1},{transform:"translateX(26px)",opacity:0,offset:.45},{transform:"translateX(-26px)",opacity:0,offset:.46},{transform:"none",opacity:1}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
-  renderApp();scheduleReply(id)}
+  renderApp();scheduleReply(id);save()}
 function scheduleReply(id){const th=threads[id];if(th.pending)return;th.pending=1;
   setTimeout(()=>{th.typing=1;if(openT===id){setStatus(P().receipts?"Seen":"Delivered");showTyping(true)}},800);
   setTimeout(()=>{th.pending=0;th.typing=0;const m={me:false,t:maskText(replies[Math.min(th.n++,replies.length-1)]).text,ts:Date.now()};th.msgs.push(m);
-    if(openT===id&&$("#cfs")){showTyping(false);appendMsg(m,th.msgs.length-1,true);sugKey="";renderSugs()}
+    if(openT===id&&$("#cfs")){showTyping(false);appendMsg(m,th.msgs.length-1,true);sugKey="";renderSugs();renderCpBar(id)}
     else{th.unread=1;if(notifyOK("msg"))toast(`New message from ${famById(id).name.split(" ")[0]}`)}
-    if(screen==="app")renderApp()},2100+Math.random()*600)}
+    save();if(screen==="app")renderApp()},2100+Math.random()*600)}
 
 // ---------- settings ----------
-const PREF0={vis:"everyone",precision:"approx",phone:"approve",blocked:[],msgFrom:"everyone",filter:"standard",receipts:true,nMatch:true,nMsg:true,nRemind:true,quiet:false,qFrom:"21:00",qTo:"06:30",theme:"light",text:1,paused:false,sound:false,nEmail:false,nText:false,emailAddr:"",phoneNum:""};
+const PREF0={vis:"everyone",precision:"approx",phone:"approve",blocked:[],msgFrom:"everyone",filter:"standard",receipts:true,nMatch:true,nMsg:true,nRemind:true,quiet:false,qFrom:"21:00",qTo:"06:30",theme:"light",text:1,paused:false,sound:false,mpg:25,gasPrice:0,nEmail:false,nText:false,emailAddr:"",phoneNum:""};
 const P=()=>{if(!me.prefs)me.prefs={...PREF0,blocked:[]};else for(const k in PREF0)if(!(k in me.prefs))me.prefs[k]=Array.isArray(PREF0[k])?[]:PREF0[k];return me.prefs};
 let themeSetByUs=false;
 function applyTheme(){const t="light",r=document.documentElement; // one warm light theme
@@ -2487,7 +2534,7 @@ function onSetClick(e){const b=e.target.closest("button");if(!b)return;const d=b
   if(a==="route"){closeSettings(true);closeChat(true);editReturn=false;q="";screen="review";render();return}
   if(a==="resume"){p.paused=false;toast("Your profile is visible again.");commit({map:true});return}
   if(a==="signout"||a==="delyes"){const del=a==="delyes";closeSettings();closeChat(true);closeProfile();
-    try{localStorage.removeItem("wmc3")}catch(_){}
+    try{localStorage.removeItem("wmc3");localStorage.removeItem("wmc3t")}catch(_){}
     me={...BLANK};threads={};hl=null;openT=null;screen="welcome";applyTheme();render();
     toast(del?"Your account was deleted.":"You're signed out.");return}
   if(a==="delete"){confirmDel=true;refreshSettings();return}
@@ -2570,23 +2617,24 @@ function confirmBlock(id){const f=famById(id);if(!f)return;
 // ---------- chat menu and shared driving schedule ----------
 function chatMenu(btn){const id=openT;if(!id)return;const ex=$("#cMenu");if(ex){ex.remove();btn.setAttribute("aria-expanded","false");return}
   const m=document.createElement("div");m.className="cmenu";m.id="cMenu";m.setAttribute("role","menu");
-  m.innerHTML=`<button role="menuitem" data-m="sched">Driving schedule</button><button role="menuitem" data-m="prof">View profile</button><button role="menuitem" data-m="rep">Report</button><button role="menuitem" data-m="blk" class="danger">Block</button>`;
+  const th0=threads[id],fn0=esc(firstName(famById(id).name)),heard0=th0.msgs.some(x=>!x.me&&!x.sys);
+  m.innerHTML=`${th0.carpool?`<button role="menuitem" data-m="cal">Add to calendar</button>`:heard0?`<button role="menuitem" data-m="go">Carpool with ${fn0}</button>`:""}<button role="menuitem" data-m="sched">Driving schedule</button><button role="menuitem" data-m="prof">View profile</button><button role="menuitem" data-m="rep">Report</button>${th0.carpool?`<button role="menuitem" data-m="end" class="danger">End carpool</button>`:""}<button role="menuitem" data-m="blk" class="danger">Block</button>`;
   $(".cfs-head").appendChild(m);btn.setAttribute("aria-expanded","true");m.querySelector("button").focus();
   const close=()=>{m.remove();btn.setAttribute("aria-expanded","false")};
   m.addEventListener("keydown",e=>{const items=[...m.querySelectorAll("button")],k=items.indexOf(document.activeElement);if(e.key==="ArrowDown"){e.preventDefault();items[(k+1)%items.length].focus()}else if(e.key==="ArrowUp"){e.preventDefault();items[(k-1+items.length)%items.length].focus()}else if(e.key==="Escape"){e.stopPropagation();close();btn.focus()}});
   m.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;close();const a=b.dataset.m;
-    if(a==="sched")openSchedule(id);if(a==="prof"){openProfile(id)}if(a==="rep")reportFamily(id);if(a==="blk")confirmBlock(id)};
+    if(a==="go")startCarpool(id);if(a==="cal")openCalendar(id);if(a==="end")endCarpool(id);if(a==="sched")openSchedule(id);if(a==="prof"){openProfile(id)}if(a==="rep")reportFamily(id);if(a==="blk")confirmBlock(id)};
   setTimeout(()=>document.addEventListener("click",function off(e){if(!m.contains(e.target)&&e.target!==btn){m.remove();btn.setAttribute("aria-expanded","false");document.removeEventListener("click",off)}}),0)}
 function openSchedule(id){const th=threads[id],f=famById(id),first=esc(f.name.split(" ")[0]);th.sched=th.sched||{};
   const row=d=>`<div class="sc-row"><span class="sc-day">${d}</span><div class="seg2" role="radiogroup" aria-label="${d}: who drives">${[["me","You drive"],["them",`${first} drives`],["","No ride"]].map(([v,t])=>`<button type="button" role="radio" data-d="${d}" data-w="${v}" aria-checked="${(th.sched[d]||"")===v}">${t}</button>`).join("")}</div></div>`;
   modal(`<h2 id="mdH">Driving schedule with ${first}</h2><p>Pick who drives each day. Both families can change it, and the other family is told about each change.</p>
-    <div class="sched">${DAYS.map(row).join("")}</div><div class="md-act"><button class="btn" id="scDone">Done</button></div>
+    <div class="sched">${DAYS.map(row).join("")}</div>${th.carpool?`<div id="scGas">${gasHTML(id)}</div>`:""}<div class="md-act"><button class="btn" id="scDone">Done</button></div>
     <p class="fine">Demo: in this preview the schedule is saved on this device and ${first} is a sample family.</p>`,box=>{
-    $("#scDone").onclick=closeModal;
+    $("#scDone").onclick=()=>{closeModal();renderCpBar(id);if(screen==="app")renderApp()};box.addEventListener("click",e=>{if(e.target.closest("[data-gasedit]"))editGas(()=>openSchedule(id))});
     box.querySelector(".sched").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const d=b.dataset.d,w=b.dataset.w;if((th.sched[d]||"")===w)return;th.sched[d]=w;
       b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
       const txt=`You updated the schedule: ${{Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"}[d]}, ${w==="me"?"you drive":w==="them"?f.name.split(" ")[0]+" drives":"no ride"}. ${f.name.split(" ")[0]} was notified.`;
-      const m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);appendMsg(m,th.msgs.length-1,true);save()}})}
+      const m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);appendMsg(m,th.msgs.length-1,true);save();const g=$("#scGas");if(g)g.innerHTML=gasHTML(id)}})}
 function closeMini(instant){
   {const b=miniFrom,id=miniId;miniFrom=null;if(instant!==true&&$("#gcard")){const t=b&&b.isConnected?b:document.querySelector(`[data-prof="${id}"]`)||document.querySelector(`#r-${id} .cta`);if(t)setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},0)}}
   const card=$("#gcard"),bg=$("#gbg"); miniId=null; if(!card){$("#mini").innerHTML="";return}
@@ -2788,6 +2836,135 @@ function padOpts(){const small=innerWidth<=820,sb=$("#syncbar"),sh=sb&&!sb.hidde
 function fitRoute(){if(!map)return;const {best}=matches(),sf=sync&&famById(sync);const pts=(sf?[origin(),C[me.campus],fromPt(sf),C[sf.campus]]:[origin(),C[me.campus],...best.slice(0,5)]).map(LL);map.flyToBounds(L.latLngBounds(pts),{...padOpts(),maxZoom:12.5,duration:.6})}
 function focusFamily(id){if(!map)return;const f=families.find(x=>x.id===id);const small=innerWidth<=820;
   const z=Math.max(map.getZoom(),12);const pt=map.project(LL(spots[id]||f),z).add([0,small?innerHeight*.2:0]);map.flyTo(map.unproject(pt,z),z,{duration:.5})}
+// ---------- carpools: confirm with a handshake, weekly schedule, calendar, gas split ----------
+const DAYNAME={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"};
+const ICSDAY={Mon:"MO",Tue:"TU",Wed:"WE",Thu:"TH",Fri:"FR"};
+const SCHOOL_END="20270528"; // repeat weekly until the end of the school year
+const carpoolIds=()=>Object.keys(threads).filter(id=>threads[id].carpool&&!isBlocked(id)&&famById(id));
+const sharedDays=f=>daysList().filter(d=>daysOf(f.days).includes(d));
+const tripsOf=f=>{const a=me.trips||"both",b=f.trips||"both";return a==="both"?b:b==="both"?a:a===b?a:a};
+const legsOf=f=>tripsOf(f)==="both"?["there","back"]:[tripsOf(f)];
+// default rotation: alternate days when both can drive, otherwise whoever has the car
+function defaultSched(f){const s={},days=sharedDays(f).length?sharedDays(f):daysList();
+  days.forEach((d,i)=>{s[d]=me.role==="need"?"them":f.role==="need"?"me":i%2?"them":"me"});return s}
+const HANDS=`<svg class="hs-svg" viewBox="0 0 220 130" aria-hidden="true">
+  <g class="hs-spark" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"><path d="M110 14v14"/><path d="M78 24l8 10"/><path d="M142 24l-8 10"/></g>
+  <g class="shk-l"><path d="M-10 62h62a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-62z" fill="#13294B"/><rect x="46" y="60" width="10" height="36" rx="4" fill="#FCFBF8" stroke="#13294B" stroke-width="3"/>
+    <path d="M56 66c10-8 24-12 38-10l22 4c6 1 6 10 0 11l-16 1 26 6c6 2 5 10-1 10l-30-1c-14 0-28-3-39-9z" fill="#FFE2C6" stroke="#13294B" stroke-width="3" stroke-linejoin="round"/></g>
+  <g class="shk-r"><path d="M230 62h-62a10 10 0 0 0-10 10v12a10 10 0 0 0 10 10h62z" fill="#F37021"/><rect x="164" y="60" width="10" height="36" rx="4" fill="#FCFBF8" stroke="#13294B" stroke-width="3"/>
+    <path d="M164 68c-12-6-26-8-40-5l-20 6c-5 2-4 9 1 9l14-2-12 8c-5 3-2 10 3 8l10-4-8 7c-4 4 0 10 5 7l10-6-5 6c-3 4 1 9 5 6 12-7 26-13 37-19z" fill="#FFE2C6" stroke="#13294B" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+function handshake(done){const o=document.createElement("div");o.className="hs-ov";o.setAttribute("aria-hidden","true");o.innerHTML=`<div class="hs-card">${HANDS}</div>`;document.body.appendChild(o);
+  const fin=()=>{o.remove();done()};
+  if(reduce()){o.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:1100}).onfinish=fin;return}
+  o.animate([{opacity:0},{opacity:1}],{duration:180,fill:"forwards"});
+  const l=o.querySelector(".shk-l"),r=o.querySelector(".shk-r"),both=o.querySelector(".hs-svg"),sp=o.querySelector(".hs-spark");
+  l.animate([{transform:"translateX(-70px)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+  r.animate([{transform:"translateX(70px)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+  both.animate([{transform:"none"},{transform:"translateY(-7px) rotate(-3deg)"},{transform:"translateY(5px) rotate(2deg)"},{transform:"translateY(-4px) rotate(-1deg)"},{transform:"none"}],{duration:620,delay:420,easing:"ease-in-out"});
+  sp.animate([{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"none"},{opacity:0}],{duration:520,delay:620,fill:"both"});
+  o.animate([{opacity:1},{opacity:0}],{duration:240,delay:1300,fill:"forwards"}).onfinish=fin}
+function sysMsg(id,txt){const th=threads[id],m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);if(openT===id&&$("#cfs"))appendMsg(m,th.msgs.length-1,true);save()}
+function startCarpool(id){const th=threads[id],f=famById(id);if(!th||!f||th.carpool)return;
+  handshake(()=>{th.carpool={since:Date.now()};th.sched=Object.keys(th.sched||{}).length?th.sched:defaultSched(f);
+    sysMsg(id,`You and ${firstName(f.name)} are carpooling. ${firstName(f.name)} was told.`);renderCpBar(id);if(screen==="app")renderApp();openCalendar(id,true)})}
+function endCarpool(id){const f=famById(id);if(!f)return;
+  modal(`<h2 id="mdH">End your carpool with ${esc(firstName(f.name))}?</h2><p>Your driving schedule will be cleared and ${esc(firstName(f.name))} will be told. You can still message each other, and you can start carpooling again any time.</p>
+    <div class="md-act"><button class="btn danger" id="ecGo">End carpool</button><button class="btn ghost" id="ecNo">Keep carpooling</button></div>
+    <p class="fine">If you added it to your calendar, use the button below to cancel those events too, or delete them in your calendar app.</p><button type="button" class="link" id="ecIcs">Download a calendar cancellation</button>`,()=>{
+    $("#ecNo").onclick=closeModal;$("#ecIcs").onclick=()=>downloadIcs(id,true);
+    $("#ecGo").onclick=()=>{const th=threads[id];th.carpool=null;th.sched={};closeModal();sysMsg(id,`You ended the carpool with ${firstName(f.name)}. ${firstName(f.name)} was told.`);renderCpBar(id);if(screen==="app")renderApp();toast("Carpool ended.")}})}
+function renderCpBar(id){const b=$("#cpBar");if(!b||openT!==id)return;const th=threads[id],f=famById(id);if(!th||!f){b.innerHTML="";return}
+  const heard=th.msgs.some(m=>!m.me&&!m.sys);
+  if(th.carpool)b.innerHTML=`<div class="cp-on"><span class="cp-dot" aria-hidden="true"></span><span>Carpooling with ${esc(firstName(f.name))}</span><button type="button" class="link" data-cp="sched">Schedule</button><button type="button" class="link" data-cp="cal">Calendar</button><button type="button" class="link" data-cp="end">End carpool</button></div>`;
+  else b.innerHTML=heard?`<button type="button" class="cp-go" data-cp="go">${HANDICON}Carpool with ${esc(firstName(f.name))}</button>`:"";
+  b.onclick=e=>{const k=e.target.closest("[data-cp]");if(!k)return;const a=k.dataset.cp;if(a==="go")startCarpool(id);if(a==="sched")openSchedule(id);if(a==="cal")openCalendar(id);if(a==="end")endCarpool(id)}}
+const HANDICON=HANDS.replace('class="hs-svg" viewBox="0 0 220 130"','class="hs-ico" viewBox="38 48 144 56"');
+
+// ---------- calendar ----------
+function parseT(s){const m=String(s||"").match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);if(!m)return null;let h=+m[1]%12;if(/p/i.test(m[3]))h+=12;return h*60+ +m[2]}
+function sessWindow(p){const s=sessionsFor(C[p.campus]).find(x=>x.key===p.slot);const t=s?s.time:"";const all=[...t.matchAll(/\d{1,2}:\d{2}\s*[AP]M/gi)].map(x=>parseT(x[0]));return {start:all[0]??420,end:all[1]??all[0]+150}}
+function driveMins(f){const r=routeCache[routeKey(origin(),C[me.campus])];return Math.round(r&&r.min?r.min:Math.max(10,dist(origin(),C[me.campus])*1.25*2+4))}
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>`${(Math.floor(m/60)%12)||12}:${pad(m%60)} ${m<720?"AM":"PM"}`;
+function legTimes(f,leg){const w=sessWindow(me),dm=driveMins(f);return leg==="there"?{a:w.start-dm-10,b:w.start}:{a:w.end,b:w.end+dm+10}}
+function nextDate(day){const d=new Date(),want=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(day);let k=(want-d.getDay()+7)%7;if(k===0)k=7;d.setDate(d.getDate()+k);return d}
+// Arizona doesn't change clocks: always UTC-7
+const utc=(date,min)=>{const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),0,0)+(min+420)*60000);return `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`};
+const icsEsc=s=>String(s).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+function calEvents(id){const th=threads[id],f=famById(id),fn=firstName(f.name),out=[],camp=short(C[me.campus].name);
+  Object.entries(th.sched||{}).forEach(([d,w])=>{if(!w)return;legsOf(f).forEach(leg=>{const t=legTimes(f,leg),who=w==="me"?"You drive":`${fn} drives`;
+    out.push({uid:`wmc-${id}-${d}-${leg}@wmcarpool`,day:d,leg,a:t.a,b:t.b,title:`Carpool with ${fn}: ${who.toLowerCase()} ${leg==="there"?"to":"from"} West-MEC`,
+      desc:`${who} ${leg==="there"?"to":"home from"} ${camp}, ${slotName[me.slot].toLowerCase()} session. Shared driving schedule from West-MEC Carpool.`})})});return out}
+function icsText(id,cancel){const ev=calEvents(id);
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//West-MEC Carpool//EN","CALSCALE:GREGORIAN",`METHOD:${cancel?"CANCEL":"PUBLISH"}`];
+  (cancel&&!ev.length?(threads[id].lastEv||[]):ev).forEach(e=>{const d=nextDate(e.day);L.push("BEGIN:VEVENT",`UID:${e.uid}`,`DTSTAMP:${stamp}`,`DTSTART:${utc(d,e.a)}`,`DTEND:${utc(d,e.b)}`,
+    `RRULE:FREQ=WEEKLY;BYDAY=${ICSDAY[e.day]};UNTIL=${SCHOOL_END}T235959Z`,`SUMMARY:${icsEsc(e.title)}`,`DESCRIPTION:${icsEsc(e.desc)}`,`LOCATION:${icsEsc(C[me.campus].addr||"")}`,
+    cancel?"STATUS:CANCELLED":"STATUS:CONFIRMED",cancel?"SEQUENCE:1":"SEQUENCE:0","BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY",`DESCRIPTION:${icsEsc(e.title)}`,"END:VALARM","END:VEVENT")});
+  L.push("END:VCALENDAR");return L.join("\r\n")}
+function downloadIcs(id,cancel){const f=famById(id);if(!cancel)threads[id].lastEv=calEvents(id);
+  const blob=new Blob([icsText(id,cancel)],{type:"text/calendar;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download=`carpool-with-${firstName(f.name).toLowerCase()}${cancel?"-cancel":""}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  toast(cancel?"Cancellation downloaded. Open it to remove the events.":"Calendar file downloaded. Open it to add the rides.")}
+function googleLink(id,leg){const th=threads[id],f=famById(id),fn=firstName(f.name),days=Object.keys(th.sched||{}).filter(d=>th.sched[d]);if(!days.length)return "";
+  const t=legTimes(f,leg),d=nextDate(days[0]),who=days.map(x=>`${DAYNAME[x]}: ${th.sched[x]==="me"?"you drive":fn+" drives"}`).join("\n");
+  const q=new URLSearchParams({action:"TEMPLATE",text:`Carpool with ${fn} ${leg==="there"?"to":"from"} West-MEC`,dates:`${utc(d,t.a)}/${utc(d,t.b)}`,
+    details:`Who drives:\n${who}\n\nFrom West-MEC Carpool.`,location:C[me.campus].addr||"",recur:`RRULE:FREQ=WEEKLY;BYDAY=${days.map(x=>ICSDAY[x]).join(",")};UNTIL=${SCHOOL_END}T235959Z`,ctz:"America/Phoenix"});
+  return "https://calendar.google.com/calendar/render?"+q.toString()}
+function openCalendar(id,fresh){const f=famById(id),th=threads[id],fn=esc(firstName(f.name)),legs=legsOf(f);
+  const days=Object.keys(th.sched||{}).filter(d=>th.sched[d]);
+  const rows=days.map(d=>`<li><b>${DAYNAME[d]}</b><span>${th.sched[d]==="me"?"You drive":`${fn} drives`}</span></li>`).join("");
+  modal(`${fresh?`<p class="cp-kicker">Carpool confirmed</p>`:""}<h2 id="mdH">Add your carpool with ${fn} to your calendar</h2>
+    <p>Rides repeat every week until the end of the school year, about ${legs.map(l=>{const t=legTimes(f,l);return `${hm(t.a)} to ${hm(t.b)} ${l==="there"?"going":"coming home"}`}).join(" and ")}.</p>
+    ${rows?`<ul class="cp-days">${rows}</ul>`:`<p>No ride days picked yet. Set the driving schedule first.</p>`}
+    <div class="md-act">${rows?`<button class="btn" id="calIcs">Apple or Outlook calendar</button>${legs.map(l=>`<a class="btn ghost" href="${esc(googleLink(id,l))}" target="_blank" rel="noopener noreferrer">Google Calendar${legs.length>1?(l==="there"?" (to school)":" (ride home)"):""}</a>`).join("")}`:""}
+      <button class="btn ghost" id="calSched">Change schedule</button>${fresh?`<button class="link" id="calLater">Not now</button>`:""}</div>
+    <p class="fine">Times are estimates from your session and drive time. Change them in your calendar if you need to.</p>`,()=>{
+    const i=$("#calIcs");if(i)i.onclick=()=>downloadIcs(id);$("#calSched").onclick=()=>{closeModal();openSchedule(id)};const l=$("#calLater");if(l)l.onclick=closeModal})}
+
+// ---------- gas: live price, cost per ride, fair split ----------
+const GAS_FALLBACK=3.99; // used only when the live price can't be fetched; shown as an estimate
+let gas={price:null,live:false,label:"",fetched:false};
+function loadGas(){if(gas.fetched)return;gas.fetched=true;
+  try{const c=JSON.parse(sessionStorage.getItem("wmc-gas")||"null");if(c&&c.price&&Date.now()-c.at<6*3600e3){gas={...c,fetched:true};return}}catch(e){}
+  if(!/^https?:$/.test(location.protocol)||typeof fetch!=="function")return;
+  const ctl=typeof AbortController!=="undefined"?new AbortController():null;if(ctl)setTimeout(()=>ctl.abort(),6000);
+  fetch("/api/gas",ctl?{signal:ctl.signal}:{}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!(j.price>1&&j.price<10))throw 0;
+    gas={price:+j.price,live:true,label:j.label||"Weekly average from the U.S. Energy Information Administration",week:j.week||"",fetched:true};
+    try{sessionStorage.setItem("wmc-gas",JSON.stringify({...gas,at:Date.now()}))}catch(e){}if(screen==="app"&&tab==="carpools")renderApp()}).catch(()=>{})}
+const gasPrice=()=>P().gasPrice>0?P().gasPrice:gas.price||GAS_FALLBACK;
+const gasSource=()=>P().gasPrice>0?"Your price":gas.live?`Live price: ${gas.label}${gas.week?`, week of ${gas.week}`:""}`:"Estimated Phoenix-area price (live price unavailable right now)";
+function rideMiles(){const r=routeCache[routeKey(origin(),C[me.campus])];return r&&r.mi?r.mi:dist(origin(),C[me.campus])*1.25}
+function gasSplit(id){const th=threads[id],f=famById(id),mpg=P().mpg||25,price=gasPrice(),legs=legsOf(f).length;
+  const perRide=rideMiles()/mpg*price,days=Object.keys(th.sched||{}).filter(d=>th.sched[d]);
+  const mine=days.filter(d=>th.sched[d]==="me").length*legs,theirs=days.filter(d=>th.sched[d]==="them").length*legs,total=(mine+theirs)*perRide;
+  const solo=days.length*legs*perRide,each=total/2,bal=mine*perRide-each;
+  return {perRide,total,each,solo,bal,mine,theirs,miles:rideMiles(),mpg,price}}
+const usd=n=>"$"+(Math.round(n*100)/100).toFixed(2);
+function gasHTML(id){const g=gasSplit(id),fn=esc(firstName(famById(id).name));
+  const owe=Math.abs(g.bal)<.5?"You're even this week.":g.bal>0?`${fn} owes you about ${usd(g.bal)} a week.`:`You owe ${fn} about ${usd(-g.bal)} a week.`;
+  return `<div class="gas"><div class="gas-top"><b>Gas split</b><span>${usd(g.price)}/gal</span></div>
+    <p>Each ride is about ${g.miles.toFixed(1)} miles, so about ${usd(g.perRide)} in gas at ${g.mpg} mpg. With this schedule the carpool uses about ${usd(g.total)} a week, or ${usd(g.each)} per family. Driving alone, you'd each spend about ${usd(g.solo)}, so you each save about ${usd(g.solo-g.each)}.</p>
+    <p class="gas-owe">${owe}</p><p class="gas-src">${esc(gasSource())}. <button type="button" class="link" data-gasedit="1">Change price or mpg</button></p></div>`}
+function editGas(after){const p=P();
+  modal(`<h2 id="mdH">Gas price and mileage</h2><p>Used to work out each family's share. Leave the price empty to use the live price.</p>
+    <div class="two"><div><label for="gPrice">Price per gallon</label><input class="inp" id="gPrice" type="number" inputmode="decimal" min="1" max="9" step="0.01" placeholder="${usd(gas.price||GAS_FALLBACK).slice(1)}" value="${p.gasPrice>0?p.gasPrice:""}"></div>
+    <div><label for="gMpg">Miles per gallon</label><input class="inp" id="gMpg" type="number" inputmode="numeric" min="5" max="150" step="1" value="${p.mpg||25}"></div></div>
+    <div class="md-act"><button class="btn" id="gSave">Save</button><button class="btn ghost" id="gNo">Cancel</button></div>`,()=>{
+    $("#gNo").onclick=closeModal;$("#gSave").onclick=()=>{const pr=parseFloat($("#gPrice").value),mp=parseInt($("#gMpg").value,10);p.gasPrice=pr>1&&pr<10?pr:0;p.mpg=mp>=5&&mp<=150?mp:25;save();closeModal();after&&after()}})}
+
+// ---------- carpools tab ----------
+function carpoolsHTML(){loadGas();const ids=carpoolIds();
+  if(!ids.length)return `<div class="pad"><h2 class="lead">Your carpools</h2><div class="nomatch">${HANDS.replace('class="hs-svg"','class="hs-svg sm"')}<p><b>No carpools yet.</b> When you and another family agree to share rides, open your chat and choose <b>Carpool with…</b>. Your weekly schedule, calendar and gas split show up here.</p></div></div>`;
+  return `<div class="pad"><h2 class="lead">Your carpools</h2><p>Who drives each day, your calendar, and how to split gas.</p>${ids.map(id=>{const f=famById(id),th=threads[id],fn=esc(firstName(f.name));
+    return `<article class="cpc" data-id="${id}"><div class="cpc-top">${avatar(f)}<div><b>${esc(f.name)}</b><small>Since ${new Date(th.carpool.since).toLocaleDateString([],{month:"short",day:"numeric"})} · ${legsOf(f).length>1?"Both ways":tripsOf(f)==="there"?"To West-MEC":"Rides home"}</small></div></div>
+      <ol class="wk" aria-label="Who drives each day">${DAYS.map(d=>{const w=(th.sched||{})[d]||"";return `<li class="${w?"w-"+w:"w-none"}"><span>${d}</span><b>${w==="me"?"You":w==="them"?fn:"No ride"}</b></li>`}).join("")}</ol>
+      ${gasHTML(id)}
+      <div class="cpc-act"><button type="button" class="btn sm" data-cpa="cal">Add to calendar</button><button type="button" class="btn ghost sm" data-cpa="sched">Edit schedule</button><button type="button" class="btn ghost sm" data-cpa="msg">Message</button><button type="button" class="link" data-cpa="end">End carpool</button></div></article>`}).join("")}</div>`}
+function cpClick(e){const g=e.target.closest("[data-gasedit]");if(g){editGas(()=>renderApp());return true}
+  const b=e.target.closest("[data-cpa]");if(!b)return false;const id=b.closest(".cpc").dataset.id,a=b.dataset.cpa;
+  if(a==="cal")openCalendar(id);if(a==="sched")openSchedule(id);if(a==="msg")openChat(id,b);if(a==="end")endCarpool(id);return true}
+
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;t.style.animation="none";void t.offsetWidth;t.style.animation="";clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)}
 applyTheme();fromURL(true);
 })();
