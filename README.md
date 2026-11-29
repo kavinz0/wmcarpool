@@ -6,13 +6,13 @@ A carpool finder for families of students at West-MEC (Western Maricopa Educatio
 
 ## What's in it
 
-- **Setup in seven steps:** high school, program, campus, session, starting point, driver or rider, and a short profile.
-- **Route map:** drawn on a simple mile grid of the West Valley, built with Leaflet. It uses no map tiles.
-- **Compare routes:** shows your route and another family's on the map. Google Maps links use an approximate start point, never an exact home address.
-- **Messages:** full-screen chat with a filter for bad language, links and scams, plus suggested replies and emoji.
-- **Settings:** profile, carpool, privacy and safety, notifications, and themes (Light, Dark, Match device, Liquid Glass).
+- **Setup:** high school, program, campus, session and days, home area (ZIP code or cross streets, rounded to about a mile), where rides start, how you carpool, and a short profile, then a review screen.
+- **Matches:** families on the same route on an OpenStreetMap street map, with reasons each one matches, filters with counts, and an invite link when there are none.
+- **Compare routes:** your route and another family's. Google Maps links use an approximate start point, never an exact home address.
+- **Messages:** full-screen chat with a filter for bad language, links and scams, a shared driving schedule, and Report and Block.
+- **Pages:** Safety tips, Privacy, Terms and About, each with its own link (`#/safety` and so on). Browser Back and Forward work between steps.
 
-The families and chat replies are sample data. There is no backend yet. Settings are saved in the browser's local storage.
+The families and chat replies are sample data. There is no backend yet: answers, messages and settings are saved in the browser's local storage.
 
 ## Layout
 
@@ -24,7 +24,11 @@ The families and chat replies are sample data. There is no backend yet. Settings
 | `vendor/leaflet.css` | Leaflet 1.9.4 stylesheet, inlined at build time |
 | `data/` | Research data: campuses, programs and member high schools as JSON and CSV |
 | `build.py` | Builds `index.html` from the template |
-| `tests/smoke.js` | Playwright smoke test for phone, desktop, reduced motion and dark mode |
+| `tests/smoke.js` | Playwright walk-through of the whole app with accessibility checks |
+| `assets/` | Share image (1200×630), favicon and app icons |
+| `404.html` | Not-found page |
+| `vercel.json` | Clean URLs, security headers and asset caching on Vercel |
+| `robots.txt`, `sitemap.xml`, `site.webmanifest` | Search engines and home-screen install |
 
 ## Build and run
 
@@ -36,8 +40,8 @@ open index.html           # or serve the folder with any static host
 To run the smoke test:
 
 ```sh
-npm i playwright
-node tests/smoke.js
+npm i playwright axe-core
+node tests/smoke.js 390   # also try 360, 768, 1440; add rm for reduced motion
 ```
 
 ## Hosting

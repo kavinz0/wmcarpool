@@ -1,0 +1,13 @@
+{
+  "name": "West-MEC Carpool",
+  "short_name": "WM Carpool",
+  "description": "Find another family going to the same West-MEC campus at the same time, and take turns driving.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFBF8",
+  "theme_color": "#13294B",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
