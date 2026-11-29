@@ -865,17 +865,28 @@ h2.g-name{margin:0}
 .f-mono{display:grid;place-items:center;background:var(--orange-soft);color:var(--navy);font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:.02em}
 .i-about .f-note{color:var(--fg);font-size:17px;line-height:1.6}
 /* carpools */
+.foot-in{position:relative}
+.cp-bar{position:absolute;right:0;bottom:calc(100% + 14px);z-index:4}
 .cp-bar:empty{display:none}
-.cp-bar{padding:0 0 8px}
-.cp-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border:1.5px solid var(--navy);background:var(--bg);color:var(--navy);border-radius:12px;font-weight:600;font-size:15px}
-.cp-go:hover{background:var(--soft)}
-.cp-on{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding:4px 2px}
-.cp-on>span:not(.cp-dot){font-weight:600;margin-right:auto}
-.cp-on .link{color:var(--fg);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:14px}
-.cp-dot{width:9px;height:9px;border-radius:50%;background:#2F7D5B;box-shadow:0 0 0 3px rgba(47,125,91,.18)}
+.cpf-dim{position:fixed;inset:0;background:rgba(20,33,58,.45);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:0}
+.cp-bar.open .cpf-dim{opacity:1}
+@media (hover:none),(pointer:coarse){.cp-bar.open .cpf-dim{pointer-events:auto}}
+.cpf{position:relative;z-index:1;display:flex;align-items:center;height:60px;min-width:60px;padding:0;border:0;border-radius:999px;background:var(--bg);box-shadow:0 6px 18px rgba(20,33,58,.22),0 0 0 1px rgba(20,33,58,.08);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cpf-ic{position:relative;width:60px;height:60px;display:grid;place-items:center;flex:none}
+.cpf .hs-ico{width:42px}
+.cpf-lbl{max-width:0;overflow:hidden;white-space:nowrap;font-weight:600;font-size:15px;line-height:1.2;text-align:right;opacity:0;transition:max-width .25s var(--ease),opacity .18s,padding .25s var(--ease)}
+.cpf-lbl small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.cp-bar.open .cpf-lbl{max-width:240px;opacity:1;padding-left:20px}
+@media (hover:hover) and (pointer:fine){.cpf-lbl small{display:none}}
+.cpf:active{transform:scale(.96)}
+.cpf-ok{position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#2F7D5B;box-shadow:0 0 0 2px var(--bg);display:grid;place-items:center}
+.cpf-ok svg{width:11px;height:11px}
+#cIn.has-fab{padding-bottom:78px}
+.cp-acts{display:flex;flex-direction:column;gap:10px;margin-top:12px}.cp-acts .btn{width:100%;min-height:48px}
+.btn.danger-t{color:#B42318}
 .hs-ov{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;background:rgba(20,33,58,.28);pointer-events:none}
-.hs-card{background:var(--bg);border-radius:24px;padding:26px 30px;box-shadow:0 20px 50px rgba(20,33,58,.25)}
-.hs-svg{display:block;width:min(260px,62vw);height:auto;overflow:visible}
+.hs-card{background:var(--bg);border-radius:50%;width:min(220px,58vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 20px 50px rgba(20,33,58,.25)}
+.hs-svg{display:block;width:72%;height:auto;overflow:visible}
 .hs-svg.sm{width:150px;margin:0 auto}
 .cp-kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2C6A4D!important;margin:0 0 4px!important}
 .cp-days{list-style:none;margin:4px 0 8px;padding:0;border-top:1px solid var(--line)}
@@ -902,7 +913,7 @@ h2.g-name{margin:0}
 .cpc-act{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px}
 .cpc-act .link{color:#B42318;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
 #modal .gas{margin-top:12px}
-.hs-ico{width:46px;height:auto;flex:none}.hs-ico .hs-spark{display:none}
+.hs-ico{width:42px;height:auto;flex:none;overflow:visible}.hs-ico .hs-spark{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -2185,22 +2196,24 @@ const legsOf=f=>tripsOf(f)==="both"?["there","back"]:[tripsOf(f)];
 // default rotation: alternate days when both can drive, otherwise whoever has the car
 function defaultSched(f){const s={},days=sharedDays(f).length?sharedDays(f):daysList();
   days.forEach((d,i)=>{s[d]=me.role==="need"?"them":f.role==="need"?"me":i%2?"them":"me"});return s}
-const HANDS=`<svg class="hs-svg" viewBox="0 0 220 130" aria-hidden="true">
-  <g class="hs-spark" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"><path d="M110 14v14"/><path d="M78 24l8 10"/><path d="M142 24l-8 10"/></g>
-  <g class="shk-l"><path d="M-10 62h62a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-62z" fill="#13294B"/><rect x="46" y="60" width="10" height="36" rx="4" fill="#FCFBF8" stroke="#13294B" stroke-width="3"/>
-    <path d="M56 66c10-8 24-12 38-10l22 4c6 1 6 10 0 11l-16 1 26 6c6 2 5 10-1 10l-30-1c-14 0-28-3-39-9z" fill="#FFE2C6" stroke="#13294B" stroke-width="3" stroke-linejoin="round"/></g>
-  <g class="shk-r"><path d="M230 62h-62a10 10 0 0 0-10 10v12a10 10 0 0 0 10 10h62z" fill="#F37021"/><rect x="164" y="60" width="10" height="36" rx="4" fill="#FCFBF8" stroke="#13294B" stroke-width="3"/>
-    <path d="M164 68c-12-6-26-8-40-5l-20 6c-5 2-4 9 1 9l14-2-12 8c-5 3-2 10 3 8l10-4-8 7c-4 4 0 10 5 7l10-6-5 6c-3 4 1 9 5 6 12-7 26-13 37-19z" fill="#FFE2C6" stroke="#13294B" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+const HANDS=`<svg class="hs-svg" viewBox="0 -60 512 572" aria-hidden="true" focusable="false">
+  <g class="hs-spark" stroke="var(--orange)" stroke-width="20" stroke-linecap="round"><path d="M256 -40v44"/><path d="M168 -18l22 36"/><path d="M344 -18l-22 36"/></g>
+  <g class="hs-hands" stroke="#14213A" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M88 236C72 300 96 352 150 384L246 446C272 462 302 448 304 424L356 402C390 390 396 352 372 334L386 304L300 228L200 150Z" fill="#F6B27C"/>
+  <path d="M424 236C418 286 398 316 372 334L300 266L244 252C214 258 186 240 192 210C198 186 222 172 252 164L306 150C330 142 352 148 372 160Z" fill="#FFDDBA"/>
+  <path d="M318 300L360 342M282 330L332 378M250 360L296 408" fill="none"/>
+  <g fill="#FFDDBA"><rect x="88" y="296" width="82" height="54" rx="27" transform="rotate(38 129 323)"/><rect x="122" y="334" width="82" height="54" rx="27" transform="rotate(38 163 361)"/><rect x="160" y="366" width="78" height="52" rx="26" transform="rotate(38 199 392)"/><rect x="198" y="394" width="70" height="50" rx="25" transform="rotate(38 233 419)"/></g>
+  <rect x="18" y="108" width="196" height="92" rx="20" transform="rotate(-42 116 154)" fill="#2F5D8A"/><rect x="298" y="108" width="196" height="92" rx="20" transform="rotate(42 396 154)" fill="#F37021"/></g>
+  <path d="M150 64L196 114L180 128L136 80Z" fill="#13294B" opacity=".35"/><path d="M440 214L470 180L456 166L426 200Z" fill="#C2410C" opacity=".35"/></svg>`;
 function handshake(done){const o=document.createElement("div");o.className="hs-ov";o.setAttribute("aria-hidden","true");o.innerHTML=`<div class="hs-card">${HANDS}</div>`;document.body.appendChild(o);
-  const fin=()=>{o.remove();done()};
+  const fin=()=>{o.remove();done()};try{navigator.vibrate&&navigator.vibrate([18,60,18])}catch(e){}
   if(reduce()){o.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:1100}).onfinish=fin;return}
+  const card=o.querySelector(".hs-card"),h=o.querySelector(".hs-hands"),sp=o.querySelector(".hs-spark");
   o.animate([{opacity:0},{opacity:1}],{duration:180,fill:"forwards"});
-  const l=o.querySelector(".shk-l"),r=o.querySelector(".shk-r"),both=o.querySelector(".hs-svg"),sp=o.querySelector(".hs-spark");
-  l.animate([{transform:"translateX(-70px)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
-  r.animate([{transform:"translateX(70px)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
-  both.animate([{transform:"none"},{transform:"translateY(-7px) rotate(-3deg)"},{transform:"translateY(5px) rotate(2deg)"},{transform:"translateY(-4px) rotate(-1deg)"},{transform:"none"}],{duration:620,delay:420,easing:"ease-in-out"});
-  sp.animate([{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"none"},{opacity:0}],{duration:520,delay:620,fill:"both"});
-  o.animate([{opacity:1},{opacity:0}],{duration:240,delay:1300,fill:"forwards"}).onfinish=fin}
+  card.animate([{transform:"scale(.4)",opacity:0},{transform:"scale(1.08)",opacity:1,offset:.6},{transform:"none",opacity:1}],{duration:360,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+  h.animate([{transform:"none"},{transform:"translateY(-26px) rotate(-3deg)"},{transform:"translateY(18px) rotate(2deg)"},{transform:"translateY(-18px) rotate(-2deg)"},{transform:"translateY(10px)"},{transform:"none"}],{duration:760,delay:300,easing:"ease-in-out"});
+  sp.animate([{opacity:0,transform:"translateY(12px) scale(.7)"},{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-6px)"}],{duration:520,delay:880,fill:"both"});
+  o.animate([{opacity:1},{opacity:0}],{duration:240,delay:1380,fill:"forwards"}).onfinish=fin}
 function sysMsg(id,txt){const th=threads[id],m={me:false,sys:true,t:txt,ts:Date.now()};th.msgs.push(m);if(openT===id&&$("#cfs"))appendMsg(m,th.msgs.length-1,true);save()}
 function startCarpool(id){const th=threads[id],f=famById(id);if(!th||!f||th.carpool)return;
   handshake(()=>{th.carpool={since:Date.now()};th.sched=Object.keys(th.sched||{}).length?th.sched:defaultSched(f);
@@ -2211,12 +2224,26 @@ function endCarpool(id){const f=famById(id);if(!f)return;
     <p class="fine">If you added it to your calendar, use the button below to cancel those events too, or delete them in your calendar app.</p><button type="button" class="link" id="ecIcs">Download a calendar cancellation</button>`,()=>{
     $("#ecNo").onclick=closeModal;$("#ecIcs").onclick=()=>downloadIcs(id,true);
     $("#ecGo").onclick=()=>{const th=threads[id];th.carpool=null;th.sched={};closeModal();sysMsg(id,`You ended the carpool with ${firstName(f.name)}. ${firstName(f.name)} was told.`);renderCpBar(id);if(screen==="app")renderApp();toast("Carpool ended.")}})}
-function renderCpBar(id){const b=$("#cpBar");if(!b||openT!==id)return;const th=threads[id],f=famById(id);if(!th||!f){b.innerHTML="";return}
-  const heard=th.msgs.some(m=>!m.me&&!m.sys);
-  if(th.carpool)b.innerHTML=`<div class="cp-on"><span class="cp-dot" aria-hidden="true"></span><span>Carpooling with ${esc(firstName(f.name))}</span><button type="button" class="link" data-cp="sched">Schedule</button><button type="button" class="link" data-cp="cal">Calendar</button><button type="button" class="link" data-cp="end">End carpool</button></div>`;
-  else b.innerHTML=heard?`<button type="button" class="cp-go" data-cp="go">${HANDICON}Carpool with ${esc(firstName(f.name))}</button>`:"";
-  b.onclick=e=>{const k=e.target.closest("[data-cp]");if(!k)return;const a=k.dataset.cp;if(a==="go")startCarpool(id);if(a==="sched")openSchedule(id);if(a==="cal")openCalendar(id);if(a==="end")endCarpool(id)}}
-const HANDICON=HANDS.replace('class="hs-svg" viewBox="0 0 220 130"','class="hs-ico" viewBox="38 48 144 56"');
+function renderCpBar(id){const b=$("#cpBar");if(!b||openT!==id)return;const th=threads[id],f=famById(id),inner=$("#cIn");
+  const on=!!(th&&th.carpool),heard=!!th&&th.msgs.some(m=>!m.me&&!m.sys);
+  if(!f||(!on&&!heard)){b.innerHTML="";b.className="cp-bar";if(inner)inner.classList.remove("has-fab");return}
+  const fn=esc(firstName(f.name)),label=on?`Carpooling with ${fn}`:`Carpool with ${fn}`,fresh=!b.firstChild;
+  b.className="cp-bar";if(inner)inner.classList.add("has-fab");
+  b.innerHTML=`<div class="cpf-dim" aria-hidden="true"></div><button type="button" class="cpf${on?" on":""}" aria-label="${label}"><span class="cpf-lbl" aria-hidden="true">${label}${on?"":`<small>Tap again to confirm</small>`}</span><span class="cpf-ic">${HANDICON}${on?'<i class="cpf-ok" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>':""}</span></button>`;
+  const btn=b.querySelector(".cpf"),dim=b.querySelector(".cpf-dim"),hover=matchMedia("(hover:hover) and (pointer:fine)").matches;let was=false;
+  const open=v=>b.classList.toggle("open",v);
+  if(hover){btn.addEventListener("mouseenter",()=>open(true));btn.addEventListener("mouseleave",()=>open(false))}
+  btn.addEventListener("focus",()=>{if(btn.matches(":focus-visible"))open(true)});btn.addEventListener("blur",()=>open(false));
+  btn.addEventListener("pointerdown",()=>{was=b.classList.contains("open")});
+  // phones: first tap shows the label and dims the chat, second tap confirms; tapping anywhere else cancels
+  btn.onclick=e=>{if(!hover&&e.detail>0&&!was){open(true);return}open(false);if(on)cpActions(id);else startCarpool(id)};
+  dim.onclick=()=>open(false);
+  if(fresh&&!reduce())btn.animate([{transform:"scale(.3)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.6},{transform:"rotate(-8deg)",offset:.78},{transform:"rotate(6deg)",offset:.9},{transform:"none"}],{duration:620,easing:"cubic-bezier(.2,.8,.2,1)"})}
+function cpActions(id){const f=famById(id),fn=esc(firstName(f.name));
+  modal(`<h2 id="mdH">Carpooling with ${fn}</h2><p>Since ${new Date(threads[id].carpool.since).toLocaleDateString([],{month:"long",day:"numeric"})}.</p>
+    <div class="cp-acts"><button class="btn" id="caS">Driving schedule</button><button class="btn ghost" id="caC">Add to calendar</button><button class="btn ghost danger-t" id="caE">End carpool</button></div>`,()=>{
+    $("#caS").onclick=()=>{closeModal();openSchedule(id)};$("#caC").onclick=()=>{closeModal();openCalendar(id)};$("#caE").onclick=()=>{closeModal();endCarpool(id)}})}
+const HANDICON=HANDS.replace('class="hs-svg" viewBox="0 -60 512 572"','class="hs-ico" viewBox="0 30 512 452"');
 
 // ---------- calendar ----------
 function parseT(s){const m=String(s||"").match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);if(!m)return null;let h=+m[1]%12;if(/p/i.test(m[3]))h+=12;return h*60+ +m[2]}
